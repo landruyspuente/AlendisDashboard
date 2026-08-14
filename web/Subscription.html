@@ -190,13 +190,14 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .new-dropdown-sep { height:1px; background:rgba(255,255,255,0.06); margin:4px 0; }
 * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,0.1) transparent; }
 </style>
+<style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#5DC2F1;background:rgba(93,194,241,0.12);border-radius:6px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
 </head>
 <body>
 <div class="shell">
 
   <!-- Sidebar -->
   <aside class="sidebar">
-    <div class="sidebar-logo">
+    <div class="sidebar-logo" style="cursor:pointer" onclick="window.location='Dashboard.html'" title="Go to My Workspace">
       <img src="../assets/brand/logo-white.svg" alt="Alendis"/>
     </div>
     <div style="position:relative;">
@@ -246,12 +247,15 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
     </a>
     <div class="sidebar-bottom">
       <div class="sidebar-user" onclick="window.location='EditProfile.html'">
-        <img class="sb-avatar" src="../assets/photos/user-avatar.jpg" alt="Sigurdur Ólafsson"/>
-        <div style="flex:1;min-width:0">
-          <div class="sb-name">Sigurdur Ólafsson</div>
-          <div class="sb-role">Trainer · Freemium</div>
+        <div class="su-top">
+          <img class="sb-avatar" src="../assets/photos/user-avatar.jpg" alt="Sigurdur Ólafsson"/>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Sigurdur Ólafsson</div>
+            <div class="sb-role">Trainer</div>
+          </div>
+          <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </div>
-        <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        <div class="su-plan"><span class="su-plan-badge"><svg width="9" height="9" fill="currentColor" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Freemium plan</span><span class="su-trust"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Secure</span></div>
       </div>
     </div>
   </aside>
@@ -275,26 +279,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       <div class="page-head">
         <div class="page-eyebrow">Plans &amp; Pricing</div>
         <div class="page-head-title">Turn every ride into measurable progress</div>
-        <div class="page-head-sub">Your free trial shows you what AI gait analysis can reveal. Upgrade to unlock the full biomechanical picture for your whole stable.</div>
-      </div>
-
-      <!-- Trial banner -->
-      <div class="trial-banner">
-        <div class="trial-main">
-          <div class="trial-eyebrow">
-            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
-            Limited · one free trial per account
-          </div>
-          <div class="trial-title">Try <b>everything Pro</b> free for 14 days</div>
-          <div class="trial-sub">Unlimited analyses, every performance metric, all 10 horse profiles and the full Live + VOD catalog — fully unlocked. We'll remind you 2 days before it ends. No auto-charge: when the trial is up you simply return to Freemium until you choose a Pro plan.</div>
-        </div>
-        <div class="trial-side">
-          <a class="trial-cta" onclick="startTrial()">
-            Start free trial
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <div class="trial-fine">Card required · cancel anytime</div>
-        </div>
+        <div class="page-head-sub">See what AI gait analysis reveals on your free clips. Upgrade to unlock the full biomechanical picture for your whole stable.</div>
       </div>
 
       <div class="plans">
@@ -311,7 +296,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
               <span class="plan-amount">€0</span>
               <span class="plan-per">forever</span>
             </div>
-            <div class="plan-sub">Free trial of the platform</div>
+            <div class="plan-sub">Get started at no cost</div>
             <button class="plan-cta ghost" disabled>Your current plan</button>
             <div class="plan-note">No credit card needed</div>
           </div>
@@ -346,13 +331,13 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
             <div class="trial-nudge">
               <div class="trial-nudge-ic">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
               </div>
               <div class="trial-nudge-tx">
-                <b>Want to see everything first?</b>
-                <span>Unlock the full Pro toolkit free for 14 days, then return here — no charge unless you upgrade.</span>
+                <b>Ready for the full picture?</b>
+                <span>Unlock every metric, all 10 horse profiles and the full Live + VOD catalog with Pro.</span>
               </div>
-              <a class="trial-nudge-link" onclick="startTrial()">Start trial →</a>
+              <a class="trial-nudge-link" onclick="choosePlan('Pro Monthly')">Go Pro →</a>
             </div>
           </div>
         </div>
@@ -518,9 +503,6 @@ document.addEventListener('click', e => {
 function choosePlan(name) {
   var plan = name === 'Pro Yearly' ? 'yearly' : 'monthly';
   window.location = 'Checkout.html?plan=' + plan;
-}
-function startTrial() {
-  window.location = 'Checkout.html?plan=trial';
 }
 </script>
 </body>

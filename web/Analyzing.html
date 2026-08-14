@@ -104,7 +104,7 @@ body { display:flex; align-items:center; justify-content:center; min-height:100v
 
       <div class="stages" id="stages"></div>
 
-      <button class="bg-btn" onclick="window.location='Dashboard.html'">Continue in background</button>
+      <button class="bg-btn" onclick="goBackground()">Continue in background</button>
     </div>
   </div>
 
@@ -163,6 +163,23 @@ const timer = setInterval(() => {
     setTimeout(() => { window.location = 'VideoAnalysis.html'; }, 700);
   }
 }, reduce ? 250 : 180);
+
+function goBackground() {
+  var name = document.getElementById('cap-title').textContent || 'Your session';
+  alendisToast.queue({
+    type: 'info',
+    title: 'Analysis running in the background',
+    msg: "We'll email you at sigurdur@alendis.is the moment “" + name + "” is ready.",
+    action: 'Track in Videos →',
+    href: 'Videos.html',
+    duration: 8000
+  });
+  try {
+    localStorage.setItem('alendis.pendingAnalysis', JSON.stringify({ name: name, readyAt: Date.now() + 9000 }));
+  } catch (e) {}
+  window.location = 'Dashboard.html';
+}
 </script>
+<script src="toast.js"></script>
 </body>
 </html>

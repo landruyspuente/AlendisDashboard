@@ -224,31 +224,6 @@ label.flbl { display:block; font:500 13px/1 var(--font-sans); color:var(--text-2
         <div class="totrow grand"><span class="k">Total due today</span><span class="v" id="t-total">€26.90</span></div>
       </div>
 
-      <!-- Trial timeline (trial only) -->
-      <div class="timeline" id="trial-timeline" style="display:none">
-        <div class="timeline-title">
-          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          How your free trial works
-        </div>
-        <div class="tl-step">
-          <div class="tl-rail"></div>
-          <span class="tl-dot now"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <div class="tl-tx" style="flex:1"><b>Today — full Pro unlocked</b><span>Every metric, all horses, Live + VOD. €0 charged.</span></div>
-          <span class="tl-when" id="tl-d0">Jun 26</span>
-        </div>
-        <div class="tl-step">
-          <div class="tl-rail"></div>
-          <span class="tl-dot mid"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6l-10 7L2 6"/></svg></span>
-          <div class="tl-tx" style="flex:1"><b>Day 12 — we email you</b><span>A reminder 2 days before your trial ends.</span></div>
-          <span class="tl-when" id="tl-d12">Jul 8</span>
-        </div>
-        <div class="tl-step">
-          <span class="tl-dot end"><svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
-          <div class="tl-tx" style="flex:1"><b>Day 14 — back to Freemium</b><span>No automatic charge. Upgrade anytime to keep Pro.</span></div>
-          <span class="tl-when" id="tl-d14">Jul 10</span>
-        </div>
-      </div>
-
       <div class="trust">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         <span id="trust-tx">Secured by Stripe · 14-day money-back guarantee</span>
@@ -371,18 +346,6 @@ label.flbl { display:block; font:500 13px/1 var(--font-sans); color:var(--text-2
 <script>
 /* ── Plan + currency model ──────────────────────────────── */
 const PLANS = {
-  trial: {
-    label: 'Start your 14-day free trial',
-    name:  'Alendis Pro · 14-day free trial',
-    cadShort: 'due today',
-    cad: 'Free for 14 days',
-    then: 'Full Pro access for 14 days. Then you return to Freemium — no charge unless you upgrade.',
-    stream: 'Live events + full VOD catalog unlocked',
-    isTrial: true,
-    save: false,
-    price: { eur: 0, usd: 0 },
-    after: { eur: 26.90, usd: 29.05 },
-  },
   monthly: {
     label: 'Subscribe to Alendis Pro · Monthly',
     name:  'Alendis Pro · Monthly',
@@ -410,7 +373,7 @@ const SYM = { eur: '€', usd: '$' };
 let currency = 'eur';
 const params = new URLSearchParams(location.search);
 const pv = params.get('plan');
-let planKey = (pv === 'yearly' || pv === 'trial') ? pv : 'monthly';
+let planKey = (pv === 'yearly') ? pv : 'monthly';
 
 function fmt(n) {
   return SYM[currency] + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -419,7 +382,6 @@ function fmt(n) {
 function render() {
   const p = PLANS[planKey];
   const amt = p.price[currency];
-  const trial = !!p.isTrial;
 
   document.getElementById('sum-label').textContent = p.label;
   document.getElementById('sum-amount').textContent = fmt(amt);
@@ -427,13 +389,12 @@ function render() {
   document.getElementById('sum-then').textContent = p.then;
 
   document.getElementById('li-name').textContent = p.name;
-  document.getElementById('li-amt').textContent = trial ? 'Free' : fmt(amt);
+  document.getElementById('li-amt').textContent = fmt(amt);
   document.getElementById('li-cad').textContent = p.cad;
   document.getElementById('li-feat-stream').lastChild.textContent = p.stream;
 
-  // Trial-specific feature copy
   const f0 = document.querySelector('#li-feats li:nth-child(1)');
-  if (f0) f0.lastChild.textContent = trial ? 'Unlimited AI gait analyses' : '50 AI gait analyses per month';
+  if (f0) f0.lastChild.textContent = '50 AI gait analyses per month';
 
   document.getElementById('t-sub').textContent = fmt(p.save ? p.fullPrice[currency] : amt);
   const saveRow = document.getElementById('t-saverow');
@@ -445,30 +406,12 @@ function render() {
   }
   document.getElementById('t-total').textContent = fmt(amt);
 
-  // Trial mode UI
-  document.getElementById('trial-timeline').style.display = trial ? 'block' : 'none';
-  if (trial) {
-    document.getElementById('pay-label').textContent = 'Start free trial';
-    document.getElementById('trust-tx').textContent = 'Secured by Stripe · No charge today · cancel anytime';
-    document.getElementById('legal-tx').innerHTML = 'Your card is saved but <b>not charged</b>. When your 14-day trial ends you return to Freemium unless you upgrade. One free trial per account. See our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.';
-    renderDates();
-  } else {
-    document.getElementById('pay-label').textContent = 'Subscribe · ' + fmt(amt);
-    document.getElementById('trust-tx').textContent = 'Secured by Stripe · 14-day money-back guarantee';
-    document.getElementById('legal-tx').innerHTML = 'By subscribing, you authorise Alendis to charge you according to the terms until you cancel. See our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.';
-  }
+  document.getElementById('pay-label').textContent = 'Subscribe · ' + fmt(amt);
+  document.getElementById('trust-tx').textContent = 'Secured by Stripe · 14-day money-back guarantee';
+  document.getElementById('legal-tx').innerHTML = 'By subscribing, you authorise Alendis to charge you according to the terms until you cancel. See our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.';
 
   document.getElementById('cur-eur').classList.toggle('active', currency === 'eur');
   document.getElementById('cur-usd').classList.toggle('active', currency === 'usd');
-}
-
-function renderDates() {
-  const opts = { month: 'short', day: 'numeric' };
-  const d = (add) => { const t = new Date(); t.setDate(t.getDate() + add); return t.toLocaleDateString('en-US', opts); };
-  document.getElementById('tl-d0').textContent = d(0);
-  document.getElementById('tl-d12').textContent = d(12);
-  document.getElementById('tl-d14').textContent = d(14);
-  document.getElementById('li-cad').textContent = 'Free until ' + d(14);
 }
 
 function setCurrency(c) { currency = c; render(); }
@@ -486,11 +429,7 @@ function toggleSave() {
 
 function payNow() {
   const p = PLANS[planKey];
-  if (p.isTrial) {
-    alert('Starting 14-day free trial · €0 today · full Pro unlocked');
-  } else {
-    alert('Processing ' + p.name + ' · ' + fmt(p.price[currency]) + ' (' + currency.toUpperCase() + ')');
-  }
+  alert('Processing ' + p.name + ' · ' + fmt(p.price[currency]) + ' (' + currency.toUpperCase() + ')');
 }
 
 render();

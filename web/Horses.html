@@ -49,8 +49,8 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .usage-label { font:600 11px/1 var(--font-sans); color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:6px; }
 .usage-count { font:600 11px/1 var(--font-metric); color:rgba(255,255,255,0.5); font-variant-numeric:tabular-nums; }
 .usage-bar { height:5px; border-radius:3px; background:rgba(255,255,255,0.12); overflow:hidden; margin-bottom:11px; }
-.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#8B5CF6,#6366f1); }
-.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#7C3AED,#8B5CF6); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
+.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#0EA5E9,#5DC2F1); }
+.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#0C8ECB,#0EA5E9); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
 .usage-gopro:hover { opacity:0.9; }
 .sidebar-user { display:flex; align-items:center; gap:10px; padding:8px; border-radius:var(--r-md); cursor:pointer; transition:background 120ms; }
 .sidebar-user:hover { background:rgba(255,255,255,0.06); }
@@ -230,13 +230,14 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .new-dropdown-sep { height:1px; background:rgba(255,255,255,0.06); margin:4px 0; }
 * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,0.1) transparent; }
 </style>
+<style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#5DC2F1;background:rgba(93,194,241,0.12);border-radius:6px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
 </head>
 <body>
 <div class="shell">
 
   <!-- ── SIDEBAR ───────────────────────────────────────── -->
   <aside class="sidebar">
-    <div class="sidebar-logo">
+    <div class="sidebar-logo" style="cursor:pointer" onclick="window.location='Dashboard.html'" title="Go to My Workspace">
       <img src="../assets/brand/logo-white.svg" alt="Alendis"/>
     </div>
     <div style="position:relative;">
@@ -290,7 +291,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       <div class="usage-widget">
         <div class="usage-top">
           <span class="usage-label">
-            <svg width="12" height="12" fill="none" stroke="#A78BFA" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="12" height="12" fill="none" stroke="#5DC2F1" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Freemium
           </span>
           <span class="usage-count" id="usage-count">1 / 2 analyses</span>
@@ -298,15 +299,19 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         <div class="usage-bar"><div class="usage-bar-fill" id="usage-fill" style="width:50%"></div></div>
         <a class="usage-gopro" href="Subscription.html">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
-          Try Pro free
+          Go Pro
         </a>
       </div>
       <div class="sidebar-user" onclick="window.location='EditProfile.html'">
-        <div class="sb-avatar">SO</div>
-        <div style="flex:1;min-width:0">
-          <div class="sb-name">Sigurdur Ólafsson</div>
-          <div class="sb-role">Trainer · Freemium</div>
+        <div class="su-top">
+          <div class="sb-avatar">SO</div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Sigurdur Ólafsson</div>
+            <div class="sb-role">Trainer</div>
+          </div>
+          <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </div>
+        <div class="su-plan"><span class="su-plan-badge"><svg width="9" height="9" fill="currentColor" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Freemium plan</span><span class="su-trust"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Secure</span></div>
       </div>
     </div>
   </aside>
@@ -346,9 +351,11 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       </div>
       <div class="summary-stat">
         <div class="summary-stat-inner">
-          <div class="summary-val"><span class="summary-dot" style="background:#8B5CF6"></span>93.6<span style="font-size:14px;font-weight:500;color:var(--text-3)">%</span></div>
+          <div class="summary-val pro-only"><span class="summary-dot" style="background:#8B5CF6"></span>93.6<span style="font-size:14px;font-weight:500;color:var(--text-3)">%</span></div>
+          <div class="summary-val fm-only" style="font-size:22px"><span class="summary-dot" style="background:#22C55E"></span>Strong</div>
           <div class="summary-label">Avg. Symmetry</div>
-          <div class="summary-sub">herd average</div>
+          <div class="summary-sub pro-only">herd average</div>
+          <div class="summary-sub fm-only"><a href="Subscription.html" style="color:var(--pro-500,#2563EB);text-decoration:none;font-weight:600;">Unlock exact measurements →</a></div>
         </div>
       </div>
       <div class="summary-stat">
@@ -563,5 +570,7 @@ document.addEventListener('click', e => {
   }
 });
 </script>
+<script src="freemium-bar.js"></script>
+<script src="plan-toggle.js"></script>
 </body>
 </html>

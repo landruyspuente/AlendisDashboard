@@ -17,6 +17,7 @@
   --danger-500:#EF4444;
   --success-600:#1B9047; --success-bg:rgba(34,197,94,0.1);
   --ai-500:#8B5CF6; --ai-600:#7C3AED;
+  --pro-500:#2563EB; --pro-400:#3B82F6;
   --r-sm:4px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:20px;
   --sidebar-w:240px; --topbar-h:56px;
   --font-sans:"Inter",-apple-system,sans-serif;
@@ -45,8 +46,8 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .usage-label { font:600 11px/1 var(--font-sans); color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:6px; }
 .usage-count { font:600 11px/1 var(--font-metric); color:rgba(255,255,255,0.5); font-variant-numeric:tabular-nums; }
 .usage-bar { height:5px; border-radius:3px; background:rgba(255,255,255,0.12); overflow:hidden; margin-bottom:11px; }
-.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#8B5CF6,#6366f1); }
-.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#7C3AED,#8B5CF6); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
+.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#0EA5E9,#5DC2F1); }
+.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#0C8ECB,#0EA5E9); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
 .usage-gopro:hover { opacity:0.9; }
 .sidebar-user { display:flex; align-items:center; gap:10px; padding:8px; border-radius:var(--r-md); cursor:pointer; transition:background 120ms; }
 .sidebar-user:hover { background:rgba(255,255,255,0.06); }
@@ -68,11 +69,11 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .content::-webkit-scrollbar { width:5px; }
 .content::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.1); border-radius:3px; }
 
-.page-head { width:100%; max-width:620px; margin-bottom:24px; }
+.page-head { width:100%; max-width:744px; margin-bottom:24px; }
 .page-head-title { font:700 26px/1.2 var(--font-sans); letter-spacing:-0.5px; color:var(--text-1); }
 .page-head-sub   { font:400 14px/1.4 var(--font-sans); color:var(--text-3); margin-top:4px; }
 
-.form-card { width:100%; max-width:620px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); padding:30px; }
+.form-card { width:100%; max-width:744px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); padding:30px; }
 
 /* ── Section label ──────────────────────────────────────── */
 .sec-label { font:600 11px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; color:var(--text-3); margin-bottom:10px; }
@@ -87,6 +88,23 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .dz-title { font:600 15px/1.3 var(--font-sans); color:var(--text-1); }
 .dz-title b { color:var(--info-600); }
 .dz-sub { font:500 12px/1.4 var(--font-sans); color:var(--text-3); margin-top:4px; }
+
+/* ── Recording guide ──────────────────── */
+.rec-guide { display:flex; flex-direction:column; gap:16px; margin-top:14px; border:1px solid var(--border); border-radius:var(--r-xl); background:var(--surface); padding:16px 18px; }
+.rec-guide-main { min-width:0; }
+.rec-guide-title { font:600 12px/1 var(--font-sans); color:var(--text-1); margin-bottom:12px; display:flex; align-items:center; gap:7px; }
+.rec-guide-title svg { color:var(--info-600); }
+.rec-guide-row { display:flex; gap:10px; }
+.rec-item { flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; padding:12px 8px; border-radius:var(--r-lg); background:var(--bg); }
+.rec-item-ic { width:34px; height:34px; border-radius:9px; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--info-600); }
+.rec-item-lbl { font:600 12px/1.2 var(--font-sans); color:var(--text-1); }
+.rec-item-sub { font:400 10.5px/1.3 var(--font-sans); color:var(--text-3); }
+.rec-qr { display:flex; flex-direction:column; align-items:center; gap:14px; border-top:1px solid var(--border); padding-top:22px; text-align:center; }
+.rec-qr-code { width:204px; height:204px; border-radius:12px; border:1px solid var(--border); padding:12px; background:#fff; flex-shrink:0; }
+.rec-qr-tx { max-width:340px; }
+.rec-qr-tx b { display:block; font:600 14px/1.3 var(--font-sans); color:var(--text-1); }
+.rec-qr-tx span { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); }
+@media (max-width:560px) { .rec-qr { flex-direction:column; text-align:center; } }
 .dz-browse { display:inline-flex; align-items:center; gap:7px; padding:9px 18px; border-radius:var(--r-md); background:var(--neutral-950); color:#fff; font:600 13px/1 var(--font-sans); border:none; cursor:pointer; transition:opacity 150ms; }
 .dz-browse:hover { opacity:0.86; }
 
@@ -137,11 +155,11 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .btn-start:disabled { background:var(--bg); color:var(--text-dis); cursor:default; }
 
 /* ── Locked (exhausted) state ───────────────────────────── */
-.locked-card { width:100%; max-width:620px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); padding:44px 32px; text-align:center; }
-.locked-ic { width:60px; height:60px; border-radius:18px; background:linear-gradient(135deg,#7C3AED,#8B5CF6); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; color:#fff; }
+.locked-card { width:100%; max-width:744px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); padding:44px 32px; text-align:center; }
+.locked-ic { width:60px; height:60px; border-radius:18px; background:linear-gradient(135deg,var(--pro-500),var(--pro-400)); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; color:#fff; }
 .locked-title { font:700 20px/1.25 var(--font-sans); color:var(--text-1); margin-bottom:8px; letter-spacing:-0.3px; }
 .locked-body { font:400 14px/1.6 var(--font-sans); color:var(--text-3); max-width:400px; margin:0 auto 22px; }
-.locked-cta { display:inline-flex; align-items:center; gap:8px; padding:13px 26px; border-radius:9999px; background:linear-gradient(135deg,#7C3AED,#8B5CF6); color:#fff; font:600 14px/1 var(--font-sans); text-decoration:none; cursor:pointer; box-shadow:0 8px 22px rgba(124,58,237,0.3); }
+.locked-cta { display:inline-flex; align-items:center; gap:8px; padding:13px 26px; border-radius:9999px; background:linear-gradient(135deg,var(--pro-500),var(--pro-400)); color:#fff; font:600 14px/1 var(--font-sans); text-decoration:none; cursor:pointer; box-shadow:0 8px 22px rgba(124,58,237,0.3); }
 .locked-cta:hover { opacity:0.92; }
 .locked-note { font:400 12px/1.4 var(--font-sans); color:var(--text-dis); margin-top:12px; }
 .locked-price { display:flex; align-items:baseline; justify-content:center; gap:3px; margin:-2px 0 18px; }
@@ -149,7 +167,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .locked-price-per { font:500 14px/1 var(--font-sans); color:var(--text-3); }
 .locked-feats { list-style:none; text-align:left; max-width:320px; margin:0 auto 22px; display:flex; flex-direction:column; gap:10px; }
 .locked-feats li { display:flex; align-items:center; gap:10px; font:500 13.5px/1.35 var(--font-sans); color:var(--text-2); }
-.locked-feats li svg { flex-shrink:0; color:var(--ai-500); }
+.locked-feats li svg { flex-shrink:0; color:var(--pro-500); }
 
 @media (max-width:768px) { .sidebar { display:none; } .content { padding:24px 16px 48px; } }
 
@@ -161,6 +179,89 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .new-dropdown-item svg { flex-shrink:0; opacity:0.7; }
 .new-dropdown-sep { height:1px; background:rgba(255,255,255,0.06); margin:4px 0; }
 * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,0.1) transparent; }
+/* ── Analysis popup card ────────────────────────────────── */
+.an-overlay { position:fixed; inset:0; z-index:400; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(10,10,10,0.55); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+.an-overlay.open { display:flex; }
+.an-card { width:100%; max-width:396px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:0 30px 80px rgba(0,0,0,0.3); padding:22px; transform:translateY(8px) scale(0.98); opacity:0; transition:transform 260ms cubic-bezier(.16,1,.3,1), opacity 260ms; }
+.an-overlay.open .an-card { transform:none; opacity:1; }
+.an-head { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.an-thumb { width:46px; height:46px; border-radius:10px; object-fit:cover; flex-shrink:0; background:var(--neutral-900); }
+.an-head-main { flex:1; min-width:0; }
+.an-eyebrow { display:flex; align-items:center; gap:6px; font:600 10px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; color:var(--info-600); margin-bottom:5px; }
+.an-eyebrow .dot { width:6px; height:6px; border-radius:50%; background:var(--info-500); animation:anpulse 1.2s infinite; }
+.an-title { font:600 14px/1.3 var(--font-sans); color:var(--text-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.an-sub { font:400 12px/1.3 var(--font-sans); color:var(--text-3); margin-top:2px; }
+.an-close { width:28px; height:28px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text-3); cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:color 120ms,border-color 120ms; }
+.an-close:hover { color:var(--text-1); border-color:var(--border-strong); }
+.an-pctrow { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:9px; }
+.an-pct { font:700 30px/1 var(--font-metric); letter-spacing:-1px; color:var(--text-1); font-variant-numeric:tabular-nums; }
+.an-step { font:500 12px/1.3 var(--font-sans); color:var(--text-2); text-align:right; }
+.an-track { height:6px; border-radius:3px; background:var(--bg); overflow:hidden; margin-bottom:11px; }
+.an-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--info-600),var(--info-400-dk)); width:0%; transition:width 180ms linear; }
+.an-eta { display:flex; align-items:center; gap:6px; font:400 12px/1 var(--font-sans); color:var(--text-3); margin-bottom:16px; }
+.an-dots { display:flex; gap:6px; margin-bottom:18px; }
+.an-dots i { flex:1; height:4px; border-radius:2px; background:var(--bg); transition:background 200ms; }
+.an-dots i.done { background:var(--info-500); }
+.an-dots i.active { background:var(--info-400-dk); }
+.an-actions { display:flex; gap:9px; }
+.an-bg { flex:1; padding:11px; border-radius:var(--r-lg); border:1px solid var(--border-strong); background:var(--surface); color:var(--text-2); font:600 13px/1 var(--font-sans); cursor:pointer; transition:border-color 120ms,color 120ms; }
+.an-bg:hover { border-color:var(--text-3); color:var(--text-1); }
+.an-view { flex:1; display:none; align-items:center; justify-content:center; gap:7px; padding:11px; border-radius:var(--r-lg); background:var(--info-500); color:#fff; font:600 13px/1 var(--font-sans); text-decoration:none; cursor:pointer; transition:opacity 120ms; }
+.an-view:hover { opacity:0.9; }
+@keyframes anpulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+</style>
+<style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#5DC2F1;background:rgba(93,194,241,0.12);border-radius:6px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
+<style id="quota-css">
+/* ── Free framing check + spend confirmation ──────────── */
+.usage-free-note { font:400 10.5px/1.4 var(--font-sans); color:rgba(255,255,255,0.42); margin:-4px 0 10px; }
+.btn-check { margin-right:auto; display:flex; align-items:center; gap:8px; padding:12px 18px; border-radius:var(--r-lg); border:1px solid var(--border); background:var(--surface); font:600 13.5px/1 var(--font-sans); color:var(--text-2); cursor:pointer; transition:border-color .15s,color .15s; }
+.btn-check:hover:not(:disabled) { border-color:var(--border-strong); color:var(--text-1); }
+.btn-check:disabled { color:var(--text-dis); cursor:default; }
+.btn-check .ck-free { font:700 9.5px/1 var(--font-sans); letter-spacing:0.06em; text-transform:uppercase; padding:3px 6px; border-radius:4px; background:var(--success-bg); color:var(--success-700,#15803D); }
+.btn-check:disabled .ck-free { background:var(--bg); color:var(--text-dis); }
+.ck-result { display:none; margin-top:12px; padding:14px 16px; border-radius:var(--r-lg); border:1px solid var(--border); background:var(--bg); }
+.ck-result.show { display:block; }
+.ck-result.pass { background:var(--success-bg); border-color:rgba(34,197,94,0.22); }
+.ck-result.fail { background:rgba(220,38,38,0.07); border-color:rgba(220,38,38,0.22); }
+.ck-res-head { display:flex; align-items:center; gap:8px; font:700 12.5px/1.2 var(--font-sans); color:var(--text-1); margin-bottom:9px; }
+.ck-result.pass .ck-res-head { color:#15803D; }
+.ck-result.fail .ck-res-head { color:#B42318; }
+.ck-res-list { display:flex; flex-direction:column; gap:6px; }
+.ck-res-item { display:flex; align-items:flex-start; gap:8px; font:400 12.5px/1.45 var(--font-sans); color:var(--text-2); }
+.ck-res-item svg { flex-shrink:0; margin-top:1px; }
+.ck-res-foot { margin-top:11px; padding-top:11px; border-top:1px solid rgba(0,0,0,0.07); font:500 12px/1.5 var(--font-sans); color:var(--text-2); }
+.ck-res-foot b { color:var(--text-1); }
+.ck-steps { display:flex; flex-direction:column; gap:9px; margin:16px 0 4px; }
+.ck-step { display:flex; align-items:center; gap:9px; font:500 12.5px/1 var(--font-sans); color:var(--text-dis); transition:color .2s; }
+.ck-step.on { color:var(--text-1); }
+.ck-step.done { color:var(--text-3); }
+.ck-dot { width:14px; height:14px; border-radius:50%; border:1.5px solid var(--border-strong); flex-shrink:0; display:grid; place-items:center; }
+.ck-step.on .ck-dot { border-color:var(--info-500); box-shadow:0 0 0 3px rgba(14,165,233,0.13); }
+.ck-step.done .ck-dot { border-color:var(--success-500,#22C55E); background:var(--success-500,#22C55E); }
+.ck-step.done .ck-dot svg { display:block; }
+.ck-dot svg { display:none; }
+.cf-note { display:flex; gap:10px; padding:12px 14px; border-radius:var(--r-md); background:var(--bg); border:1px solid var(--border); margin-bottom:16px; }
+.cf-note.warn { background:rgba(245,158,11,0.09); border-color:rgba(245,158,11,0.24); }
+.cf-note.ok { background:var(--success-bg); border-color:rgba(34,197,94,0.2); }
+.cf-note svg { flex-shrink:0; margin-top:1px; }
+.cf-note-tx { font:500 12.5px/1.5 var(--font-sans); color:var(--text-2); }
+.cf-note-tx b { color:var(--text-1); }
+.cf-clip { display:flex; align-items:center; gap:11px; padding:11px; border-radius:var(--r-md); border:1px solid var(--border); margin-bottom:14px; }
+.cf-clip-thumb { width:52px; height:34px; border-radius:6px; background:var(--neutral-900); flex-shrink:0; display:grid; place-items:center; color:rgba(255,255,255,0.6); }
+.cf-clip-name { font:600 12.5px/1.3 var(--font-sans); color:var(--text-1); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.cf-clip-meta { font:400 11.5px/1.3 var(--font-sans); color:var(--text-3); margin-top:2px; }
+.cf-cost { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0 0; border-top:1px solid var(--border); margin-top:2px; }
+.cf-cost-l { font:500 12.5px/1 var(--font-sans); color:var(--text-3); }
+.cf-cost-r { font:700 13px/1 var(--font-metric,var(--font-sans)); color:var(--text-1); font-variant-numeric:tabular-nums; }
+.cf-actions { display:flex; flex-direction:column; gap:8px; margin-top:18px; }
+.cf-primary { width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding:13px; border-radius:var(--r-lg); background:var(--info-500); color:#fff; font:600 13.5px/1 var(--font-sans); border:none; cursor:pointer; }
+.cf-primary:hover { opacity:0.9; }
+.cf-secondary { width:100%; padding:11px; border-radius:var(--r-lg); border:1px solid var(--border); background:var(--surface); font:500 13px/1 var(--font-sans); color:var(--text-2); cursor:pointer; }
+.cf-secondary:hover { border-color:var(--border-strong); color:var(--text-1); }
+.cf-ghost { width:100%; padding:8px; border:none; background:none; font:500 12.5px/1 var(--font-sans); color:var(--text-3); cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+.cf-ghost:hover { color:var(--text-1); }
+.locked-free { display:flex; align-items:center; gap:9px; justify-content:center; margin-top:16px; padding:11px 14px; border-radius:var(--r-lg); background:var(--success-bg); border:1px solid rgba(34,197,94,0.2); font:500 12.5px/1.4 var(--font-sans); color:#15803D; }
+.locked-free svg { flex-shrink:0; }
 </style>
 </head>
 <body>
@@ -168,7 +269,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
   <!-- Sidebar -->
   <aside class="sidebar">
-    <div class="sidebar-logo">
+    <div class="sidebar-logo" style="cursor:pointer" onclick="window.location='Dashboard.html'" title="Go to My Workspace">
       <img src="../assets/brand/logo-white.svg" alt="Alendis"/>
     </div>
     <div style="position:relative;">
@@ -220,23 +321,28 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       <div class="usage-widget">
         <div class="usage-top">
           <span class="usage-label">
-            <svg width="12" height="12" fill="none" stroke="#A78BFA" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="12" height="12" fill="none" stroke="#5DC2F1" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Freemium
           </span>
           <span class="usage-count" id="usage-count">1 / 2 analyses</span>
         </div>
         <div class="usage-bar"><div class="usage-bar-fill" id="usage-fill" style="width:50%"></div></div>
+        <div class="usage-free-note" id="usage-free-note">Framing checks are free &amp; unlimited</div>
         <a class="usage-gopro" href="Subscription.html">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
-          Try Pro free
+          Go Pro
         </a>
       </div>
       <div class="sidebar-user" onclick="window.location='EditProfile.html'">
-        <div class="sb-avatar">SO</div>
-        <div style="flex:1;min-width:0">
-          <div class="sb-name">Sigurdur Ólafsson</div>
-          <div class="sb-role">Trainer · Freemium</div>
+        <div class="su-top">
+          <div class="sb-avatar">SO</div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Sigurdur Ólafsson</div>
+            <div class="sb-role">Trainer</div>
+          </div>
+          <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </div>
+        <div class="su-plan"><span class="su-plan-badge"><svg width="9" height="9" fill="currentColor" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Freemium plan</span><span class="su-trust"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Secure</span></div>
       </div>
     </div>
   </aside>
@@ -268,6 +374,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         <!-- Dropzone / file -->
         <div class="field-block">
           <div class="sec-label">Video</div>
+          <input type="file" id="file-input" accept="video/mp4,video/quicktime,video/*" onchange="onFile(event)" style="display:none"/>
           <div class="dropzone" id="dropzone" onclick="document.getElementById('file-input').click()">
             <div class="dz-ic">
               <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
@@ -280,7 +387,40 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               Browse files
             </button>
-            <input id="file-input" type="file" accept="video/mp4,video/quicktime,video/*" style="display:none" onchange="onFile(event)"/>
+          </div>
+
+          <!-- Recording guide -->
+          <div class="rec-guide">
+            <div class="rec-guide-main">
+              <div class="rec-guide-title">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                What makes a good clip
+              </div>
+              <div class="rec-guide-row">
+                <div class="rec-item">
+                  <span class="rec-item-ic"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+                  <span class="rec-item-lbl">30–60 seconds</span>
+                  <span class="rec-item-sub">Long enough to catch a rhythm</span>
+                </div>
+                <div class="rec-item">
+                  <span class="rec-item-ic"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M2 7h4l2-2h8l2 2h4v12H2z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+                  <span class="rec-item-lbl">Side angle</span>
+                  <span class="rec-item-sub">Film the horse side-on, full body</span>
+                </div>
+                <div class="rec-item">
+                  <span class="rec-item-ic"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path d="M4 18l4-9 3 5 3-7 3 8"/><path d="M2 20h20"/></svg></span>
+                  <span class="rec-item-lbl">Walk, trot or canter</span>
+                  <span class="rec-item-sub">One steady gait works best</span>
+                </div>
+              </div>
+            </div>
+            <div class="rec-qr">
+              <img class="rec-qr-code" src="../assets/qr-record.png" alt="Scan to record from your phone"/>
+              <div class="rec-qr-tx">
+                <b>Record from your phone</b>
+                <span>Scan to open the camera on mobile and film hands-free.</span>
+              </div>
+            </div>
           </div>
 
           <div class="file-card" id="file-card">
@@ -302,7 +442,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
         <!-- Horse chips -->
         <div class="field-block">
-          <div class="sec-label">Horse</div>
+          <div class="sec-label">Attach to profile</div>
           <div class="chips" id="chips"></div>
           <div class="chip-input" id="chip-input">
             <input id="new-horse-name" placeholder="Nickname…" onkeydown="onNewHorseKey(event)"/>
@@ -322,6 +462,13 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
           <input class="sess-input" id="session" type="text" value="Morning Session — Arena 02"/>
         </div>
 
+        <!-- Framing check verdict -->
+        <div class="ck-result" id="ck-result">
+          <div class="ck-res-head" id="ck-res-head"></div>
+          <div class="ck-res-list" id="ck-res-list"></div>
+          <div class="ck-res-foot" id="ck-res-foot"></div>
+        </div>
+
         <!-- Freemium notice -->
         <div class="free-note last" id="free-note">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -329,6 +476,11 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         </div>
 
         <div class="actions">
+          <button class="btn-check" id="btn-check" disabled onclick="runCheck()">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+            Check my framing
+            <span class="ck-free">Free</span>
+          </button>
           <button class="btn-cancel" onclick="window.location='Dashboard.html'">Cancel</button>
           <button class="btn-start" id="btn-start" disabled onclick="startAnalysis()">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
@@ -356,7 +508,11 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
           See more with Pro
           <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <div class="locked-note">14-day free trial · cancel anytime</div>
+        <div class="locked-note">Cancel anytime</div>
+        <div class="locked-free">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          Framing checks stay free &mdash; keep testing clips while you decide.
+        </div>
       </div>
 
     </div>
@@ -377,28 +533,43 @@ const FREE_LIMIT = 2;
 function getUsed() { return parseInt(localStorage.getItem('alendis_analyses_used') || '1', 10); }
 function setUsed(n) { localStorage.setItem('alendis_analyses_used', String(n)); }
 
+function isPro() { return document.body.getAttribute('data-plan') === 'pro'; }
 function applyUsage() {
   const used = Math.min(getUsed(), FREE_LIMIT);
   const remaining = FREE_LIMIT - used;
   document.getElementById('usage-count').textContent = used + ' / ' + FREE_LIMIT + ' analyses';
   document.getElementById('usage-fill').style.width = (used / FREE_LIMIT * 100) + '%';
 
+  if (isPro()) {
+    // Pro has no analysis cap — never gate the form.
+    document.getElementById('form-card').style.display = '';
+    document.getElementById('locked-card').style.display = 'none';
+    const n = document.getElementById('free-note');
+    const t = document.getElementById('free-note-tx');
+    if (n) n.classList.remove('last');
+    if (t) t.textContent = 'Unlimited analyses included with Pro';
+    return;
+  }
   if (remaining <= 0) {
     document.getElementById('form-card').style.display = 'none';
     document.getElementById('locked-card').style.display = 'block';
     return;
   }
   // Last-one warning vs normal
+  document.getElementById('form-card').style.display = '';
+  document.getElementById('locked-card').style.display = 'none';
   const note = document.getElementById('free-note');
   const tx = document.getElementById('free-note-tx');
   if (remaining === 1) {
     note.classList.add('last');
-    tx.textContent = 'This is your last free analysis · ' + used + ' of ' + FREE_LIMIT + ' used';
+    tx.textContent = 'This is your last free analysis · ' + used + ' of ' + FREE_LIMIT + ' used — check the framing first, it’s free';
   } else {
     note.classList.remove('last');
-    tx.textContent = remaining + ' of ' + FREE_LIMIT + ' free analyses remaining';
+    tx.textContent = remaining + ' of ' + FREE_LIMIT + ' free analyses remaining · framing checks don’t count';
   }
 }
+
+document.addEventListener('alendis:planchange', applyUsage);
 
 /* ── File handling ──────────────────────────────────────── */
 let hasFile = false;
@@ -415,6 +586,8 @@ function onFile(e) {
 }
 function showFile(name, size) {
   hasFile = true;
+  ckVerdict = null;
+  document.getElementById('ck-result').className = 'ck-result';
   document.getElementById('file-name').textContent = name;
   document.getElementById('file-size').textContent = fmtSize(size);
   document.getElementById('dropzone').style.display = 'none';
@@ -423,6 +596,8 @@ function showFile(name, size) {
 }
 function clearFile() {
   hasFile = false;
+  ckVerdict = null;
+  document.getElementById('ck-result').className = 'ck-result';
   document.getElementById('file-input').value = '';
   document.getElementById('dropzone').style.display = 'flex';
   document.getElementById('file-card').classList.remove('show');
@@ -491,27 +666,247 @@ function confirmNewHorse() {
 }
 
 /* ── Start ──────────────────────────────────────────────── */
-function refreshStart() { document.getElementById('btn-start').disabled = !hasFile; }
+function refreshStart() {
+  document.getElementById('btn-start').disabled = !hasFile || (ckVerdict && !ckVerdict.ok);
+  document.getElementById('btn-check').disabled = !hasFile;
+}
+
+/* Framing check — free, never spends an analysis.
+   Alendis alone decides whether a clip is worth an analysis. */
+let ckVerdict = null;
+const CK_STEPS = ['Reading the clip','Finding the horse','Checking frame &amp; light'];
+function judgeClip(name) {
+  let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 9973;
+  const ok = h % 3 !== 0;
+  return ok ? {
+    ok: true,
+    head: 'Good to analyze',
+    items: [
+      { s: 'ok', t: 'Horse stays in frame the whole clip' },
+      { s: 'ok', t: 'Side view, full body visible' },
+      { s: 'warn', t: 'Slightly backlit &mdash; still readable' }
+    ],
+    foot: '<b>This clip will give a full report.</b> Nothing was charged for the check.'
+  } : {
+    ok: false,
+    head: "We won't spend an analysis on this clip",
+    items: [
+      { s: 'ok', t: 'Video decodes fine' },
+      { s: 'bad', t: 'Horse leaves the frame for about 3 seconds' },
+      { s: 'bad', t: 'Too dark to track hoof contact' }
+    ],
+    foot: '<b>Your 2 analyses are untouched.</b> Film from further back with the sun behind you, then check again &mdash; free, as many times as you need.'
+  };
+}
+function runCheck() {
+  if (!hasFile) return;
+  const name = document.getElementById('file-name').textContent;
+  const ov = document.getElementById('ck-overlay');
+  const list = document.getElementById('ck-step-list');
+  list.innerHTML = CK_STEPS.map((s, i) => '<div class="ck-step" data-i="' + i + '"><span class="ck-dot"><svg width="8" height="8" fill="none" stroke="#fff" stroke-width="3.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>' + s + '</div>').join('');
+  ov.classList.add('open');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const per = reduce ? 260 : 900;
+  CK_STEPS.forEach((s, i) => {
+    setTimeout(() => {
+      [...list.children].forEach((el, j) => { el.className = 'ck-step' + (j < i ? ' done' : j === i ? ' on' : ''); });
+    }, i * per);
+  });
+  setTimeout(() => {
+    [...list.children].forEach(el => { el.className = 'ck-step done'; });
+    setTimeout(() => { ov.classList.remove('open'); showVerdict(judgeClip(name)); }, reduce ? 200 : 450);
+  }, CK_STEPS.length * per);
+}
+function showVerdict(v) {
+  ckVerdict = v;
+  const box = document.getElementById('ck-result');
+  box.className = 'ck-result show ' + (v.ok ? 'pass' : 'fail');
+  document.getElementById('ck-res-head').innerHTML =
+    (v.ok ? '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'
+          : '<svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12" y2="16.5"/></svg>') + v.head;
+  const ic = { ok: '<svg width="14" height="14" fill="none" stroke="#22C55E" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+    warn: '<svg width="14" height="14" fill="none" stroke="#D97706" stroke-width="2.4" viewBox="0 0 24 24"><path d="M10.3 3.6L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12" y2="17"/></svg>',
+    bad: '<svg width="14" height="14" fill="none" stroke="#DC2626" stroke-width="2.4" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>' };
+  document.getElementById('ck-res-list').innerHTML = v.items.map(i => '<div class="ck-res-item">' + ic[i.s] + '<span>' + i.t + '</span></div>').join('');
+  document.getElementById('ck-res-foot').innerHTML = v.foot;
+  refreshStart();
+}
+
+/* Spend confirmation — no analysis leaves the account unasked */
 function startAnalysis() {
   if (!hasFile) return;
-  setUsed(Math.min(getUsed() + 1, FREE_LIMIT));
+  if (isPro()) { doStart(); return; }
+  const used = Math.min(getUsed(), FREE_LIMIT);
+  const left = FREE_LIMIT - used;
+  document.getElementById('cf-title').textContent = left === 1
+    ? 'This uses your last free analysis'
+    : 'This will use 1 of your ' + FREE_LIMIT + ' analyses';
+  document.getElementById('cf-clip-name').textContent = document.getElementById('file-name').textContent;
+  document.getElementById('cf-clip-meta').textContent = document.getElementById('file-size').textContent;
+  document.getElementById('cf-cost-r').textContent = left + ' → ' + (left - 1) + ' left';
+  const note = document.getElementById('cf-note');
+  const ntx = document.getElementById('cf-note-tx');
+  const checked = !!ckVerdict;
+  note.className = 'cf-note ' + (checked ? 'ok' : 'warn');
+  ntx.innerHTML = checked
+    ? '<b>Framing checked.</b> Alendis confirmed this clip is worth analyzing.'
+    : "<b>You haven't checked this clip yet.</b> The framing check is free and takes seconds — it's the difference between a real report and a wasted analysis.";
+  document.getElementById('cf-check-btn').style.display = checked ? 'none' : '';
+  document.getElementById('cf-go').className = checked ? 'cf-primary' : 'cf-secondary';
+  document.getElementById('cf-overlay').classList.add('open');
+}
+function closeConfirm() { document.getElementById('cf-overlay').classList.remove('open'); }
+function confirmCheck() { closeConfirm(); runCheck(); }
+function confirmStart() { closeConfirm(); doStart(); }
+function doStart() {
+  if (!isPro()) setUsed(Math.min(getUsed() + 1, FREE_LIMIT));
   const sessionTitle = document.getElementById('session').value || 'New Session';
   const horseObj = [...HORSES, ...extraHorses].find(h => h.id === selectedHorse);
+  const horseName = horseObj ? horseObj.name : 'New horse';
   try {
     const LS_KEY = 'alendis.cal.events';
     const events = JSON.parse(localStorage.getItem(LS_KEY)) || [];
     const t = new Date();
     const iso = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
-    events.push({ id: Math.random().toString(36).slice(2), date: iso, note: sessionTitle, horse: horseObj ? horseObj.name : '', type: 'video' });
+    events.push({ id: Math.random().toString(36).slice(2), date: iso, note: sessionTitle, horse: horseName, type: 'video' });
     localStorage.setItem(LS_KEY, JSON.stringify(events));
   } catch(e) {}
-  const title = encodeURIComponent(sessionTitle);
-  window.location = 'Analyzing.html?session=' + title + '&horse=' + selectedHorse;
+  openAnalyzePopup(sessionTitle, horseName);
+}
+
+/* ── Analysis popup engine ──────────────────────────────── */
+const AN_STAGES = ['Decoding frames','Detecting keypoints','Tracking skeleton','Computing gait metrics','Generating insights'];
+let anTimer = null, anProgress = 0, anSession = '';
+function openAnalyzePopup(sessionTitle, horseName) {
+  anSession = sessionTitle;
+  document.getElementById('an-title').textContent = sessionTitle;
+  document.getElementById('an-sub').textContent = horseName + ' · 2:34';
+  const dots = document.getElementById('an-dots');
+  dots.innerHTML = AN_STAGES.map(() => '<i></i>').join('');
+  anProgress = 0;
+  document.getElementById('an-eyebrow-tx').textContent = 'AI is analyzing';
+  document.getElementById('an-view').style.display = 'none';
+  document.getElementById('an-bg').style.display = '';
+  document.getElementById('an-close').style.display = '';
+  anPaint();
+  document.getElementById('an-overlay').classList.add('open');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  clearInterval(anTimer);
+  anTimer = setInterval(() => {
+    anProgress = Math.min(100, anProgress + (reduce ? 25 : 2.5));
+    anPaint();
+    if (anProgress >= 100) { clearInterval(anTimer); anComplete(); }
+  }, reduce ? 250 : 180);
+}
+function anPaint() {
+  const pct = Math.round(anProgress);
+  const stage = Math.min(Math.floor(anProgress/100*AN_STAGES.length), AN_STAGES.length-1);
+  document.getElementById('an-pct').textContent = pct + '%';
+  document.getElementById('an-fill').style.width = anProgress + '%';
+  document.getElementById('an-step').textContent = AN_STAGES[stage] + ' · ' + (stage+1) + ' of ' + AN_STAGES.length;
+  const secs = Math.max(1, Math.round(40*(1-anProgress/100)));
+  document.getElementById('an-eta').textContent = anProgress >= 100 ? 'Analysis complete' : '~' + secs + 's remaining';
+  const dots = document.getElementById('an-dots').children;
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = i < stage ? 'done' : (i === stage && anProgress < 100 ? 'active' : (anProgress >= 100 ? 'done' : ''));
+  }
+}
+function anComplete() {
+  document.getElementById('an-eyebrow-tx').textContent = 'Analysis complete';
+  document.getElementById('an-bg').style.display = 'none';
+  document.getElementById('an-close').style.display = 'none';
+  document.getElementById('an-view').style.display = 'flex';
+  setTimeout(() => { window.location = 'VideoAnalysis.html'; }, 1400);
+}
+function analyzeBackground() {
+  clearInterval(anTimer);
+  document.getElementById('an-overlay').classList.remove('open');
+  try {
+    if (window.alendisToast) alendisToast.queue({
+      type: 'info',
+      title: 'Analysis running in the background',
+      msg: "We'll email you at sigurdur@alendis.is the moment “" + anSession + "” is ready.",
+      action: 'Track in Videos →', href: 'Videos.html', duration: 8000
+    });
+    localStorage.setItem('alendis.pendingAnalysis', JSON.stringify({ name: anSession, readyAt: Date.now() + 9000 }));
+  } catch(e) {}
+  window.location = 'Dashboard.html';
 }
 
 /* init */
 applyUsage();
 renderChips();
 </script>
+<script src="freemium-bar.js"></script>
+<script src="plan-toggle.js"></script>
+<div class="an-overlay" id="ck-overlay">
+  <div class="an-card" style="max-width:360px;">
+    <div class="an-eyebrow" style="margin-bottom:6px;"><span class="dot"></span>Free framing check</div>
+    <div class="an-title" style="margin-bottom:2px;">Looking at your clip</div>
+    <div class="an-sub">This costs nothing and never touches your analyses.</div>
+    <div class="ck-steps" id="ck-step-list"></div>
+  </div>
+</div>
+<div class="an-overlay" id="cf-overlay" onclick="if(event.target===this)closeConfirm()">
+  <div class="an-card" style="max-width:400px;">
+    <div class="an-title" id="cf-title" style="margin-bottom:14px;">This will use 1 of your 2 analyses</div>
+    <div class="cf-note" id="cf-note">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12" y2="16.5"/></svg>
+      <div class="cf-note-tx" id="cf-note-tx"></div>
+    </div>
+    <div class="cf-clip">
+      <div class="cf-clip-thumb"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg></div>
+      <div style="min-width:0;">
+        <div class="cf-clip-name" id="cf-clip-name">clip.mp4</div>
+        <div class="cf-clip-meta" id="cf-clip-meta">18.4 MB</div>
+      </div>
+    </div>
+    <div class="cf-cost">
+      <span class="cf-cost-l">Free analyses</span>
+      <span class="cf-cost-r" id="cf-cost-r">2 &rarr; 1 left</span>
+    </div>
+    <div class="cf-actions">
+      <button class="cf-primary" id="cf-check-btn" onclick="confirmCheck()">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
+        Check my framing first &mdash; free
+      </button>
+      <button class="cf-primary" id="cf-go" onclick="confirmStart()">Use 1 analysis &amp; start</button>
+      <button class="cf-ghost" onclick="closeConfirm()">Not yet</button>
+    </div>
+  </div>
+</div>
+<!-- Analysis popup card -->
+<div class="an-overlay" id="an-overlay">
+  <div class="an-card">
+    <div class="an-head">
+      <img class="an-thumb" id="an-thumb" src="../assets/photos/horse-2-gallop.jpg" alt=""/>
+      <div class="an-head-main">
+        <div class="an-eyebrow"><span class="dot"></span><span id="an-eyebrow-tx">AI is analyzing</span></div>
+        <div class="an-title" id="an-title">Session</div>
+        <div class="an-sub" id="an-sub">Horse</div>
+      </div>
+      <button class="an-close" id="an-close" onclick="analyzeBackground()" title="Continue in background">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="an-pctrow">
+      <span class="an-pct" id="an-pct">0%</span>
+      <span class="an-step" id="an-step">Decoding frames · 1 of 5</span>
+    </div>
+    <div class="an-track"><div class="an-fill" id="an-fill"></div></div>
+    <div class="an-eta">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span id="an-eta">~40s remaining</span>
+    </div>
+    <div class="an-dots" id="an-dots"></div>
+    <div class="an-actions">
+      <button class="an-bg" id="an-bg" onclick="analyzeBackground()">Continue in background</button>
+      <a class="an-view" id="an-view" href="VideoAnalysis.html">View results
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+<script src="toast.js"></script>
 </body>
 </html>

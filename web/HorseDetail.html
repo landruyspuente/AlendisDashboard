@@ -231,13 +231,14 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .new-dropdown-sep { height:1px; background:rgba(255,255,255,0.06); margin:4px 0; }
 * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,0.1) transparent; }
 </style>
+<style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#5DC2F1;background:rgba(93,194,241,0.12);border-radius:6px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
 </head>
 <body>
 <div class="shell">
 
   <!-- ── SIDEBAR ───────────────────────────────────────── -->
   <aside class="sidebar">
-    <div class="sidebar-logo">
+    <div class="sidebar-logo" style="cursor:pointer" onclick="window.location='Dashboard.html'" title="Go to My Workspace">
       <img src="../assets/brand/logo-white.svg" alt="Alendis"/>
     </div>
     <div style="position:relative;">
@@ -288,11 +289,14 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
     </a>
     <div class="sidebar-bottom">
       <div class="sidebar-user">
-        <div class="sb-avatar">LP</div>
-        <div style="flex:1;min-width:0">
-          <div class="sb-name">Landruys Puente</div>
-          <div class="sb-role">Owner · Free plan</div>
+        <div class="su-top">
+          <div class="sb-avatar">LP</div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Landruys Puente</div>
+            <div class="sb-role">Owner</div>
+          </div>
         </div>
+        <div class="su-plan"><span class="su-plan-badge"><svg width="9" height="9" fill="currentColor" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Free plan</span><span class="su-trust"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Secure</span></div>
       </div>
     </div>
   </aside>
@@ -416,7 +420,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
                     <div class="score-icon" style="background:rgba(14,165,233,0.08);color:var(--info-500)">
                       <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                     </div>
-                    <div><div class="score-name">Biomechanics</div><div class="score-sub">PRO</div></div>
+                    <div><div class="score-name">Biomechanics</div><div class="score-sub fm-only">PRO</div></div>
                     <div><span class="score-badge optimal">OPTIMAL</span></div>
                     <div class="score-val">0</div>
                   </div>
@@ -728,5 +732,6 @@ document.addEventListener('click', e => {
   }
 })();
 </script>
+<script src="plan-toggle.js"></script>
 </body>
 </html>

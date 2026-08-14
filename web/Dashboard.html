@@ -72,8 +72,13 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .nav-item .nav-arrow { margin-left:auto; opacity:0.4; }
 .sidebar-divider { height:1px; background:rgba(255,255,255,0.06); margin:8px 16px; }
 .sidebar-bottom { margin-top:auto; padding:12px; border-top:1px solid rgba(255,255,255,0.06); }
-.sidebar-user { display:flex; align-items:center; gap:10px; padding:8px; border-radius:var(--r-md); cursor:pointer; transition:background 120ms; }
-.sidebar-user:hover { background:rgba(255,255,255,0.06); }
+.sidebar-user { display:block; padding:10px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); cursor:pointer; transition:background 120ms,border-color 120ms; }
+.sidebar-user:hover { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.14); }
+.su-top { display:flex; align-items:center; gap:10px; }
+.su-plan { display:flex; align-items:center; gap:8px; margin-top:9px; padding-top:9px; border-top:1px solid rgba(255,255,255,0.08); }
+.su-plan-badge { display:inline-flex; align-items:center; gap:5px; font:700 9.5px/1 var(--font-sans); letter-spacing:0.5px; text-transform:uppercase; color:#5DC2F1; background:rgba(93,194,241,0.12); border-radius:6px; padding:4px 8px; }
+.su-trust { margin-left:auto; display:inline-flex; align-items:center; gap:5px; font:500 10.5px/1 var(--font-sans); color:rgba(255,255,255,0.42); }
+.su-trust svg { color:#4ADE80; flex-shrink:0; }
 .sb-avatar { width:32px; height:32px; border-radius:50%; background:var(--info-500); color:#fff; display:flex; align-items:center; justify-content:center; font:700 13px/1 var(--font-sans); flex-shrink:0; }
 .sb-name { font:600 12px/1.3 var(--font-sans); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sb-role { font:400 11px/1.2 var(--font-sans); color:rgba(255,255,255,0.4); }
@@ -112,6 +117,10 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
   position:relative; overflow:hidden;
 }
 .hero-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+.hero-guide { display:none; position:absolute; top:12px; right:12px; z-index:2; display:inline-flex; align-items:center; gap:5px; padding:5px 10px 5px 8px; border-radius:var(--r-full); border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.68); font:600 10.5px/1 var(--font-sans); letter-spacing:0.02em; cursor:pointer; transition:background .15s,color .15s,border-color .15s; }
+.hero-guide:hover { background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.32); color:#fff; }
+body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
+.hero-guide svg { flex-shrink:0; opacity:.8; }
 
 .hero-card.dark {
   background:var(--neutral-950);
@@ -524,8 +533,8 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .usage-label { font:600 11px/1 var(--font-sans); color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:6px; }
 .usage-count { font:600 11px/1 var(--font-metric,var(--font-sans)); color:rgba(255,255,255,0.5); font-variant-numeric:tabular-nums; }
 .usage-bar { height:5px; border-radius:3px; background:rgba(255,255,255,0.12); overflow:hidden; margin-bottom:11px; }
-.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#8B5CF6,#6366f1); }
-.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#7C3AED,#8B5CF6); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
+.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#0EA5E9,#5DC2F1); }
+.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#0C8ECB,#0EA5E9); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
 .usage-gopro:hover { opacity:0.9; }
 
 /* ── Empty state ─────────────────────────────────────────── */
@@ -554,6 +563,230 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .vod-watch:hover { opacity:0.8; }
 .vod-share { width:32px; height:32px; border-radius:50%; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-3); transition:border-color 120ms; flex-shrink:0; }
 .vod-share:hover { border-color:var(--border-strong); }
+
+/* Phase 0 layout: stacked actions + a dominant tutorial card */
+body.is-new .workspace-top { grid-template-columns:1fr 1.25fr; align-items:start; }
+body.is-new .workspace-left .hero-cards { grid-template-columns:1fr; }
+.tut-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); padding:20px 22px 22px; cursor:pointer; transition:box-shadow 150ms var(--ease-standard,ease), transform 150ms; }
+.tut-card:hover { box-shadow:var(--shadow-md); transform:translateY(-1px); }
+.tut-card-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--info-600); }
+.tut-card-title { font:700 20px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); margin-top:9px; }
+.tut-card-sub { font:400 13px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; }
+.tut-card-frame { position:relative; margin-top:16px; border-radius:var(--r-lg); overflow:hidden; background:#0A0A0A; aspect-ratio:16/10; }
+.tut-card-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+.tut-card-play { position:absolute; inset:0; display:grid; place-items:center; }
+.tut-card-play i { width:60px; height:60px; border-radius:50%; background:rgba(255,255,255,0.95); display:grid; place-items:center; box-shadow:0 4px 16px rgba(0,0,0,0.32); }
+.tut-card-play svg { margin-left:3px; }
+
+/* Shot plan card (Direction B) */
+.shot-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); padding:20px 22px 22px; }
+.shot-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--info-600); }
+.shot-title { font:700 20px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); margin-top:9px; }
+.shot-list { list-style:none; display:flex; flex-direction:column; gap:9px; margin:14px 0 0; padding:0; }
+.shot-list li { display:flex; align-items:center; gap:10px; font:400 13px/1.35 var(--font-sans); color:var(--text-2); }
+.shot-list li span { flex-shrink:0; width:21px; height:21px; border-radius:50%; background:var(--bg); color:var(--text-3); font:600 11px/1 var(--font-metric,var(--font-sans)); display:grid; place-items:center; }
+.shot-note { margin-top:14px; padding:11px 12px; border-radius:var(--r-lg); background:#FFFDF3; border:1px solid rgba(245,158,11,0.28); font:400 12px/1.45 var(--font-sans); color:#7C5A1E; }
+.shot-btn { margin-top:14px; width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:var(--r-md); border:1.4px solid var(--border-strong); background:var(--surface); color:var(--text-1); font:600 13px/1 var(--font-sans); cursor:pointer; }
+.shot-btn:hover { background:var(--bg); }
+
+/* ── Sample analysis (Direction A) ───────────────────────── */
+.sample-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:24px; }
+.sample-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:18px 22px 16px; border-bottom:1px solid var(--border); }
+.sample-eyebrow { display:flex; align-items:center; gap:8px; font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3); }
+.sample-tag { padding:3px 7px; border-radius:5px; background:var(--bg); border:1px solid var(--border); color:var(--text-2); letter-spacing:0.6px; }
+.sample-title { font:700 19px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); margin-top:9px; }
+.sample-sub { font:400 13.5px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:520px; text-wrap:pretty; }
+.sample-open { flex-shrink:0; display:flex; align-items:center; gap:7px; padding:10px 14px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); color:var(--text-1); font:600 12.5px/1 var(--font-sans); text-decoration:none; white-space:nowrap; }
+.sample-open:hover { border-color:var(--border-strong); background:var(--bg); }
+.sample-body { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:20px; padding:20px 22px; align-items:stretch; }
+@media (max-width:1100px) { .sample-body { grid-template-columns:1fr; } }
+.sample-frame { position:relative; border-radius:var(--r-lg); overflow:hidden; background:#0A0A0A; min-height:206px; }
+.sample-frame img { width:100%; height:100%; object-fit:cover; display:block; opacity:0.94; }
+.sample-frame-badge { position:absolute; left:11px; top:11px; display:flex; align-items:center; gap:6px; padding:5px 9px; border-radius:999px; background:rgba(10,10,10,0.66); backdrop-filter:blur(6px); color:#fff; font:600 10.5px/1 var(--font-sans); letter-spacing:0.5px; text-transform:uppercase; }
+.sample-frame-dot { width:6px; height:6px; border-radius:50%; background:#27E36C; }
+.sample-frame-cap { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 11px; background:linear-gradient(to top,rgba(0,0,0,0.78),rgba(0,0,0,0)); color:#fff; font:600 12px/1.35 var(--font-sans); }
+.sample-frame-cap span { display:block; font:400 11.5px/1.35 var(--font-sans); color:rgba(255,255,255,0.7); margin-top:2px; }
+.sample-right { display:flex; flex-direction:column; gap:12px; min-width:0; }
+.sample-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+@media (max-width:1360px) { .sample-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.sample-metric { border:1px solid var(--border); border-radius:var(--r-md); background:var(--bg); padding:12px 13px; display:flex; flex-direction:column; gap:7px; min-width:0; }
+.sample-metric-top { display:flex; align-items:center; gap:8px; }
+.sample-metric-top img { width:24px; height:24px; object-fit:contain; opacity:0.8; flex-shrink:0; }
+.sample-metric-name { font:600 10px/1.2 var(--font-sans); letter-spacing:0.5px; text-transform:uppercase; color:var(--text-3); }
+.sample-metric-val { font:700 22px/1 var(--font-metric,var(--font-sans)); color:var(--text-1); letter-spacing:-0.5px; }
+.sample-metric-val i { font:600 11px/1 var(--font-sans); font-style:normal; color:var(--text-3); margin-left:3px; }
+.sample-insight { display:flex; gap:11px; align-items:flex-start; padding:13px 15px; border-radius:var(--r-lg); background:var(--bg); border:1px solid var(--border); }
+.sample-insight-ic { width:28px; height:28px; border-radius:8px; background:var(--ai-500,#7C5CFF); display:grid; place-items:center; flex-shrink:0; }
+.sample-insight-tx { font:400 13px/1.55 var(--font-sans); color:var(--text-2); text-wrap:pretty; }
+.sample-insight-tx b { color:var(--text-1); }
+.sample-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:15px 22px; border-top:1px solid var(--border); background:var(--bg); }
+.sample-foot-tx { font:400 13px/1.45 var(--font-sans); color:var(--text-2); }
+.sample-foot-tx b { color:var(--text-1); font-weight:600; }
+.sample-foot-btn { flex-shrink:0; display:flex; align-items:center; gap:8px; padding:11px 17px; border-radius:var(--r-md); border:none; background:var(--neutral-950,#111); color:#fff; font:600 13px/1 var(--font-sans); text-decoration:none; cursor:pointer; }
+.sample-foot-btn:hover { opacity:0.9; }
+/* Direction switch (first-run content) */
+body.is-new .dir-bd, body.is-new .dir-a, body.is-new .dir-e { display:none !important; }
+body.is-new.dir-plan:not(.is-first) .dir-bd { display:grid !important; }
+body.is-new.dir-sample:not(.is-first) .dir-a { display:block !important; }
+body.is-new.dir-steps:not(.is-first) .dir-e { display:block !important; }
+/* Direction E owns the top of the page — the stepper replaces welcome + hero cards */
+body.is-new.dir-steps .welcome-card, body.is-new.dir-steps .workspace-top { display:none !important; }
+
+/* ── Phase 1: first result is in ──────────────────────── */
+.first-only { display:none; }
+body.is-first .first-only.as-block { display:block; }
+body.is-first .first-only.as-grid { display:grid; }
+/* Phase 1 replaces every phase-0 surface */
+body.is-first .welcome-card, body.is-first .steps-card, body.is-first .plan-row, body.is-first .sample-card.dir-a,
+body.is-first .workspace-top, body.is-first .ai-insight.new-only { display:none !important; }
+body.is-first .dir-bd, body.is-first .dir-a, body.is-first .dir-e { display:none !important; }
+
+.res-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:14px; }
+.res-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:19px 24px 17px; border-bottom:1px solid var(--border); }
+.res-eyebrow { display:flex; align-items:center; gap:8px; font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--success-700,#1B9047); }
+.res-dot { width:6px; height:6px; border-radius:50%; background:#27E36C; }
+.res-title { font:700 23px/1.2 var(--font-sans); letter-spacing:-0.5px; color:var(--text-1); margin-top:9px; }
+.res-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:560px; text-wrap:pretty; }
+.res-actions { flex-shrink:0; display:flex; align-items:center; gap:9px; }
+.res-btn { display:flex; align-items:center; gap:8px; padding:12px 18px; border-radius:var(--r-md); border:none; background:var(--neutral-950,#111); color:#fff; font:600 13px/1 var(--font-sans); text-decoration:none; cursor:pointer; white-space:nowrap; }
+.res-btn:hover { opacity:0.9; }
+.res-btn.ghost { background:var(--surface); border:1px solid var(--border); color:var(--text-1); }
+.res-btn.ghost:hover { background:var(--bg); opacity:1; }
+.res-body { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:18px; padding:18px 24px 22px; }
+@media (max-width:1100px) { .res-body { grid-template-columns:1fr; } }
+.res-frame { position:relative; border-radius:var(--r-lg); overflow:hidden; background:#0A0A0A; min-height:186px; }
+.res-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+.res-frame-cap { position:absolute; left:0; right:0; bottom:0; padding:22px 12px 11px; background:linear-gradient(to top,rgba(0,0,0,0.8),rgba(0,0,0,0)); color:#fff; font:600 12px/1.35 var(--font-sans); }
+.res-frame-cap span { display:block; font:400 11.5px/1.35 var(--font-sans); color:rgba(255,255,255,0.7); margin-top:2px; }
+.res-right { display:flex; flex-direction:column; gap:11px; min-width:0; }
+.res-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+@media (max-width:1360px) { .res-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.res-insight { display:flex; gap:11px; align-items:flex-start; padding:13px 15px; border-radius:var(--r-lg); background:var(--bg); border:1px solid var(--border); }
+.res-insight-ic { width:28px; height:28px; border-radius:8px; background:var(--ai-500,#7C5CFF); display:grid; place-items:center; flex-shrink:0; }
+.res-insight-tx { font:400 13px/1.55 var(--font-sans); color:var(--text-2); text-wrap:pretty; }
+.res-insight-tx b { color:var(--text-1); }
+
+/* What unlocks next — two cards */
+.next-row { grid-template-columns:1fr 1fr; gap:14px; margin-bottom:24px; }
+@media (max-width:1024px) { .next-row { grid-template-columns:1fr; } }
+.next-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); padding:20px 22px 22px; display:flex; flex-direction:column; }
+.next-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--info-600); }
+.next-card.gated .next-eyebrow { color:var(--text-3); }
+.next-title { font:700 18px/1.25 var(--font-sans); letter-spacing:-0.35px; color:var(--text-1); margin-top:9px; }
+.next-desc { font:400 13.5px/1.55 var(--font-sans); color:var(--text-3); margin-top:6px; text-wrap:pretty; }
+.next-body { flex:1; margin-top:14px; }
+.next-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.next-slot { border:1px solid var(--border); border-radius:var(--r-md); background:var(--bg); padding:12px 13px; }
+.next-slot-lb { font:600 10px/1.2 var(--font-sans); letter-spacing:0.5px; text-transform:uppercase; color:var(--text-3); }
+.next-slot-val { font:700 20px/1 var(--font-metric,var(--font-sans)); color:var(--text-1); margin-top:7px; letter-spacing:-0.4px; }
+.next-slot.empty .next-slot-val { color:var(--text-dis); }
+.next-slot.empty { border-style:dashed; background:transparent; }
+.next-locked { display:flex; flex-direction:column; gap:8px; }
+.next-lock-row { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--bg); }
+.next-lock-row svg { color:var(--text-dis); flex-shrink:0; }
+.next-lock-name { font:500 13px/1.3 var(--font-sans); color:var(--text-2); flex:1; min-width:0; }
+.next-lock-blur { width:52px; height:9px; border-radius:5px; background:linear-gradient(90deg,var(--border-strong),var(--border)); }
+.next-btn { margin-top:16px; align-self:flex-start; display:flex; align-items:center; gap:8px; padding:11px 17px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); color:var(--text-1); font:600 13px/1 var(--font-sans); text-decoration:none; cursor:pointer; }
+.next-btn:hover { background:var(--bg); border-color:var(--border-strong); }
+.next-btn.primary { background:var(--neutral-950,#111); border-color:var(--neutral-950,#111); color:#fff; }
+.next-btn.primary:hover { opacity:0.9; background:var(--neutral-950,#111); }
+
+/* ── Guided steps (Direction E) ───────────────────────── */
+.steps-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:24px; }
+.steps-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:20px 24px 18px; border-bottom:1px solid var(--border); }
+.steps-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--info-600); }
+.steps-title { font:700 22px/1.2 var(--font-sans); letter-spacing:-0.5px; color:var(--text-1); margin-top:9px; }
+.steps-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; }
+.steps-prog { flex-shrink:0; text-align:right; }
+.steps-prog-num { font:700 15px/1 var(--font-metric,var(--font-sans)); color:var(--text-1); }
+.steps-prog-lb { font:600 10px/1 var(--font-sans); letter-spacing:0.7px; text-transform:uppercase; color:var(--text-3); margin-top:6px; }
+.steps-prog-bar { width:120px; height:4px; border-radius:2px; background:var(--border-strong); margin-top:9px; overflow:hidden; }
+.steps-prog-bar i { display:block; height:100%; width:25%; background:var(--info-500); border-radius:2px; }
+.steps-list { display:flex; flex-direction:column; }
+.step-row { display:grid; grid-template-columns:34px minmax(0,1fr) auto; gap:16px; align-items:center; padding:17px 24px; border-bottom:1px solid var(--border); }
+.step-row:last-child { border-bottom:none; }
+.step-row.locked { opacity:0.52; }
+.step-row.current { background:rgba(14,165,233,0.045); }
+.step-num { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font:600 12px/1 var(--font-metric,var(--font-sans)); background:var(--bg); color:var(--text-3); border:1px solid var(--border); }
+.step-row.done .step-num { background:var(--info-500); border-color:var(--info-500); color:#fff; }
+.step-row.current .step-num { background:var(--neutral-950,#111); border-color:var(--neutral-950,#111); color:#fff; }
+.step-tx { min-width:0; }
+.step-name { font:600 15px/1.3 var(--font-sans); color:var(--text-1); }
+.step-desc { font:400 13px/1.5 var(--font-sans); color:var(--text-3); margin-top:3px; text-wrap:pretty; }
+.step-links { display:flex; align-items:center; gap:14px; margin-top:8px; }
+.step-link { font:600 12.5px/1 var(--font-sans); color:var(--info-600); text-decoration:none; cursor:pointer; background:none; border:none; padding:0; display:flex; align-items:center; gap:5px; }
+.step-link:hover { text-decoration:underline; }
+.step-action { flex-shrink:0; display:flex; align-items:center; gap:8px; padding:11px 18px; border-radius:var(--r-md); border:none; background:var(--neutral-950,#111); color:#fff; font:600 13px/1 var(--font-sans); text-decoration:none; cursor:pointer; white-space:nowrap; }
+.step-action:hover { opacity:0.9; }
+.step-action.ghost { background:var(--surface); border:1px solid var(--border); color:var(--text-1); }
+.step-action.ghost:hover { background:var(--bg); opacity:1; }
+.step-state { flex-shrink:0; font:600 11px/1 var(--font-sans); letter-spacing:0.5px; text-transform:uppercase; color:var(--text-3); padding:7px 10px; border-radius:6px; background:var(--bg); border:1px solid var(--border); }
+.step-state.done { color:var(--info-600); background:rgba(14,165,233,0.1); border-color:rgba(14,165,233,0.22); }
+.steps-foot { padding:15px 24px; background:var(--bg); border-top:1px solid var(--border); font:400 13px/1.45 var(--font-sans); color:var(--text-2); }
+.steps-foot b { color:var(--text-1); font-weight:600; }
+@media (max-width:900px) { .step-row { grid-template-columns:34px minmax(0,1fr); } .step-row .step-action, .step-row .step-state { grid-column:2; justify-self:start; } }
+body.is-new .workspace-top { grid-template-columns:1fr !important; }
+body.is-new .workspace-left .hero-cards { display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px !important; }
+/* Plan + tutorial row: 20 / 80 */
+.plan-row { grid-template-columns:minmax(0,40%) minmax(0,60%); gap:14px; align-items:stretch; margin-bottom:24px; }
+@media (max-width:1024px) { .plan-row { grid-template-columns:1fr; } }
+.plan-row .shot-card { display:flex; flex-direction:column; padding:0; }
+.plan-row .shot-sec { flex:1; display:flex; flex-direction:column; padding:16px 22px 17px; }
+.plan-row .shot-sec + .shot-sec { border-top:1px solid var(--border); }
+.plan-row .shot-sec .shot-list { flex:1; }
+.shot-list.check li span { background:rgba(39,227,108,0.14); color:var(--success-700,#1B9047); }
+.plan-row .tut-card { display:flex; flex-direction:column; }
+.plan-row .tut-card-frame { flex:1; min-height:234px; aspect-ratio:auto; background:#0A0A0A; }
+.plan-row .shot-list { gap:7px; margin-top:11px; }
+.plan-row .tut-card-frame img { width:100%; height:100%; object-fit:cover; }
+
+/* ── Tutorial tile + modal (Direction D) ─────────────────── */
+.tut-thumb { position:relative; width:62px; height:44px; border-radius:var(--r-md); overflow:hidden; background:#0A0A0A; flex-shrink:0; }
+.tut-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.tut-play { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
+.tut-play svg { color:#111; background:rgba(255,255,255,0.94); border-radius:50%; padding:5px; box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+.tut-modal { position:fixed; inset:0; z-index:120; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(9,12,18,0.82); }
+.tut-modal.open { display:flex; }
+.tut-panel { background:var(--surface); border-radius:var(--r-2xl); box-shadow:var(--shadow-lg); max-width:min(1280px,95vw); width:100%; overflow:hidden; }
+.tut-panel-head { padding:20px 24px 14px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.tut-panel-head h3 { font:700 19px/1.25 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
+.tut-panel-head p { font:400 13px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; }
+.tut-close { flex-shrink:0; width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text-2); cursor:pointer; display:grid; place-items:center; }
+.tut-close:hover { background:var(--bg); }
+.tut-frame { position:relative; margin:0 20px; border-radius:var(--r-lg); overflow:hidden; background:#0A0A0A; aspect-ratio:16/9; max-height:calc(100vh - 210px); }
+.tut-fs { flex-shrink:0; display:flex; align-items:center; gap:7px; padding:9px 13px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); color:var(--text-1); font:600 12px/1 var(--font-sans); cursor:pointer; }
+.tut-fs:hover { background:var(--bg); border-color:var(--border-strong); }
+.tut-head-actions { display:flex; align-items:center; gap:9px; flex-shrink:0; }
+.tut-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+.tut-frame video { width:100%; height:100%; object-fit:contain; display:block; background:#0A0A0A; }
+.tut-frame-play { position:absolute; inset:0; display:grid; place-items:center; }
+.tut-frame-play span { width:58px; height:58px; border-radius:50%; background:rgba(255,255,255,0.94); display:grid; place-items:center; box-shadow:0 4px 16px rgba(0,0,0,0.34); }
+/* End card */
+.tut-end { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; padding:28px; background:rgba(8,10,14,0.86); backdrop-filter:blur(4px); z-index:3; }
+.tut-end.show { display:flex; }
+.tut-end .tut-end-logo { width:44px; height:44px; flex:0 0 auto; object-fit:contain; margin-bottom:16px; filter:brightness(0) invert(1); }
+.tut-end-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.2px; text-transform:uppercase; color:rgba(255,255,255,0.6); }
+.tut-end-title { font:700 28px/1.15 var(--font-sans); letter-spacing:-0.6px; color:#fff; margin-top:10px; }
+.tut-end-sub { font:400 14px/1.5 var(--font-sans); color:rgba(255,255,255,0.68); margin-top:8px; max-width:400px; text-wrap:pretty; }
+.tut-end-actions { display:flex; align-items:center; gap:10px; margin-top:20px; }
+.tut-end-btn { display:flex; align-items:center; gap:8px; padding:13px 20px; border-radius:var(--r-md); border:none; background:#fff; color:#111; font:600 14px/1 var(--font-sans); text-decoration:none; cursor:pointer; }
+.tut-end-btn:hover { opacity:0.9; }
+.tut-end-again { display:flex; align-items:center; gap:7px; padding:13px 16px; border-radius:var(--r-md); border:1px solid rgba(255,255,255,0.3); background:transparent; color:rgba(255,255,255,0.9); font:600 13px/1 var(--font-sans); cursor:pointer; }
+.tut-end-again:hover { background:rgba(255,255,255,0.1); }
+.tut-note { padding:14px 24px 22px; font:400 12px/1.5 var(--font-sans); color:var(--text-dis); }
+
+/* ── Help "?" button + slide-tutorial modal ─────────────── */
+.help-btn { width:32px; height:32px; flex-shrink:0; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text-2); font:700 14px/1 var(--font-sans); cursor:pointer; display:grid; place-items:center; transition:background .15s,color .15s,border-color .15s; }
+.help-btn:hover { background:var(--bg); color:var(--text-1); border-color:var(--border-strong); }
+.help-btn.has-dot { position:relative; }
+.help-btn.has-dot::after { content:''; position:absolute; top:-1px; right:-1px; width:8px; height:8px; border-radius:50%; background:var(--info-500); border:2px solid var(--surface); }
+.guide-modal { position:fixed; inset:0; z-index:140; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(9,12,18,0.84); }
+.guide-modal.open { display:flex; }
+.guide-panel { position:relative; width:min(1000px,94vw); height:min(900px,94vh); background:#0b0b0d; border:1px solid var(--border); border-radius:var(--r-2xl); overflow:hidden; box-shadow:var(--shadow-lg); }
+.guide-panel iframe { width:100%; height:100%; border:0; display:block; background:#0b0b0d; }
+.guide-close { position:absolute; top:12px; right:12px; z-index:5; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); background:rgba(20,20,24,0.72); color:#fff; cursor:pointer; display:grid; place-items:center; backdrop-filter:blur(6px); }
+.guide-close:hover { background:rgba(48,48,54,0.92); border-color:#fff; }
+@media (max-width:640px) { .guide-modal { padding:0; } .guide-panel { width:100vw; height:100vh; border:0; border-radius:0; } }
 
 /* ── Card wrapper ───────────────────────────────────────── */
 .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); box-shadow:var(--shadow-sm); }
@@ -665,13 +898,28 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .is-new .new-only.as-block { display:block; }
 .is-new .new-only.as-flex { display:flex; }
 .is-new .new-only.as-grid { display:grid; }
+/* Phase 0 = nothing analysed yet: no sales pressure anywhere in the chrome */
+body.is-new .al-fbar { display:none !important; }
+body.is-new .content, body.is-new .scroll-body { padding-bottom:0 !important; }
+body.is-new .usage-widget.old-only { display:none !important; }
+
+/* Email preview modal */
+.mail-modal { position:fixed; inset:0; z-index:130; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(9,12,18,0.72); }
+.mail-modal.open { display:flex; }
+.mail-panel { width:100%; max-width:720px; height:calc(100vh - 48px); background:var(--surface); border-radius:var(--r-2xl); box-shadow:var(--shadow-xl); display:flex; flex-direction:column; overflow:hidden; }
+.mail-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:18px 22px 14px; border-bottom:1px solid var(--border); }
+.mail-head h3 { font:700 16px/1.25 var(--font-sans); color:var(--text-1); }
+.mail-head p { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); margin-top:4px; }
+.mail-body { flex:1; min-height:0; background:#F2F1EE; }
+.mail-body iframe { width:100%; height:100%; border:0; display:block; }
+.mail-modal .tut-close { flex-shrink:0; }
 
 /* Welcome / onboarding banner */
-.welcome-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:22px 24px; margin-bottom:20px; box-shadow:var(--shadow-sm); }
-.welcome-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--info-600); margin-bottom:8px; }
+.welcome-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:15px 24px 16px; margin-bottom:20px; box-shadow:var(--shadow-sm); }
+.welcome-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--info-600); margin-bottom:7px; }
 .welcome-title { font:700 22px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); }
-.welcome-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:6px; max-width:440px; }
-.onboard-steps { display:flex; gap:10px; margin-top:18px; }
+.welcome-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.onboard-steps { display:flex; gap:10px; margin-top:13px; }
 .onboard-step { flex:1; display:flex; flex-direction:column; gap:7px; }
 .onboard-bar { height:4px; border-radius:2px; background:var(--border-strong); }
 .onboard-step.done .onboard-bar { background:var(--info-500); }
@@ -711,7 +959,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
   <!-- ── SIDEBAR ───────────────────────────────────────── -->
   <aside class="sidebar">
-    <div class="sidebar-logo">
+    <div class="sidebar-logo" style="cursor:pointer" onclick="window.location='Dashboard.html'" title="Go to My Workspace">
       <img src="../assets/brand/logo-white.svg" alt="Alendis"/>
     </div>
     <div style="position:relative;">
@@ -762,10 +1010,20 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       VOD
     </a>
     <div class="sidebar-bottom">
-      <div class="usage-widget">
+      <div class="usage-widget new-only as-block" style="background:rgba(39,227,108,0.07);border-color:rgba(39,227,108,0.18);">
+        <div class="usage-top" style="margin-bottom:6px;">
+          <span class="usage-label">
+            <svg width="12" height="12" fill="none" stroke="var(--success-400-dk)" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Free plan
+          </span>
+        </div>
+        <div style="font:600 12px/1.4 var(--font-sans);color:rgba(255,255,255,0.9);" id="nu-quota-title">2 analyses included</div>
+        <div style="font:400 11px/1.45 var(--font-sans);color:rgba(255,255,255,0.45);margin-top:3px;" id="nu-quota-sub">Nothing to pay to see your first result.</div>
+      </div>
+      <div class="usage-widget old-only">
         <div class="usage-top">
           <span class="usage-label">
-            <svg width="12" height="12" fill="none" stroke="#A78BFA" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="12" height="12" fill="none" stroke="#5DC2F1" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Freemium
           </span>
           <span class="usage-count" id="usage-count">1 / 2 analyses</span>
@@ -773,16 +1031,22 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         <div class="usage-bar"><div class="usage-bar-fill" id="usage-fill" style="width:50%"></div></div>
         <a class="usage-gopro" href="Subscription.html">
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
-          Try Pro free
+          Go Pro
         </a>
       </div>
       <div class="sidebar-user" onclick="window.location='EditProfile.html'">
-        <div class="sb-avatar">SO</div>
-        <div style="flex:1;min-width:0">
-          <div class="sb-name">Sigurdur Ólafsson</div>
-          <div class="sb-role">Trainer · Freemium</div>
+        <div class="su-top">
+          <div class="sb-avatar">SO</div>
+          <div style="flex:1;min-width:0">
+            <div class="sb-name">Sigurdur Ólafsson</div>
+            <div class="sb-role">Trainer</div>
+          </div>
+          <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         </div>
-        <svg width="14" height="14" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        <div class="su-plan">
+          <span class="su-plan-badge"><svg width="9" height="9" fill="currentColor" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Freemium plan</span>
+          <span class="su-trust"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>Secure</span>
+        </div>
       </div>
     </div>
   </aside>
@@ -800,6 +1064,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         <img src="../assets/brand/icon-white.svg" style="width:18px;height:18px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
         ASK · Alendis AI
       </button>
+      <button class="help-btn" id="help-btn" onclick="openGuide()" aria-label="How Alendis works" title="How Alendis works">?</button>
       <div class="user-avatar" onclick="window.location='EditProfile.html'">S</div>
     </header>
 
@@ -861,6 +1126,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       <div class="hero-cards">
         <!-- Upload Video — dark -->
         <div class="hero-card dark" onclick="window.location='Upload.html'" style="cursor:pointer;">
+          <button class="hero-guide" onclick="event.stopPropagation();openGuide();" aria-label="See how it works before you upload"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.4-3 4"/><line x1="12" y1="17.5" x2="12" y2="17.5"/></svg>How it works</button>
           <div class="hero-icon">
             <svg width="26" height="26" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           </div>
@@ -897,42 +1163,21 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
           <span class="insight-tile-arrow">&rarr;</span>
           <div class="insight-tile-dots" id="attn-dots" onclick="event.stopPropagation();"></div>
         </div>
-        <a class="insight-tile upsell" href="Subscription.html">
-          <div class="insight-tile-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.44.9 1.03.9 1.6h5.2c0-.57.3-1.16.9-1.6A6 6 0 0 0 12 3z"/></svg></div>
+        <a class="insight-tile" href="#" onclick="openGuide();return false;">
+          <div class="tut-thumb"><img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/><span class="tut-play"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
           <div class="insight-tile-tx">
-            <div class="insight-tile-label">Did you know?</div>
-            <div class="insight-tile-body"><strong>Did you know 60% of stride asymmetries are invisible to the naked eye?</strong></div>
-            <div class="insight-tile-sub">Record your horse — see what you're missing</div>
+            <div class="insight-tile-label">See it end to end &middot; 8 steps</div>
+            <div class="insight-tile-body"><strong>From upload to results</strong></div>
+            <div class="insight-tile-sub">Walk the whole flow at your own pace.</div>
           </div>
           <span class="insight-tile-arrow">&rarr;</span>
         </a>
       </div>
 
-      <!-- Insight tiles — new user (mirror returning layout) -->
-      <div class="stats-row new-only as-grid">
-        <a class="insight-tile" href="Upload.html">
-          <div class="insight-tile-icon" style="background:rgba(14,165,233,0.1);color:var(--info-600);"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg></div>
-          <div class="insight-tile-tx">
-            <div class="insight-tile-label">Get started</div>
-            <div class="insight-tile-body"><strong>Upload your first video</strong></div>
-            <div class="insight-tile-sub">See stride, symmetry &amp; gait quality in minutes.</div>
-          </div>
-          <span class="insight-tile-arrow">&rarr;</span>
-        </a>
-        <a class="insight-tile upsell" href="Subscription.html">
-          <div class="insight-tile-icon"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.44.9 1.03.9 1.6h5.2c0-.57.3-1.16.9-1.6A6 6 0 0 0 12 3z"/></svg></div>
-          <div class="insight-tile-tx">
-            <div class="insight-tile-label">Did you know?</div>
-            <div class="insight-tile-body"><strong>Did you know 60% of stride asymmetries are invisible to the naked eye?</strong></div>
-            <div class="insight-tile-sub">Record your horse — see what you're missing</div>
-          </div>
-          <span class="insight-tile-arrow">&rarr;</span>
-        </a>
-      </div>
       </div><!-- /workspace-left -->
 
       <!-- ── Scheduling calendar ────────────────────────── -->
-      <div class="cal-card">
+      <div class="cal-card old-only">
         <div class="cal-head">
           <div>
             <div class="cal-title" id="cal-title">Month</div>
@@ -953,6 +1198,228 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         <div class="cal-agenda" id="cal-agenda"></div>
       </div>
       </div><!-- /workspace-top -->
+
+      <!-- Plan + tutorial row (new user) — Directions B + D -->
+      <div class="plan-row new-only dir-bd as-grid">
+        <div class="shot-card">
+          <div class="shot-sec">
+            <div class="shot-eyebrow">Going to film?</div>
+            <div class="shot-title">Four things to get right</div>
+            <ul class="shot-list">
+              <li><span>1</span>Side-on, whole horse in frame</li>
+              <li><span>2</span>One straight pass — no turning</li>
+              <li><span>3</span>Good, even light — avoid backlight</li>
+              <li><span>4</span>15 to 30 seconds of steady gait</li>
+            </ul>
+          </div>
+          <div class="shot-sec">
+            <div class="shot-eyebrow">Already have the clip?</div>
+            <div class="shot-title">Check before you upload</div>
+            <ul class="shot-list check">
+              <li><span><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>One continuous take — no cuts</li>
+              <li><span><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Normal speed — no slow motion</li>
+              <li><span><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MP4 or MOV, up to 500 MB</li>
+            </ul>
+            <button class="shot-btn" onclick="emailShotPlan()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+              Email me the plan
+            </button>
+          </div>
+        </div>
+        <div class="tut-card" onclick="openTutorial()">
+          <div class="tut-card-eyebrow">See it end to end &middot; 0:43</div>
+          <div class="tut-card-title">From upload to results</div>
+          <div class="tut-card-sub">Watch the whole flow before you film — no sound needed.</div>
+          <div class="tut-card-frame">
+            <img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/>
+            <span class="tut-card-play"><i><svg width="20" height="20" fill="#111" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guided steps (new user) — Direction E -->
+      <div class="steps-card new-only dir-e as-block">
+        <div class="steps-head">
+          <div>
+            <div class="steps-eyebrow">Welcome to Alendis</div>
+            <div class="steps-title">Four steps to your first report</div>
+            <div class="steps-sub">About ten minutes of your time — most of it waiting for the analysis.</div>
+          </div>
+          <div class="steps-prog">
+            <div class="steps-prog-num">1 / 4</div>
+            <div class="steps-prog-lb">Done</div>
+            <div class="steps-prog-bar"><i></i></div>
+          </div>
+        </div>
+        <div class="steps-list">
+          <div class="step-row done">
+            <div class="step-num"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="step-tx">
+              <div class="step-name">Create your account</div>
+              <div class="step-desc">Done — your first two analyses are already on the account.</div>
+            </div>
+            <span class="step-state done">Complete</span>
+          </div>
+          <div class="step-row current">
+            <div class="step-num">2</div>
+            <div class="step-tx">
+              <div class="step-name">Film a clip — or find one you already have</div>
+              <div class="step-desc">Side-on, one straight pass, 15 to 30 seconds of steady gait. You'll need someone to hold the phone.</div>
+              <div class="step-links">
+                <a class="step-link" href="#" onclick="openTutorial();return false;"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Watch the 43s walkthrough</a>
+                <button class="step-link" onclick="emailShotPlan()">Email me the filming plan</button>
+              </div>
+            </div>
+            <a class="step-action ghost" href="Upload.html">I have a clip</a>
+          </div>
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div class="step-tx">
+              <div class="step-name">Upload it</div>
+              <div class="step-desc">MP4 or MOV, up to 500 MB. One continuous take, normal speed.</div>
+            </div>
+            <a class="step-action" href="Upload.html"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Upload video</a>
+          </div>
+          <div class="step-row locked">
+            <div class="step-num">4</div>
+            <div class="step-tx">
+              <div class="step-name">Read your report</div>
+              <div class="step-desc">Stride symmetry, beat balance and gait quality — back in about four minutes.</div>
+            </div>
+            <span class="step-state">After upload</span>
+          </div>
+        </div>
+        <div class="steps-foot"><b>Optional:</b> create a horse profile to keep sessions together over time — you can do it before or after your first upload. <a href="AddHorse.html">Create a profile &rarr;</a></div>
+      </div>
+
+      <!-- Phase 1 — first result is in -->
+      <div class="res-card first-only as-block">
+        <div class="res-head">
+          <div>
+            <div class="res-eyebrow"><i class="res-dot"></i>Analysis complete · 4 min 12 s</div>
+            <div class="res-title">Your first report is ready</div>
+            <div class="res-sub">Tuesday's clip, measured stride by stride. Nothing here is an average — these are your horse's numbers.</div>
+          </div>
+          <div class="res-actions">
+            <button class="res-btn ghost" onclick="openAttachToProfile()">Attach to a profile</button>
+            <a class="res-btn" href="VideoAnalysis.html">Open full report<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="res-body">
+          <a class="res-frame" href="VideoAnalysis.html">
+            <img src="../assets/photos/horse-side-brown.jpg" alt="Your first analysed session"/>
+            <span class="res-frame-cap">Your session &middot; 24s &middot; side-on pass<span>141 strides tracked &middot; 18 keypoints per frame</span></span>
+          </a>
+          <div class="res-right">
+            <div class="res-metrics">
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/stride.png" alt=""/><div class="sample-metric-name">Stride symmetry</div></div>
+                <div class="sample-metric-val">92.8<i>%</i></div>
+              </div>
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/flexibility.png" alt=""/><div class="sample-metric-name">Beat balance</div></div>
+                <div class="sample-metric-val">89.4<i>%</i></div>
+              </div>
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/head.png" alt=""/><div class="sample-metric-name">Head symmetry</div></div>
+                <div class="sample-metric-val">0.71<i>SI</i></div>
+              </div>
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/hips.png" alt=""/><div class="sample-metric-name">Pelvis symmetry</div></div>
+                <div class="sample-metric-val">0.86<i>SI</i></div>
+              </div>
+            </div>
+            <div class="res-insight">
+              <div class="res-insight-ic"><img src="../assets/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/></div>
+              <div class="res-insight-tx">Symmetry is <b>within normal range</b> on both diagonals. One session can't tell you about change — film again in about a week and Alendis will compare the two.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-row first-only as-grid">
+        <div class="next-card">
+          <div class="next-eyebrow">Unlocks with your second session</div>
+          <div class="next-title">Trends over time</div>
+          <div class="next-desc">A single reading is a snapshot. Two let Alendis show direction — what's improving and what isn't.</div>
+          <div class="next-body">
+            <div class="next-pair">
+              <div class="next-slot">
+                <div class="next-slot-lb">Session 1 · today</div>
+                <div class="next-slot-val">92.8<i style="font:600 11px/1 var(--font-sans);font-style:normal;color:var(--text-3);margin-left:3px;">%</i></div>
+              </div>
+              <div class="next-slot empty">
+                <div class="next-slot-lb">Session 2 · pending</div>
+                <div class="next-slot-val">—</div>
+              </div>
+            </div>
+          </div>
+          <button class="next-btn primary" onclick="scheduleNextSession()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+            Remind me in 7 days
+          </button>
+        </div>
+        <div class="next-card gated">
+          <div class="next-eyebrow">Not included in your plan</div>
+          <div class="next-title">Health &amp; Performance</div>
+          <div class="next-desc">Rider view gives you movement quality. The clinical layer measures load, contact and joint angles.</div>
+          <div class="next-body">
+            <div class="next-locked">
+              <div class="next-lock-row"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="next-lock-name">Limb loading pattern</span><span class="next-lock-blur"></span></div>
+              <div class="next-lock-row"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="next-lock-name">Hoof contact timing</span><span class="next-lock-blur"></span></div>
+              <div class="next-lock-row"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="next-lock-name">Joint angle ranges</span><span class="next-lock-blur"></span></div>
+            </div>
+          </div>
+          <a class="next-btn" href="Subscription.html">See what Pro adds<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+
+      <!-- Sample analysis (new user) — Direction A -->
+      <div class="sample-card new-only dir-a as-block">
+        <div class="sample-head">
+          <div>
+            <div class="sample-eyebrow"><span class="sample-tag">Sample</span>Not your horse &middot; a real analysed session</div>
+            <div class="sample-title">This is what comes back</div>
+            <div class="sample-sub">One 22-second clip of a horse at tölt, analysed frame by frame. Open it and move through the report exactly as you would with your own.</div>
+          </div>
+          <a class="sample-open" href="VideoAnalysis.html">Open full report<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="sample-body">
+          <a class="sample-frame" href="VideoAnalysis.html">
+            <img src="../assets/photos/horse-dark-trot.jpg" alt="Sample analysed session: horse at tölt, side-on"/>
+            <span class="sample-frame-badge"><i class="sample-frame-dot"></i>Analysed</span>
+            <span class="sample-frame-cap">T&ouml;lt &middot; 22s &middot; side-on pass<span>134 strides tracked &middot; 18 keypoints per frame</span></span>
+          </a>
+          <div class="sample-right">
+            <div class="sample-metrics">
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/stride.png" alt=""/><div class="sample-metric-name">Stride symmetry</div></div>
+                <div class="sample-metric-val">94.2<i>%</i></div>
+              </div>
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/flexibility.png" alt=""/><div class="sample-metric-name">Beat balance</div></div>
+                <div class="sample-metric-val">91.5<i>%</i></div>
+              </div>
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/head.png" alt=""/><div class="sample-metric-name">Head symmetry</div></div>
+                <div class="sample-metric-val">0.74<i>SI</i></div>
+              </div>
+              <div class="sample-metric">
+                <div class="sample-metric-top"><img src="../assets/metrics/hips.png" alt=""/><div class="sample-metric-name">Pelvis symmetry</div></div>
+                <div class="sample-metric-val">0.89<i>SI</i></div>
+              </div>
+            </div>
+            <div class="sample-insight">
+              <div class="sample-insight-ic"><img src="../assets/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/></div>
+              <div class="sample-insight-tx">Beat balance is <b>strong</b> and stride duration is even side to side. The left hind carries slightly less load through push-off &mdash; worth watching over the next few sessions rather than acting on today.</div>
+            </div>
+          </div>
+        </div>
+        <div class="sample-foot">
+          <div class="sample-foot-tx"><b>Your first two analyses are included.</b> A clip like this takes about four minutes to come back.</div>
+          <a class="sample-foot-btn" href="Upload.html"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Upload your first video</a>
+        </div>
+      </div>
 
       <!-- ── Horse filters ──────────────────────────────── -->
       <div class="horse-filters old-only" style="display:none;">
@@ -994,7 +1461,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         </div>
         <div class="ai-insight-tx">
           <div class="ai-insight-label" id="ai-insight-label">AI Insight · Your Herd</div>
-          <div class="ai-insight-body" id="ai-insight-body">Your herd's stride symmetry improved <strong>+2%</strong> this week. Beat balance in Tölt is now <strong>95.1%</strong>.</div>
+          <div class="ai-insight-body" id="ai-insight-body">Your herd's stride symmetry <strong>improved</strong> this week. Tölt beat balance is <strong>strong</strong>.</div>
           <div class="ai-insight-sub" id="ai-insight-sub">Overall herd performance is trending upward this week.</div>
         </div>
       </div>
@@ -1028,7 +1495,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       </div>
 
       <!-- ── Subscribe CTA (promo from Rider view) ──────── -->
-      <a class="subscribe-cta" href="Subscription.html">
+      <a class="subscribe-cta old-only" href="Subscription.html">
         <div class="subscribe-cta-tx">
           <div class="subscribe-cta-eyebrow">
             <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/></svg>
@@ -1060,7 +1527,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
           <svg width="15" height="15" fill="none" stroke="var(--text-3)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <h2 style="white-space:nowrap;">Recently Created Segments</h2>
         </div>
-        <a class="section-action" href="Segments.html">All segments &rarr;</a>
+        <a class="section-action" href="Videos.html">All segments &rarr;</a>
       </div>
       <div class="rcs-scroll old-only" id="segments-list"></div>
 
@@ -1111,38 +1578,39 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
         </div>
         <div style="padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;">
           <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Movement Symmetry Analysis</span>
-          <a href="VideoAnalysis.html" style="font:600 12px/1 var(--font-sans);color:var(--info-600);text-decoration:none;">See full data →</a>
+          <a class="pro-only" href="VideoAnalysis.html" style="font:600 12px/1 var(--font-sans);color:var(--info-600);text-decoration:none;">See full data →</a>
+          <a class="fm-only" href="Subscription.html" style="font:600 12px/1 var(--font-sans);color:var(--pro-500);text-decoration:none;display:flex;align-items:center;gap:5px;"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>Unlock exact measurements →</a>
         </div>
         <div style="padding:0 20px 16px;">
           <!-- Head Symmetry -->
           <div class="health-metric-row">
             <div class="health-metric-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
             <span class="health-metric-name">Head Symmetry</span>
-            <span><span class="health-metric-num">0.74</span><span class="health-metric-unit">SI</span><span class="health-metric-delta">+2%</span></span>
+            <span class="pro-only"><span class="health-metric-num">0.74</span><span class="health-metric-unit">SI</span><span class="health-metric-delta">+2%</span></span><span class="vos-metric-badge steady fm-only">Steady</span>
           </div>
           <!-- Pelvis Symmetry -->
           <div class="health-metric-row">
             <div class="health-metric-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
             <span class="health-metric-name">Pelvis Symmetry</span>
-            <span><span class="health-metric-num">0.89</span><span class="health-metric-unit">SI</span><span class="health-metric-delta">+1%</span></span>
+            <span class="pro-only"><span class="health-metric-num">0.89</span><span class="health-metric-unit">SI</span><span class="health-metric-delta">+1%</span></span><span class="vos-metric-badge steady fm-only">Steady</span>
           </div>
           <!-- Limb Loading Pattern -->
           <div class="health-metric-row">
             <div class="health-metric-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/></svg></div>
             <span class="health-metric-name">Limb Loading Pattern</span>
-            <span><span class="health-metric-num">76</span><span class="health-metric-unit">%</span></span>
+            <span class="pro-only"><span class="health-metric-num">76</span><span class="health-metric-unit">%</span></span><span class="vos-metric-badge watch fm-only">Watch</span>
           </div>
           <!-- Stride Duration Balance -->
           <div class="health-metric-row">
             <div class="health-metric-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
             <span class="health-metric-name">Stride Duration Balance</span>
-            <span><span class="health-metric-num">94.2</span><span class="health-metric-unit">%</span></span>
+            <span class="pro-only"><span class="health-metric-num">94.2</span><span class="health-metric-unit">%</span></span><span class="vos-metric-badge steady fm-only">Steady</span>
           </div>
           <!-- Limb ROM -->
           <div class="health-metric-row" style="border-bottom:none;">
             <div class="health-metric-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></div>
             <span class="health-metric-name">Limb ROM</span>
-            <span><span class="health-metric-num">14.2</span><span class="health-metric-unit">°</span></span>
+            <span class="pro-only"><span class="health-metric-num">14.2</span><span class="health-metric-unit">°</span></span><span class="vos-metric-badge steady fm-only">Steady</span>
           </div>
         </div>
         <!-- Warning -->
@@ -1152,13 +1620,13 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       </div>
 
             <!-- ── Performance (locked) ───────────────────────── -->
-      <div class="section-head">
+      <div class="section-head old-only">
         <div class="section-head-left">
           <svg width="15" height="15" fill="none" stroke="var(--warning-500)" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
           <h2>Performance</h2>
         </div>
       </div>
-      <div class="card card-pad mb-24">
+      <div class="card card-pad mb-24 old-only">
         <div class="metrics-grid" id="perf-grid" style="margin-bottom:0"></div>
         <div class="upgrade-banner">
           <svg width="18" height="18" fill="none" stroke="var(--ai-500)" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -1614,25 +2082,136 @@ async function aiSend(text) {
 
 /* ── Tweaks: user-state switch ──────────────────────────── */
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "userState": "returning"
+  "userState": "new",
+  "firstRunDir": "plan"
 }/*EDITMODE-END*/;
 let tweaks = Object.assign({}, TWEAK_DEFAULTS);
+// ?state=new / ?state=returning overrides the default (shareable link)
+{ const q = new URLSearchParams(location.search).get('state'); if (q === 'new' || q === 'first' || q === 'returning') tweaks.userState = q; }
 
 function applyUserState(state) {
   const ws = document.getElementById('workspace');
-  const isNew = state === 'new';
+  const isFirst = state === 'first';
+  const isNew = state === 'new' || isFirst;
   ws.classList.toggle('is-new', isNew);
-  // Sidebar usage reflects zero sessions for a brand-new user
+  ws.classList.toggle('is-first', isFirst);
+  // The state class must also reach the chrome — sidebar and fixed bars live outside #workspace
+  document.body.classList.toggle('is-new', isNew);
+  document.body.classList.toggle('is-first', isFirst);
   const uc = document.getElementById('usage-count');
   const uf = document.getElementById('usage-fill');
   if (uc && uf) {
-    uc.textContent = (isNew ? '0' : '1') + ' / 2 analyses';
-    uf.style.width = (isNew ? 0 : 50) + '%';
+    uc.textContent = (state === 'new' ? '0' : '1') + ' / 2 analyses';
+    uf.style.width = (state === 'new' ? 0 : 50) + '%';
+  }
+  const qt = document.getElementById('nu-quota-title');
+  const qs = document.getElementById('nu-quota-sub');
+  if (qt && qs) {
+    qt.textContent = isFirst ? '1 analysis left' : '2 analyses included';
+    qs.textContent = isFirst ? 'Still nothing to pay — one more is on us.' : 'Nothing to pay to see your first result.';
   }
   // Reflect selected state in the tweaks segmented control
   document.querySelectorAll('.seg [data-state]').forEach(b => {
     b.classList.toggle('active', b.dataset.state === state);
   });
+}
+
+function openTutorial(){
+  const m = document.getElementById('tut-modal'); if (!m) return;
+  m.classList.add('open');
+  const frame = m.querySelector('.tut-frame');
+  if (frame && !frame.querySelector('video')) {
+    const v = document.createElement('video');
+    v.src = '../assets/tutorial.mp4';
+    v.controls = true; v.autoplay = true; v.playsInline = true; v.muted = true; v.preload = 'auto';
+    v.setAttribute('poster', '../assets/tutorial-poster-z.png');
+    frame.querySelectorAll(':scope > img, :scope > .tut-frame-play').forEach(el => el.remove());
+    frame.appendChild(v);
+    v.addEventListener('canplay', () => v.play().catch(() => {}), { once:true });
+    v.addEventListener('ended', () => { const e = document.getElementById('tut-end'); if (e) e.classList.add('show'); });
+    v.addEventListener('play', () => { const e = document.getElementById('tut-end'); if (e) e.classList.remove('show'); });
+    v.load();
+    v.play().catch(() => {});
+  } else if (frame) {
+    const v = frame.querySelector('video'); if (v) v.play().catch(() => {});
+  }
+}
+function replayTutorial(){
+  const m = document.getElementById('tut-modal'); if (!m) return;
+  const v = m.querySelector('video'); if (!v) return;
+  const e = document.getElementById('tut-end'); if (e) e.classList.remove('show');
+  v.currentTime = 0; v.play().catch(() => {});
+}
+function tutFullscreen(){
+  const m = document.getElementById('tut-modal'); if (!m) return;
+  const v = m.querySelector('video');
+  const t = v || m.querySelector('.tut-frame');
+  if (t && t.requestFullscreen) t.requestFullscreen().catch(() => {});
+  else if (t && t.webkitRequestFullscreen) t.webkitRequestFullscreen();
+  if (v) v.play().catch(() => {});
+}
+function closeTutorial(){
+  const e = document.getElementById('tut-end'); if (e) e.classList.remove('show');
+  const m = document.getElementById('tut-modal'); if (!m) return;
+  m.classList.remove('open');
+  const v = m.querySelector('video'); if (v) v.pause();
+}
+function emailShotPlan(){
+  if (typeof showToast === 'function') showToast('Shot plan sent to your email');
+  const m = document.getElementById('mail-modal'); if (m) {
+    const f = m.querySelector('iframe');
+    if (f && !f.getAttribute('src')) f.setAttribute('src', 'emails/filming-plan-email.html');
+    m.classList.add('open');
+  }
+}
+function closeMailPreview(){ const m = document.getElementById('mail-modal'); if (m) m.classList.remove('open'); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTutorial(); closeMailPreview(); closeGuide(); } });
+
+/* ── Help guide (slide tutorial in an iframe) ───────────── */
+const GUIDE_SEEN_KEY = 'alendis_tutorial_seen_v1';
+function openGuide(){
+  const m = document.getElementById('guide-modal'); if (!m) return;
+  const panel = m.querySelector('.guide-panel');
+  if (!panel.querySelector('iframe')) {
+    const f = document.createElement('iframe');
+    f.src = 'alendis-tutorial.html';
+    f.title = 'Alendis — from upload to insights';
+    panel.appendChild(f);
+  }
+  m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch (e) {}
+  document.getElementById('help-btn')?.classList.remove('has-dot');
+}
+function closeGuide(){
+  const m = document.getElementById('guide-modal'); if (!m || !m.classList.contains('open')) return;
+  m.classList.remove('open');
+  document.body.style.overflow = '';
+}
+window.addEventListener('message', e => {
+  const d = e.data; if (!d || d.type !== 'alendis-tutorial') return;
+  if (d.action === 'upload') { closeGuide(); window.location = 'Upload.html'; }
+  if (d.action === 'close') closeGuide();
+});
+(function markGuideUnseen(){
+  let seen = false; try { seen = !!localStorage.getItem(GUIDE_SEEN_KEY); } catch (e) {}
+  if (!seen) document.getElementById('help-btn')?.classList.add('has-dot');
+})();
+
+function scheduleNextSession(){
+  if (typeof showToast === 'function') showToast('Reminder set — we\u2019ll email you in 7 days');
+}
+function applyFirstRunDir(dir) {
+  // Shipping decision: phase 0 runs direction B+D only. A (sample) and E (stepper)
+  // stay in the source but are never rendered.
+  const b = document.body;
+  b.classList.remove('dir-sample', 'dir-steps');
+  b.classList.add('dir-plan');
+}
+function setFirstRunDir(dir) {
+  tweaks.firstRunDir = dir;
+  applyFirstRunDir(dir);
+  try { window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { firstRunDir: dir } }, '*'); } catch(e) {}
 }
 
 function setUserState(state) {
@@ -1653,6 +2232,7 @@ function closeTweaks() {
 }
 
 applyUserState(tweaks.userState);
+applyFirstRunDir(tweaks.firstRunDir);
 try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch(e) {}
 
 /* ── Scheduling calendar ────────────────────────────────── */
@@ -1833,6 +2413,52 @@ try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch
 })();
 </script>
 <!-- ── Tweaks panel ───────────────────────────────────────── -->
+<div class="guide-modal" id="guide-modal" onclick="if(event.target===this)closeGuide()">
+  <div class="guide-panel" role="dialog" aria-modal="true" aria-label="How Alendis works">
+    <button class="guide-close" onclick="closeGuide()" aria-label="Close"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+</div>
+<div class="tut-modal" id="tut-modal" onclick="if(event.target===this)closeTutorial()">
+  <div class="tut-panel" role="dialog" aria-modal="true" aria-label="How Alendis works">
+    <div class="tut-panel-head">
+      <div>
+        <h3>From upload to results</h3>
+        <p>The whole flow in 43 seconds — no sound needed.</p>
+      </div>
+      <div class="tut-head-actions">
+        <button class="tut-fs" onclick="tutFullscreen()"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>Fullscreen</button>
+        <button class="tut-close" onclick="closeTutorial()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="tut-frame">
+      <img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/>
+      <div class="tut-frame-play"><span><svg width="20" height="20" fill="#111" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+      <div class="tut-end" id="tut-end">
+        <img class="tut-end-logo" src="../assets/brand/icon-white.svg" width="44" height="44" alt="Alendis"/>
+        <div class="tut-end-eyebrow">That's the whole flow</div>
+        <div class="tut-end-title">Try it for free</div>
+        <div class="tut-end-sub">Your first two analyses are included — nothing to pay to see your first result.</div>
+        <div class="tut-end-actions">
+          <a class="tut-end-btn" href="Upload.html"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Upload video</a>
+          <button class="tut-end-again" onclick="replayTutorial()"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>Watch again</button>
+        </div>
+      </div>
+    </div>
+    <div class="tut-note">Filmed in the product — served from the CDN in production.</div>
+  </div>
+</div>
+<div class="mail-modal" id="mail-modal" onclick="if(event.target===this)closeMailPreview()">
+  <div class="mail-panel" role="dialog" aria-modal="true" aria-label="Email preview">
+    <div class="mail-head">
+      <div>
+        <h3>Sent to your inbox</h3>
+        <p>Subject: Your filming plan (4 things to get right)</p>
+      </div>
+      <button class="tut-close" onclick="closeMailPreview()" aria-label="Close"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="mail-body"><iframe title="Filming plan email"></iframe></div>
+  </div>
+</div>
 <div class="tweaks-panel" id="tweaks-panel">
   <div class="tweaks-head">
     <h3>Tweaks</h3>
@@ -1841,35 +2467,41 @@ try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch
     </button>
   </div>
   <div class="tweaks-label">User state</div>
-  <div class="seg">
-    <button data-state="new" onclick="setUserState('new')">New user</button>
+  <div class="seg" style="grid-template-columns:1fr;">
+    <button data-state="new" onclick="setUserState('new')">Phase 0 · New user</button>
+    <button data-state="first" onclick="setUserState('first')">Phase 1 · First result</button>
     <button data-state="returning" onclick="setUserState('returning')">Returning</button>
   </div>
-  <div class="tweaks-hint">Switch between an empty first-run workspace and a returning user with sessions.</div>
+  <div class="tweaks-hint">Switch between an empty first-run workspace and a returning user with sessions. Phase 0 ships direction B+D &mdash; filming plan next to the tutorial.</div>
 </div>
 
 <script>
 /* ── AI Insight follows the selected horse chip ─────────── */
 (function(){
+  const UNLOCK = ' <a href="Subscription.html" style="color:var(--pro-500);text-decoration:none;font-weight:600;white-space:nowrap;">Unlock exact measurements &rarr;</a>';
   const INSIGHTS = {
-    'All':     { label:'AI Insight · Your Herd', body:"Your herd's stride symmetry improved <strong>+2%</strong> this week. Beat balance in Tölt is now <strong>95.1%</strong>.", sub:'Overall herd performance is trending upward this week.' },
-    'Thor':    { label:'AI Insight · Thor',    body:"Thor's stride symmetry is <strong>96.8%</strong> — his best month yet. Tölt beat balance holds steady at <strong>94%</strong>.", sub:'Consistent, even loading across all four limbs.' },
-    'Bella':   { label:'AI Insight · Bella',   body:"Bella's free-walk range of motion is up <strong>+5%</strong>. Dressage cadence is smooth and symmetric.", sub:'Great progress in suppleness over the last 3 sessions.' },
-    'Rökkur':  { label:'AI Insight · Rökkur',  body:"Rökkur's competition-prep beat balance reached <strong>91.5%</strong>. Watch left-fore push-off slightly.", sub:'Nearly competition-ready — one area to monitor.' },
-    'Luna':    { label:'AI Insight · Luna',    body:"Luna's jumping approach symmetry is <strong>88.3%</strong>. Landing impact is even on both forelimbs.", sub:'Solid balance through the warm-up course.' },
-    'Stormur': { label:'AI Insight · Stormur', body:"Stormur's recovery walks show a <strong>+3%</strong> symmetry gain. Loading is normalising well.", sub:'Rehab is trending in the right direction.' },
-    'Dagur':   { label:'AI Insight · Dagur',   body:"Dagur's groundwork foundation is building — stride regularity now <strong>87%</strong>.", sub:'Keep reinforcing rhythm in the next sessions.' },
+    'All':     { label:'AI Insight · Your Herd', body:"Your herd's stride symmetry improved <strong>+2%</strong> this week. Beat balance in Tölt is now <strong>95.1%</strong>.", fm:"Your herd's stride symmetry <strong>improved</strong> this week. Tölt beat balance is <strong>strong</strong>.", sub:'Overall herd performance is trending upward this week.' },
+    'Thor':    { label:'AI Insight · Thor',    body:"Thor's stride symmetry is <strong>96.8%</strong> — his best month yet. Tölt beat balance holds steady at <strong>94%</strong>.", fm:"Thor's stride symmetry is at his <strong>best</strong> this month. Tölt beat balance holds <strong>steady</strong>.", sub:'Consistent, even loading across all four limbs.' },
+    'Bella':   { label:'AI Insight · Bella',   body:"Bella's free-walk range of motion is up <strong>+5%</strong>. Dressage cadence is smooth and symmetric.", fm:"Bella's free-walk range of motion is <strong>up</strong>. Dressage cadence is smooth and symmetric.", sub:'Great progress in suppleness over the last 3 sessions.' },
+    'Rökkur':  { label:'AI Insight · Rökkur',  body:"Rökkur's competition-prep beat balance reached <strong>91.5%</strong>. Watch left-fore push-off slightly.", fm:"Rökkur's competition-prep beat balance is <strong>solid</strong>. Watch left-fore push-off slightly.", sub:'Nearly competition-ready — one area to monitor.' },
+    'Luna':    { label:'AI Insight · Luna',    body:"Luna's jumping approach symmetry is <strong>88.3%</strong>. Landing impact is even on both forelimbs.", fm:"Luna's jumping approach symmetry is <strong>good</strong>. Landing impact is even on both forelimbs.", sub:'Solid balance through the warm-up course.' },
+    'Stormur': { label:'AI Insight · Stormur', body:"Stormur's recovery walks show a <strong>+3%</strong> symmetry gain. Loading is normalising well.", fm:"Stormur's recovery walks show a <strong>symmetry gain</strong>. Loading is normalising well.", sub:'Rehab is trending in the right direction.' },
+    'Dagur':   { label:'AI Insight · Dagur',   body:"Dagur's groundwork foundation is building — stride regularity now <strong>87%</strong>.", fm:"Dagur's groundwork foundation is building — stride regularity is <strong>improving</strong>.", sub:'Keep reinforcing rhythm in the next sessions.' },
     'Breki':   { label:'AI Insight · Breki',   body:"Breki's pelvis movement is well balanced with symmetric propulsion from both hindlimbs.", sub:'A steady, dependable mover this week.' },
   };
   const lbl = document.getElementById('ai-insight-label');
   const body = document.getElementById('ai-insight-body');
   const sub = document.getElementById('ai-insight-sub');
+  let current = 'All';
   function updateInsight(name){
+    current = name;
     const d = INSIGHTS[name] || INSIGHTS['All'];
+    const pro = document.body.getAttribute('data-plan') === 'pro';
     if (lbl) lbl.textContent = d.label;
-    if (body) body.innerHTML = d.body;
+    if (body) body.innerHTML = (!pro && d.fm) ? d.fm + UNLOCK : d.body;
     if (sub) sub.textContent = d.sub;
   }
+  document.addEventListener('alendis:planchange', () => updateInsight(current));
   document.querySelectorAll('.horse-filters .horse-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       document.querySelectorAll('.horse-filters .horse-chip').forEach(c => c.classList.remove('active'));
@@ -1880,5 +2512,8 @@ try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch
 })();
 </script>
 
+<script src="toast.js"></script>
+<script src="freemium-bar.js"></script>
+<script src="plan-toggle.js"></script>
 </body>
 </html>
