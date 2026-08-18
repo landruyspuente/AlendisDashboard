@@ -740,6 +740,28 @@ body.is-new .workspace-left .hero-cards { display:grid !important; grid-template
 .plan-row .shot-list { gap:7px; margin-top:11px; }
 .plan-row .tut-card-frame img { width:100%; height:100%; object-fit:cover; }
 
+/* ── Phase 0 v3: one dominant surface above the fold ────── */
+body.is-new .workspace-top, body.is-new .plan-row, body.is-new .welcome-card { display:none !important; }
+body.is-first .tut-stage-wrap, body.is-first .shot-details { display:none !important; }
+.tut-stage-wrap { margin-bottom:22px; }
+.tut-stage { position:relative; border-radius:var(--r-2xl); overflow:hidden; background:#08080A; border:1px solid var(--border); box-shadow:var(--shadow-md); }
+.tut-stage iframe { display:block; width:100%; height:clamp(340px,56vh,600px); border:0; }
+.tut-cta-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:15px; }
+.tut-cta { display:inline-flex; align-items:center; gap:9px; min-height:48px; padding:0 24px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:700 15px/1 var(--font-sans); border:none; cursor:pointer; transition:opacity 120ms; }
+.tut-cta:hover { opacity:0.86; }
+.tut-cta-note { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); max-width:34ch; }
+.tut-cta-alt { margin-left:auto; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; border-radius:9999px; background:var(--surface); border:1px solid var(--border); color:var(--text-2); font:600 13px/1 var(--font-sans); cursor:pointer; text-decoration:none; }
+.tut-cta-alt:hover { border-color:var(--border-strong); color:var(--text-1); }
+.shot-details { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); margin-bottom:24px; box-shadow:var(--shadow-sm); }
+.shot-details > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:15px 20px; font:600 14px/1 var(--font-sans); color:var(--text-1); }
+.shot-details > summary::-webkit-details-marker { display:none; }
+.shot-details > summary .sd-sub { font:400 12.5px/1 var(--font-sans); color:var(--text-3); }
+.shot-details > summary .sd-chev { margin-left:auto; color:var(--text-3); transition:transform 160ms var(--ease-standard,ease); }
+.shot-details[open] > summary .sd-chev { transform:rotate(180deg); }
+.shot-details-body { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:16px 20px 20px; border-top:1px solid var(--border); }
+@media (max-width:900px) { .shot-details-body { grid-template-columns:1fr; } }
+.shot-details-body .shot-title { font-size:15px; margin-top:7px; }
+
 /* ── Tutorial tile + modal (Direction D) ─────────────────── */
 .tut-thumb { position:relative; width:62px; height:44px; border-radius:var(--r-md); overflow:hidden; background:#0A0A0A; flex-shrink:0; }
 .tut-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -918,7 +940,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
 .welcome-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:15px 24px 16px; margin-bottom:20px; box-shadow:var(--shadow-sm); }
 .welcome-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--info-600); margin-bottom:7px; }
 .welcome-title { font:700 22px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); }
-.welcome-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.welcome-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:70ch; }
 .onboard-steps { display:flex; gap:10px; margin-top:13px; }
 .onboard-step { flex:1; display:flex; flex-direction:column; gap:7px; }
 .onboard-bar { height:4px; border-radius:2px; background:var(--border-strong); }
@@ -1101,8 +1123,8 @@ body.is-new .usage-widget.old-only { display:none !important; }
       <!-- ── Welcome / onboarding (new user) ────────────── -->
       <div class="welcome-card new-only as-block">
         <div class="welcome-eyebrow">Welcome to Alendis</div>
-        <div class="welcome-title">Start your first session</div>
-        <div class="welcome-sub">Upload a video or create a horse profile to unlock AI-powered biomechanical insights.</div>
+        <div class="welcome-title">See how your horse moves</div>
+        <div class="welcome-sub">Drop in any horse video &mdash; see how it moves in under a minute.</div>
         <div class="onboard-steps">
           <div class="onboard-step done">
             <div class="onboard-bar"></div>
@@ -1132,7 +1154,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
           </div>
           <div class="hero-card-text">
             <div class="hero-card-title">Upload Video</div>
-            <div class="hero-card-sub">Unlock health &amp; performance insights</div>
+            <div class="hero-card-sub">See how your horse moves</div>
           </div>
         </div>
         <!-- New Horse — light -->
@@ -1166,9 +1188,9 @@ body.is-new .usage-widget.old-only { display:none !important; }
         <a class="insight-tile" href="#" onclick="openGuide();return false;">
           <div class="tut-thumb"><img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/><span class="tut-play"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
           <div class="insight-tile-tx">
-            <div class="insight-tile-label">See it end to end &middot; 8 steps</div>
-            <div class="insight-tile-body"><strong>From upload to results</strong></div>
-            <div class="insight-tile-sub">Walk the whole flow at your own pace.</div>
+            <div class="insight-tile-label">20 seconds</div>
+            <div class="insight-tile-body"><strong>A phone video &rarr; a movement score</strong></div>
+            <div class="insight-tile-sub">See what Alendis reads in your horse.</div>
           </div>
           <span class="insight-tile-arrow">&rarr;</span>
         </a>
@@ -1199,10 +1221,34 @@ body.is-new .usage-widget.old-only { display:none !important; }
       </div>
       </div><!-- /workspace-top -->
 
-      <!-- Plan + tutorial row (new user) — Directions B + D -->
-      <div class="plan-row new-only dir-bd as-grid">
-        <div class="shot-card">
-          <div class="shot-sec">
+      <!-- Phase 0: the tutorial owns the fold and ends on the upload CTA -->
+      <div class="tut-stage-wrap new-only as-block">
+        <div class="tut-stage">
+          <iframe id="tut-stage-frame" src="alendis-tutorial.html" title="Watch a phone video become a movement score" loading="eager"></iframe>
+        </div>
+        <div class="tut-cta-row">
+          <button class="tut-cta" onclick="window.location='Upload.html'">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload your horse's video
+          </button>
+          <div class="tut-cta-note">Not sure the clip works? Check the framing first &mdash; free, and it never spends an analysis.</div>
+          <a class="tut-cta-alt" href="AddHorse.html">
+            <img src="../assets/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0);" alt=""/>
+            Add a horse first
+          </a>
+        </div>
+      </div>
+
+      <!-- Filming reference — collapsed, below the fold -->
+      <details class="shot-details new-only as-block">
+        <summary>
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
+          How to get the best shot
+          <span class="sd-sub">Optional &mdash; the framing check does this for you</span>
+          <svg class="sd-chev" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="shot-details-body">
+          <div>
             <div class="shot-eyebrow">Going to film?</div>
             <div class="shot-title">Four things to get right</div>
             <ul class="shot-list">
@@ -1212,7 +1258,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
               <li><span>4</span>15 to 30 seconds of steady gait</li>
             </ul>
           </div>
-          <div class="shot-sec">
+          <div>
             <div class="shot-eyebrow">Already have the clip?</div>
             <div class="shot-title">Check before you upload</div>
             <ul class="shot-list check">
@@ -1226,16 +1272,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
             </button>
           </div>
         </div>
-        <div class="tut-card" onclick="openTutorial()">
-          <div class="tut-card-eyebrow">See it end to end &middot; 0:43</div>
-          <div class="tut-card-title">From upload to results</div>
-          <div class="tut-card-sub">Watch the whole flow before you film — no sound needed.</div>
-          <div class="tut-card-frame">
-            <img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/>
-            <span class="tut-card-play"><i><svg width="20" height="20" fill="#111" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></i></span>
-          </div>
-        </div>
-      </div>
+      </details>
 
       <!-- Guided steps (new user) — Direction E -->
       <div class="steps-card new-only dir-e as-block">
@@ -1266,7 +1303,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
               <div class="step-name">Film a clip — or find one you already have</div>
               <div class="step-desc">Side-on, one straight pass, 15 to 30 seconds of steady gait. You'll need someone to hold the phone.</div>
               <div class="step-links">
-                <a class="step-link" href="#" onclick="openTutorial();return false;"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Watch the 43s walkthrough</a>
+                <a class="step-link" href="#" onclick="openTutorial();return false;"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Watch the 20s version</a>
                 <button class="step-link" onclick="emailShotPlan()">Email me the filming plan</button>
               </div>
             </div>
@@ -1473,7 +1510,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
         </div>
         <div class="ai-insight-tx">
           <div class="ai-insight-label">AI Insight</div>
-          <div class="ai-insight-body">Upload your first video and Alendis will generate a full biomechanical report — stride symmetry, beat balance, and gait quality scores.</div>
+          <div class="ai-insight-body">Upload one video and Alendis tells you how your horse is moving &mdash; a movement score, stride by stride, in plain words.</div>
         </div>
       </div>
 
@@ -2116,32 +2153,9 @@ function applyUserState(state) {
   });
 }
 
-function openTutorial(){
-  const m = document.getElementById('tut-modal'); if (!m) return;
-  m.classList.add('open');
-  const frame = m.querySelector('.tut-frame');
-  if (frame && !frame.querySelector('video')) {
-    const v = document.createElement('video');
-    v.src = '../assets/tutorial.mp4';
-    v.controls = true; v.autoplay = true; v.playsInline = true; v.muted = true; v.preload = 'auto';
-    v.setAttribute('poster', '../assets/tutorial-poster-z.png');
-    frame.querySelectorAll(':scope > img, :scope > .tut-frame-play').forEach(el => el.remove());
-    frame.appendChild(v);
-    v.addEventListener('canplay', () => v.play().catch(() => {}), { once:true });
-    v.addEventListener('ended', () => { const e = document.getElementById('tut-end'); if (e) e.classList.add('show'); });
-    v.addEventListener('play', () => { const e = document.getElementById('tut-end'); if (e) e.classList.remove('show'); });
-    v.load();
-    v.play().catch(() => {});
-  } else if (frame) {
-    const v = frame.querySelector('video'); if (v) v.play().catch(() => {});
-  }
-}
-function replayTutorial(){
-  const m = document.getElementById('tut-modal'); if (!m) return;
-  const v = m.querySelector('video'); if (!v) return;
-  const e = document.getElementById('tut-end'); if (e) e.classList.remove('show');
-  v.currentTime = 0; v.play().catch(() => {});
-}
+/* One tutorial only — the autoplay slide piece. No video file. */
+function openTutorial(){ openGuide(); }
+function replayTutorial(){ openGuide(); }
 function tutFullscreen(){
   const m = document.getElementById('tut-modal'); if (!m) return;
   const v = m.querySelector('video');
