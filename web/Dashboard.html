@@ -25,7 +25,9 @@
   --shadow-sm:none;
   --shadow-md:none;
   --shadow-lg:none;
-  --r-sm:4px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:20px;
+  --r-sm:4px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:20px; --r-full:9999px;
+  --shadow-xl:none;
+  --pro-500:#8B5CF6;
   --sidebar-w:240px; --topbar-h:56px;
   --font-sans:"Inter",-apple-system,sans-serif;
   --font-metric:"Space Grotesk","Inter",sans-serif;
@@ -117,7 +119,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
   position:relative; overflow:hidden;
 }
 .hero-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
-.hero-guide { display:none; position:absolute; top:12px; right:12px; z-index:2; display:inline-flex; align-items:center; gap:5px; padding:5px 10px 5px 8px; border-radius:var(--r-full); border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.68); font:600 10.5px/1 var(--font-sans); letter-spacing:0.02em; cursor:pointer; transition:background .15s,color .15s,border-color .15s; }
+.hero-guide { display:none; position:absolute; top:12px; right:12px; z-index:2; align-items:center; gap:5px; padding:5px 10px 5px 8px; border-radius:var(--r-full); border:1px solid rgba(255,255,255,0.16); background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.68); font:600 10.5px/1 var(--font-sans); letter-spacing:0.02em; cursor:pointer; transition:background .15s,color .15s,border-color .15s; }
 .hero-guide:hover { background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.32); color:#fff; }
 body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 .hero-guide svg { flex-shrink:0; opacity:.8; }
@@ -745,37 +747,36 @@ body.is-new .workspace-top, body.is-new .plan-row, body.is-new .welcome-card { d
 body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner { display:none !important; }
 .hero-tagline { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-bottom:14px; }
 /* Free-plan strip — docked to the top of the content */
-.free-banner { align-items:center; gap:11px; margin:-28px -28px 22px; padding:8px 28px; background:#EFF6FF; border-bottom:1px solid rgba(14,165,233,0.16); }
-.fb-logo { flex-shrink:0; width:18px; height:18px; background:#0A7BB2; -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; }
-.fb-tx { font:400 13.5px/1.35 var(--font-sans); color:#0A7BB2; }
+.free-banner { align-items:center; gap:11px; margin:-28px -28px 22px; padding:8px 28px; background:#EDF3E8; border-bottom:1px solid rgba(66,96,52,0.16); }
+.fb-logo { flex-shrink:0; width:18px; height:18px; background:#426034; -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; }
+.fb-tx { font:400 13.5px/1.35 var(--font-sans); color:#426034; }
 .fb-tx b { font-weight:700; }
-.fb-x { flex-shrink:0; margin-left:auto; width:24px; height:24px; border:0; border-radius:8px; background:transparent; color:rgba(10,123,178,0.55); cursor:pointer; display:flex; align-items:center; justify-content:center; }
-.fb-x:hover { color:#0A7BB2; background:rgba(14,165,233,0.1); }
+.fb-x { flex-shrink:0; margin-left:auto; width:24px; height:24px; border:0; border-radius:8px; background:transparent; color:rgba(66,96,52,0.55); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.fb-x:hover { color:#426034; background:rgba(66,96,52,0.1); }
 @media (max-width:640px) { .free-banner { margin:-20px -20px 18px; padding:8px 20px; } }
 
 /* ── Phase 0 v5: the CTA card IS the page ─────────────────── */
-.hero-v5 { grid-template-columns:minmax(0,49.5fr) minmax(0,44fr); gap:22px; align-items:stretch; margin-bottom:26px; }
-.cta-card { display:flex; flex-direction:column; background:#FFFCF7; border:1px solid #E5DACA; border-radius:22px; padding:26px 30px 24px; box-shadow:0 18px 44px -22px rgba(74,55,32,0.34); }
-.cta-ic { width:46px; height:46px; border-radius:13px; background:#F0E4D2; color:#8A4B25; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
-.cta-h { font:700 28px/1.15 var(--font-sans); letter-spacing:-0.6px; color:#241B12; margin-bottom:7px; text-wrap:pretty; }
-.cta-sub { font:400 15px/1.45 var(--font-sans); color:#5C5044; margin-bottom:13px; max-width:34ch; text-wrap:pretty; }
-.cta-re { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:7px 13px; border-radius:9999px; background:#EDF3E8; color:#426034; font:600 13.5px/1 var(--font-sans); }
-.cta-btn { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:10px; height:50px; padding:0 26px; border:0; border-radius:14px; background:#1A1410; color:#FFF8F2; font:700 16px/1 var(--font-sans); cursor:pointer; box-shadow:0 10px 24px -12px rgba(26,20,16,0.55); transition:opacity 120ms; }
+.hero-v5 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:stretch; margin-bottom:26px; min-height:min(720px, calc(100vh - var(--topbar-h) - 112px)); }
+.cta-card { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; background:#FFFCF7; border:1px solid #E5DACA; border-radius:22px; padding:clamp(34px,5vh,64px) clamp(30px,3.4vw,54px); box-shadow:0 18px 44px -22px rgba(74,55,32,0.34); }
+.cta-card::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:min(76%,420px); aspect-ratio:1; opacity:0.05; background:#B3541E; -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; pointer-events:none; }
+.cta-card > * { position:relative; z-index:1; }
+.cta-h { font:700 clamp(34px,3.4vw,50px)/1.08 var(--font-sans); letter-spacing:-1.2px; color:#241B12; margin-bottom:12px; text-wrap:pretty; }
+.cta-sub { font:400 clamp(15px,1.25vw,19px)/1.45 var(--font-sans); color:#5C5044; margin-bottom:20px; max-width:32ch; text-wrap:pretty; }
+.cta-re { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; margin-bottom:28px; padding:8px 14px; border-radius:9999px; background:#F6E7D6; color:#8A4B25; font:600 13.5px/1 var(--font-sans); }
+.cta-btn { align-self:flex-start; display:inline-flex; align-items:center; gap:10px; height:56px; padding:0 32px; border:0; border-radius:14px; background:#1A1410; color:#FFF8F2; font:700 16px/1 var(--font-sans); cursor:pointer; box-shadow:0 10px 24px -12px rgba(26,20,16,0.55); transition:opacity 120ms; }
 .cta-btn:hover { opacity:0.9; }
-.cta-note { font:400 12.5px/1.45 var(--font-sans); color:#8A7D6D; margin-top:11px; }
-.hero-vid { position:relative; border-radius:22px; overflow:hidden; background:#08080A; border:1px solid var(--border); box-shadow:var(--shadow-md); min-height:294px; }
+.hero-vid { position:relative; border-radius:22px; overflow:hidden; background:#08080A; border:1px solid var(--border); box-shadow:var(--shadow-md); }
 .hero-vid iframe { display:block; width:100%; height:100%; border:0; }
 @media (max-width:1000px) {
-  .hero-v5 { grid-template-columns:1fr; gap:14px; }
+  .hero-v5 { grid-template-columns:1fr; gap:14px; min-height:0; }
   .cta-card { order:1; padding:24px 22px 22px; }
   .hero-vid { order:2; min-height:0; aspect-ratio:16/10; }
-  .cta-h { font-size:24px; }
+  .cta-h { font-size:28px; }
   .cta-btn { width:100%; justify-content:center; }
 }
 @media (max-width:560px) {
   .cta-card { padding:20px 18px 18px; }
-  .cta-ic { width:40px; height:40px; border-radius:11px; margin-bottom:12px; }
-  .cta-h { font-size:22px; }
+  .cta-h { font-size:26px; }
   .cta-sub { font-size:14px; }
 }
 
@@ -1245,15 +1246,13 @@ body.is-new .usage-widget.old-only { display:none !important; }
       </div><!-- /workspace-top -->
 
       <!-- Phase 0: the CTA card is the page — tagline, then the card -->
-      <div class="hero-tagline new-only as-block">Drop in any horse video &mdash; see how it moves.</div>
+      <div class="hero-tagline new-only">Drop in any horse video &mdash; see how it moves.</div>
       <div class="hero-v5 new-only as-grid">
         <div class="cta-card">
-          <div class="cta-ic"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
-          <div class="cta-h">Upload your horse's video</div>
-          <div class="cta-sub">See how they move in under a minute.</div>
+          <div class="cta-h">What is your horse telling you?</div>
+          <div class="cta-sub">See it in every stride. In under a minute.</div>
           <div class="cta-re"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free &middot; 2 analyses &middot; no card</div>
-          <button class="cta-btn" onclick="window.location='Upload.html'">Choose a video <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <div class="cta-note">Not sure the clip works? The framing check is free and never spends an analysis.</div>
+          <button class="cta-btn" onclick="window.location='Upload.html'">Upload a video</button>
         </div>
         <div class="hero-vid">
           <iframe id="tut-stage-frame" src="alendis-tutorial.html" title="Watch a phone video become a movement score" loading="eager"></iframe>
