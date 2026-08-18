@@ -746,11 +746,17 @@ body.is-first .tut-stage-wrap, body.is-first .shot-details { display:none !impor
 .tut-stage-wrap { margin-bottom:22px; }
 .tut-stage { position:relative; border-radius:var(--r-2xl); overflow:hidden; background:#08080A; border:1px solid var(--border); box-shadow:var(--shadow-md); }
 .tut-stage iframe { display:block; width:100%; height:clamp(340px,56vh,600px); border:0; }
-.tut-cta-row { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:15px; }
-.tut-cta { display:inline-flex; align-items:center; gap:9px; min-height:48px; padding:0 24px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:700 15px/1 var(--font-sans); border:none; cursor:pointer; transition:opacity 120ms; }
+.tut-cta-row { display:flex; align-items:stretch; gap:12px; flex-wrap:wrap; margin-top:15px; }
+.tut-cta { display:flex; justify-content:center; align-items:center; gap:9px; min-height:48px; padding:0 24px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:700 14px/1 var(--font-sans); border:none; cursor:pointer; transition:opacity 120ms; }
 .tut-cta:hover { opacity:0.86; }
-.tut-cta-note { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); max-width:34ch; }
-.tut-cta-alt { margin-left:auto; display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 16px; border-radius:9999px; background:var(--surface); border:1px solid var(--border); color:var(--text-2); font:600 13px/1 var(--font-sans); cursor:pointer; text-decoration:none; }
+.tut-cta-note { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); margin-top:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.free-callout { display:flex; align-items:center; gap:12px; margin-top:12px; padding:12px 18px; border-radius:var(--r-xl); background:rgba(14,165,233,0.07); border:1px solid rgba(14,165,233,0.2); border-left:3px solid var(--info-500); box-shadow:var(--shadow-sm); }
+.fc-badge { display:inline-flex; align-items:center; gap:6px; flex-shrink:0; padding:5px 11px; border-radius:9999px; background:rgba(14,165,233,0.14); color:var(--info-600); font:600 10px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; }
+.fc-main { font:400 14px/1.6 var(--font-sans); color:var(--text-1); }
+.fc-main b { font-weight:700; }
+
+@media (max-width:640px) { .free-callout { align-items:flex-start; } .tut-cta-note { white-space:normal; } }
+.tut-cta-alt { display:flex; justify-content:center; align-items:center; gap:7px; min-height:48px; padding:0 20px; border-radius:9999px; background:var(--surface); border:1px solid var(--border); color:var(--text-2); font:600 14px/1 var(--font-sans); cursor:pointer; text-decoration:none; }
 .tut-cta-alt:hover { border-color:var(--border-strong); color:var(--text-1); }
 .shot-details { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); margin-bottom:24px; box-shadow:var(--shadow-sm); }
 .shot-details > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:15px 20px; font:600 14px/1 var(--font-sans); color:var(--text-1); }
@@ -1032,16 +1038,6 @@ body.is-new .usage-widget.old-only { display:none !important; }
       VOD
     </a>
     <div class="sidebar-bottom">
-      <div class="usage-widget new-only as-block" style="background:rgba(39,227,108,0.07);border-color:rgba(39,227,108,0.18);">
-        <div class="usage-top" style="margin-bottom:6px;">
-          <span class="usage-label">
-            <svg width="12" height="12" fill="none" stroke="var(--success-400-dk)" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            Free plan
-          </span>
-        </div>
-        <div style="font:600 12px/1.4 var(--font-sans);color:rgba(255,255,255,0.9);" id="nu-quota-title">2 analyses included</div>
-        <div style="font:400 11px/1.45 var(--font-sans);color:rgba(255,255,255,0.45);margin-top:3px;" id="nu-quota-sub">Nothing to pay to see your first result.</div>
-      </div>
       <div class="usage-widget old-only">
         <div class="usage-top">
           <span class="usage-label">
@@ -1076,7 +1072,8 @@ body.is-new .usage-widget.old-only { display:none !important; }
   <!-- ── MAIN ─────────────────────────────────────────── -->
   <main class="main">
     <header class="topbar">
-      <span class="topbar-title">My Workspace</span>
+      <span class="topbar-title old-only">My Workspace</span>
+      <span class="topbar-title new-only as-block">Welcome to Alendis AI</span>
       <div class="topbar-spacer"></div>
       <div class="topbar-search">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -1093,8 +1090,10 @@ body.is-new .usage-widget.old-only { display:none !important; }
     <div class="content" id="workspace">
       <div class="page-header">
         <div>
-          <h1>My Workspace</h1>
-          <p>Manage your horses, analyze movement, and track performance in one place.</p>
+          <h1 class="old-only">My Workspace</h1>
+          <p class="old-only">Manage your horses, analyze movement, and track performance in one place.</p>
+          <h1 class="new-only as-block">Welcome to Alendis AI</h1>
+          <p class="new-only as-block">Drop in any horse video &mdash; see how it moves in under a minute.</p>
         </div>
         <div class="quick-actions old-only">
           <button class="qa-btn" onclick="document.getElementById('recent-documents').scrollIntoView({block:'start'});">
@@ -1231,48 +1230,17 @@ body.is-new .usage-widget.old-only { display:none !important; }
             <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             Upload your horse's video
           </button>
-          <div class="tut-cta-note">Not sure the clip works? Check the framing first &mdash; free, and it never spends an analysis.</div>
           <a class="tut-cta-alt" href="AddHorse.html">
             <img src="../assets/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0);" alt=""/>
             Add a horse first
           </a>
         </div>
-      </div>
-
-      <!-- Filming reference — collapsed, below the fold -->
-      <details class="shot-details new-only as-block">
-        <summary>
-          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
-          How to get the best shot
-          <span class="sd-sub">Optional &mdash; the framing check does this for you</span>
-          <svg class="sd-chev" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </summary>
-        <div class="shot-details-body">
-          <div>
-            <div class="shot-eyebrow">Going to film?</div>
-            <div class="shot-title">Four things to get right</div>
-            <ul class="shot-list">
-              <li><span>1</span>Side-on, whole horse in frame</li>
-              <li><span>2</span>One straight pass — no turning</li>
-              <li><span>3</span>Good, even light — avoid backlight</li>
-              <li><span>4</span>15 to 30 seconds of steady gait</li>
-            </ul>
-          </div>
-          <div>
-            <div class="shot-eyebrow">Already have the clip?</div>
-            <div class="shot-title">Check before you upload</div>
-            <ul class="shot-list check">
-              <li><span><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>One continuous take — no cuts</li>
-              <li><span><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Normal speed — no slow motion</li>
-              <li><span><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>MP4 or MOV, up to 500 MB</li>
-            </ul>
-            <button class="shot-btn" onclick="emailShotPlan()">
-              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
-              Email me the plan
-            </button>
-          </div>
+        <div class="free-callout">
+          <span class="fc-badge"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free plan</span>
+          <span class="fc-main"><b>2 analyses included</b> &mdash; no card needed &middot; nothing to pay to see your first result.</span>
         </div>
-      </details>
+        <div class="tut-cta-note">Not sure the clip works? Check the framing first &mdash; free, and it never spends an analysis.</div>
+      </div>
 
       <!-- Guided steps (new user) — Direction E -->
       <div class="steps-card new-only dir-e as-block">
@@ -1515,21 +1483,12 @@ body.is-new .usage-widget.old-only { display:none !important; }
       </div>
 
       <!-- ── My Profiles (Top 4) ────────────────────────── -->
-      <div class="myp-head">
+      <div class="myp-head old-only">
         <div class="myp-title"><img src="../assets/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0);" alt=""/>My Profiles</div>
         <a class="section-action" href="Horses.html">All profiles &rarr;</a>
       </div>
       <div class="myp-subtitle old-only">Top 4 &middot; starred first, then most recent</div>
       <div class="myp-grid old-only" id="myp-grid"></div>
-      <div class="empty-block new-only as-flex" onclick="window.location='AddHorse.html'" style="cursor:pointer;">
-        <div class="eb-ic"><img src="../assets/brand/horse-head.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0);opacity:.5;" alt=""/></div>
-        <div class="eb-title">No profiles yet</div>
-        <div class="eb-sub">Create a profile to build a longitudinal record of each horse's movement.</div>
-        <a class="eb-btn primary" href="AddHorse.html">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-          Create your first profile
-        </a>
-      </div>
 
       <!-- ── Subscribe CTA (promo from Rider view) ──────── -->
       <a class="subscribe-cta old-only" href="Subscription.html">
@@ -1548,15 +1507,15 @@ body.is-new .usage-widget.old-only { display:none !important; }
       </a>
 
       <!-- ── Video Overview Status ─────────────────────── -->
-      <div class="section-head">
+      <div class="section-head" style="display:none;">
         <div class="section-head-left">
           <svg width="15" height="15" fill="none" stroke="var(--text-3)" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg>
           <h2 style="white-space:nowrap;">Latest uploaded videos</h2>
         </div>
         <a class="section-action" href="Videos.html">See all →</a>
       </div>
-      <div class="vos-subtitle old-only">Analyzed videos not attached to a profile.</div>
-      <div class="video-list old-only" id="video-list"></div>
+      <div class="vos-subtitle old-only" style="display:none;">Analyzed videos not attached to a profile.</div>
+      <div class="video-list old-only" id="video-list" style="display:none;"></div>
 
       <!-- ── Recently Created Segments ─────────────────── -->
       <div class="section-head old-only">
@@ -1588,16 +1547,6 @@ body.is-new .usage-widget.old-only { display:none !important; }
         </div>
       </div>
 
-      <!-- Recent Videos — empty (new user) -->
-      <div class="empty-block new-only as-flex" onclick="window.location='Upload.html'" style="cursor:pointer;">
-        <div class="eb-ic"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z" fill="currentColor" stroke="none"/></svg></div>
-        <div class="eb-title">No videos yet</div>
-        <div class="eb-sub">Record or upload your first training session to get started.</div>
-        <a class="eb-btn primary" href="Upload.html">
-          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
-          Upload a video
-        </a>
-      </div>
 
       <!-- ── Health Metrics ─────────────────────────────── -->
       <div class="section-head old-only" style="margin-bottom:16px;display:none;">
