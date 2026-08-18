@@ -742,29 +742,43 @@ body.is-new .workspace-left .hero-cards { display:grid !important; grid-template
 
 /* ── Phase 0 v3: one dominant surface above the fold ────── */
 body.is-new .workspace-top, body.is-new .plan-row, body.is-new .welcome-card { display:none !important; }
-body.is-first .tut-stage-wrap, body.is-first .shot-details { display:none !important; }
-.tut-stage-wrap { margin-bottom:22px; }
-.tut-stage { position:relative; border-radius:var(--r-2xl); overflow:hidden; background:#08080A; border:1px solid var(--border); box-shadow:var(--shadow-md); }
-.tut-stage iframe { display:block; width:100%; height:clamp(340px,56vh,600px); border:0; }
-.tut-cta-row { display:flex; align-items:stretch; gap:12px; flex-wrap:wrap; margin-top:15px; }
-.tut-cta { display:flex; justify-content:center; align-items:center; gap:11px; min-height:64px; padding:0 26px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:700 14px/1 var(--font-sans); border:none; cursor:pointer; transition:opacity 120ms; }
-.tut-cta:hover { opacity:0.86; }
-.tut-cta-note { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); margin-top:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-/* A — reassurance baked into the button */
-.tc-tx { display:flex; flex-direction:column; align-items:flex-start; gap:4px; }
-.tc-main { font:700 15px/1 var(--font-sans); }
-.tc-sub { font:600 11.5px/1 var(--font-sans); letter-spacing:0.3px; color:#7FD8FF; }
-/* B — slim blue banner above the page title */
+body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner { display:none !important; }
+.hero-tagline { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-bottom:14px; }
+/* Free-plan strip — docked to the top of the content */
 .free-banner { align-items:center; gap:11px; margin:-28px -28px 22px; padding:8px 28px; background:#EFF6FF; border-bottom:1px solid rgba(14,165,233,0.16); }
-.fb-logo { flex-shrink:0; width:18px; height:18px; background:var(--info-700,#0369A1); -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; }
-.fb-tx { font:400 13.5px/1.35 var(--font-sans); color:var(--info-700,#0369A1); }
+.fb-logo { flex-shrink:0; width:18px; height:18px; background:#0A7BB2; -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; }
+.fb-tx { font:400 13.5px/1.35 var(--font-sans); color:#0A7BB2; }
 .fb-tx b { font-weight:700; }
-.fb-x { flex-shrink:0; margin-left:auto; width:24px; height:24px; border:0; border-radius:8px; background:transparent; color:rgba(3,105,161,0.5); cursor:pointer; display:flex; align-items:center; justify-content:center; }
-.fb-x:hover { color:var(--info-700,#0369A1); background:rgba(14,165,233,0.1); }
-@media (max-width:640px) { .free-banner { margin:-20px -20px 18px; padding:11px 20px; } }
-@media (max-width:640px) { .tut-cta-note { white-space:normal; } }
-.tut-cta-alt { display:flex; justify-content:center; align-items:center; gap:7px; min-height:64px; padding:0 22px; border-radius:9999px; background:var(--surface); border:1px solid var(--border); color:var(--text-2); font:600 14px/1 var(--font-sans); cursor:pointer; text-decoration:none; }
-.tut-cta-alt:hover { border-color:var(--border-strong); color:var(--text-1); }
+.fb-x { flex-shrink:0; margin-left:auto; width:24px; height:24px; border:0; border-radius:8px; background:transparent; color:rgba(10,123,178,0.55); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.fb-x:hover { color:#0A7BB2; background:rgba(14,165,233,0.1); }
+@media (max-width:640px) { .free-banner { margin:-20px -20px 18px; padding:8px 20px; } }
+
+/* ── Phase 0 v5: the CTA card IS the page ─────────────────── */
+.hero-v5 { grid-template-columns:minmax(0,49.5fr) minmax(0,44fr); gap:22px; align-items:stretch; margin-bottom:26px; }
+.cta-card { display:flex; flex-direction:column; background:#FFFCF7; border:1px solid #E5DACA; border-radius:22px; padding:26px 30px 24px; box-shadow:0 18px 44px -22px rgba(74,55,32,0.34); }
+.cta-ic { width:46px; height:46px; border-radius:13px; background:#F0E4D2; color:#8A4B25; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.cta-h { font:700 28px/1.15 var(--font-sans); letter-spacing:-0.6px; color:#241B12; margin-bottom:7px; text-wrap:pretty; }
+.cta-sub { font:400 15px/1.45 var(--font-sans); color:#5C5044; margin-bottom:13px; max-width:34ch; text-wrap:pretty; }
+.cta-re { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:7px 13px; border-radius:9999px; background:#EDF3E8; color:#426034; font:600 13.5px/1 var(--font-sans); }
+.cta-btn { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:10px; height:50px; padding:0 26px; border:0; border-radius:14px; background:#B3541E; color:#FFF8F2; font:700 16px/1 var(--font-sans); cursor:pointer; box-shadow:0 10px 24px -10px rgba(179,84,30,0.6); transition:opacity 120ms; }
+.cta-btn:hover { opacity:0.9; }
+.cta-note { font:400 12.5px/1.45 var(--font-sans); color:#8A7D6D; margin-top:11px; }
+.hero-vid { position:relative; border-radius:22px; overflow:hidden; background:#08080A; border:1px solid var(--border); box-shadow:var(--shadow-md); min-height:294px; }
+.hero-vid iframe { display:block; width:100%; height:100%; border:0; }
+@media (max-width:1000px) {
+  .hero-v5 { grid-template-columns:1fr; gap:14px; }
+  .cta-card { order:1; padding:24px 22px 22px; }
+  .hero-vid { order:2; min-height:0; aspect-ratio:16/10; }
+  .cta-h { font-size:24px; }
+  .cta-btn { width:100%; justify-content:center; }
+}
+@media (max-width:560px) {
+  .cta-card { padding:20px 18px 18px; }
+  .cta-ic { width:40px; height:40px; border-radius:11px; margin-bottom:12px; }
+  .cta-h { font-size:22px; }
+  .cta-sub { font-size:14px; }
+}
+
 .shot-details { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); margin-bottom:24px; box-shadow:var(--shadow-sm); }
 .shot-details > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; padding:15px 20px; font:600 14px/1 var(--font-sans); color:var(--text-1); }
 .shot-details > summary::-webkit-details-marker { display:none; }
@@ -817,7 +831,7 @@ body.is-first .tut-stage-wrap, body.is-first .shot-details { display:none !impor
 .help-btn.has-dot::after { content:''; position:absolute; top:-1px; right:-1px; width:8px; height:8px; border-radius:50%; background:var(--info-500); border:2px solid var(--surface); }
 .guide-modal { position:fixed; inset:0; z-index:140; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(9,12,18,0.84); }
 .guide-modal.open { display:flex; }
-.guide-panel { position:relative; width:min(1000px,94vw); height:min(900px,94vh); background:#0b0b0d; border:1px solid var(--border); border-radius:var(--r-2xl); overflow:hidden; box-shadow:var(--shadow-lg); }
+.guide-panel { position:relative; width:min(1340px,95vw); height:min(calc(95vw * 0.6),88vh); aspect-ratio:16/10; max-height:88vh; background:#0b0b0d; border:1px solid var(--border); border-radius:var(--r-2xl); overflow:hidden; box-shadow:var(--shadow-lg); }
 .guide-panel iframe { width:100%; height:100%; border:0; display:block; background:#0b0b0d; }
 .guide-close { position:absolute; top:12px; right:12px; z-index:5; width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.2); background:rgba(20,20,24,0.72); color:#fff; cursor:pointer; display:grid; place-items:center; backdrop-filter:blur(6px); }
 .guide-close:hover { background:rgba(48,48,54,0.92); border-color:#fff; }
@@ -930,6 +944,7 @@ body.is-first .tut-stage-wrap, body.is-first .shot-details { display:none !impor
 .new-only { display:none; }
 .new-only.empty-block { display:none; }
 .is-new .old-only { display:none !important; }
+body.is-new .page-header { display:none !important; }
 .is-new .new-only.as-block { display:block; }
 .is-new .new-only.as-flex { display:flex; }
 .is-new .new-only.as-grid { display:grid; }
@@ -1080,7 +1095,6 @@ body.is-new .usage-widget.old-only { display:none !important; }
   <main class="main">
     <header class="topbar">
       <span class="topbar-title old-only">My Workspace</span>
-      <span class="topbar-title new-only as-block">Welcome to Alendis AI</span>
       <div class="topbar-spacer"></div>
       <div class="topbar-search">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -1095,17 +1109,15 @@ body.is-new .usage-widget.old-only { display:none !important; }
     </header>
 
     <div class="content" id="workspace">
-      <div class="free-banner new-only as-flex" id="free-banner">
+      <div class="free-banner new-only" id="free-banner">
         <span class="fb-logo" role="img" aria-label="Alendis"></span>
         <span class="fb-tx"><b>2 FREE ANALYSES included</b> &mdash; no card needed</span>
         <button class="fb-x" aria-label="Dismiss" onclick="document.getElementById('free-banner').remove();"><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
       </div>
-      <div class="page-header">
+      <div class="page-header old-only">
         <div>
           <h1 class="old-only">My Workspace</h1>
           <p class="old-only">Manage your horses, analyze movement, and track performance in one place.</p>
-          <h1 class="new-only as-block">Welcome to Alendis AI</h1>
-          <p class="new-only as-block">Drop in any horse video &mdash; see how it moves in under a minute.</p>
         </div>
         <div class="quick-actions old-only">
           <button class="qa-btn" onclick="document.getElementById('recent-documents').scrollIntoView({block:'start'});">
@@ -1232,25 +1244,20 @@ body.is-new .usage-widget.old-only { display:none !important; }
       </div>
       </div><!-- /workspace-top -->
 
-      <!-- Phase 0: the tutorial owns the fold and ends on the upload CTA -->
-      <div class="tut-stage-wrap new-only as-block">
-        <div class="tut-stage">
+      <!-- Phase 0: the CTA card is the page — tagline, then the card -->
+      <div class="hero-tagline new-only as-block">Drop in any horse video &mdash; see how it moves.</div>
+      <div class="hero-v5 new-only as-grid">
+        <div class="cta-card">
+          <div class="cta-ic"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
+          <div class="cta-h">Upload your horse's video</div>
+          <div class="cta-sub">See how they move in under a minute.</div>
+          <div class="cta-re"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free &middot; 2 analyses &middot; no card</div>
+          <button class="cta-btn" onclick="window.location='Upload.html'">Choose a video <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="cta-note">Not sure the clip works? The framing check is free and never spends an analysis.</div>
+        </div>
+        <div class="hero-vid">
           <iframe id="tut-stage-frame" src="alendis-tutorial.html" title="Watch a phone video become a movement score" loading="eager"></iframe>
         </div>
-        <div class="tut-cta-row">
-          <button class="tut-cta" onclick="window.location='Upload.html'">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <span class="tc-tx">
-              <span class="tc-main">Upload your horse's video</span>
-              <span class="tc-sub">Free &middot; 2 analyses &middot; no card</span>
-            </span>
-          </button>
-          <a class="tut-cta-alt" href="AddHorse.html">
-            <img src="../assets/brand/horse-head.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0);" alt=""/>
-            Add a horse first
-          </a>
-        </div>
-        <div class="tut-cta-note">Not sure the clip works? Check the framing first &mdash; free, and it never spends an analysis.</div>
       </div>
 
       <!-- Guided steps (new user) — Direction E -->
@@ -1482,16 +1489,6 @@ body.is-new .usage-widget.old-only { display:none !important; }
         </div>
       </div>
 
-      <!-- AI Insight — placeholder (new user) -->
-      <div class="ai-insight new-only as-flex">
-        <div class="ai-insight-icon">
-          <img src="../assets/brand/icon-white.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
-        </div>
-        <div class="ai-insight-tx">
-          <div class="ai-insight-label">AI Insight</div>
-          <div class="ai-insight-body">Upload one video and Alendis tells you how your horse is moving &mdash; a movement score, stride by stride, in plain words.</div>
-        </div>
-      </div>
 
       <!-- ── My Profiles (Top 4) ────────────────────────── -->
       <div class="myp-head old-only">
@@ -2143,12 +2140,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeTutor
 
 /* ── Help guide (slide tutorial in an iframe) ───────────── */
 const GUIDE_SEEN_KEY = 'alendis_tutorial_seen_v1';
-function openGuide(){
+function openGuide(src){
   const m = document.getElementById('guide-modal'); if (!m) return;
   const panel = m.querySelector('.guide-panel');
-  if (!panel.querySelector('iframe')) {
+  const want = src || 'alendis-tutorial.html';
+  const existing = panel.querySelector('iframe');
+  if (existing && existing.getAttribute('src') !== want) existing.setAttribute('src', want);
+  if (!existing) {
     const f = document.createElement('iframe');
-    f.src = 'alendis-tutorial.html';
+    f.src = want;
     f.title = 'Alendis — from upload to insights';
     panel.appendChild(f);
   }
@@ -2165,6 +2165,7 @@ function closeGuide(){
 window.addEventListener('message', e => {
   const d = e.data; if (!d || d.type !== 'alendis-tutorial') return;
   if (d.action === 'upload') { closeGuide(); window.location = 'Upload.html'; }
+  if (d.action === 'steps') openGuide('alendis-tutorial-steps.html');
   if (d.action === 'close') closeGuide();
 });
 (function markGuideUnseen(){
