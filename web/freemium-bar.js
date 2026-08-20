@@ -24,7 +24,7 @@ body.al-fbar-on{padding-bottom:0}\
 .al-fbar{position:fixed;left:0;right:0;bottom:0;z-index:9000;display:flex;align-items:center;gap:14px;padding:7px 18px 7px 20px;background:#0A0A0A;border-top:1px solid rgba(255,255,255,0.1);box-shadow:0 -8px 30px rgba(0,0,0,0.22);transform:translateY(100%);transition:transform 380ms cubic-bezier(.16,1,.3,1)}\
 .al-fbar.in{transform:none}\
 .al-fbar-left{display:flex;align-items:center;gap:10px;min-width:0}\
-.al-fbar-ic{width:26px;height:26px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0C8ECB,#0EA5E9);color:#fff}\
+.al-fbar-ic{width:26px;height:26px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#9A5735;color:#fff}\
 .al-fbar-tx{min-width:0}\
 .al-fbar-tx b{display:block;font:600 13px/1.2 "Inter",sans-serif;color:#fff}\
 .al-fbar-sp{flex:1}\
@@ -33,7 +33,7 @@ body.al-fbar-on{padding-bottom:0}\
 .al-fbar-plans:hover{color:#fff}\
 .al-fbar-wallet{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:27px;padding:0 13px;border-radius:8px;border:none;cursor:pointer;background:#fff;color:#0A0A0A;font:600 13px/1 "Inter",sans-serif;text-decoration:none;transition:opacity 140ms}\
 .al-fbar-wallet:hover{opacity:0.86}\
-.al-fbar-go{display:inline-flex;align-items:center;gap:7px;height:27px;padding:0 14px;border-radius:8px;background:linear-gradient(135deg,#0C8ECB,#0EA5E9);color:#fff;font:600 12.5px/1 "Inter",sans-serif;text-decoration:none;white-space:nowrap;transition:opacity 140ms}\
+.al-fbar-go{display:inline-flex;align-items:center;gap:7px;height:27px;padding:0 14px;border-radius:8px;background:#9A5735;color:#fff;font:600 12.5px/1 "Inter",sans-serif;text-decoration:none;white-space:nowrap;transition:opacity 140ms}\
 .al-fbar-go:hover{opacity:0.9}\
 .al-fbar-x{flex-shrink:0;width:28px;height:28px;border-radius:8px;border:none;background:transparent;color:rgba(255,255,255,0.45);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color 140ms,background 140ms}\
 .al-fbar-x:hover{color:#fff;background:rgba(255,255,255,0.08)}\

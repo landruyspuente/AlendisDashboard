@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Alendis · Horse Profiles</title>
+<title>Alendis · Profiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"/>
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+a { color:var(--info-600,#8A4B25); text-decoration:none; }
+a:hover { color:var(--info-500,#9A5735); }
+
 :root {
-  --bg:#F4F5F7; --surface:#FFFFFF; --border:rgba(0,0,0,0.07); --border-strong:rgba(0,0,0,0.13);
-  --text-1:#111827; --text-2:#4B5563; --text-3:#6B7280; --text-dis:#9CA3AF;
-  --info-500:#0EA5E9; --info-600:#0C8ECB; --info-400-dk:#5DC2F1;
+  --bg:#FAF9F6; --warm-600:#9A5735; --warm-500:#A76340; --warm-050:#F4E7D9; --card-warm:#FCFAF7;; --surface:#FFFFFF; --border:rgba(36,27,18,0.09); --border-strong:rgba(36,27,18,0.16);
+  --text-1:#1D1915; --text-2:#625D57; --text-3:#7A7469; --text-dis:#A39C91;
+  --info-500:#9A5735; --info-600:#8A4B25; --info-400-dk:#C78D66;
   --success-500:#22C55E; --success-700:#1B9047;
   --warning-500:#F59E0B;
   --danger-500:#EF4444;
-  --ai-500:#8B5CF6;
-  --neutral-950:#0A0A0A; --neutral-900:#111111; --neutral-800:#1F1F1F;
+  --ai-500:#9A5735;
+  --neutral-950:#14110E; --neutral-900:#1D1915; --neutral-800:#1F1F1F;
   --r-sm:4px; --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:20px;
   --sidebar-w:240px; --topbar-h:56px;
   --font-sans:"Inter",-apple-system,sans-serif;
@@ -38,8 +41,8 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .sidebar-section-label { padding:16px 16px 6px; font:600 10px/1 var(--font-sans); letter-spacing:1.2px; text-transform:uppercase; color:rgba(255,255,255,0.3); }
 .nav-item { display:flex; align-items:center; gap:10px; padding:8px 16px; border-radius:var(--r-md); margin:1px 8px; font:500 13px/1.3 var(--font-sans); color:rgba(255,255,255,0.55); cursor:pointer; text-decoration:none; transition:background 120ms,color 120ms; position:relative; }
 .nav-item:hover { background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.85); }
-.nav-item.active { background:rgba(93,194,241,0.12); color:var(--info-400-dk); }
-.nav-item.active::before { content:''; position:absolute; left:-8px; top:50%; transform:translateY(-50%); width:3px; height:20px; border-radius:0 2px 2px 0; background:var(--info-400-dk); }
+.nav-item.active { background:rgba(199,141,102,0.16); color:#E2B08D; }
+.nav-item.active::before { content:''; position:absolute; left:-8px; top:50%; transform:translateY(-50%); width:3px; height:20px; border-radius:0 2px 2px 0; background:#C78D66; }
 .nav-item svg { flex-shrink:0; opacity:0.8; }
 .nav-item .nav-arrow { margin-left:auto; opacity:0.4; }
 .sidebar-divider { height:1px; background:rgba(255,255,255,0.06); margin:8px 16px; }
@@ -49,12 +52,12 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .usage-label { font:600 11px/1 var(--font-sans); color:rgba(255,255,255,0.85); display:flex; align-items:center; gap:6px; }
 .usage-count { font:600 11px/1 var(--font-metric); color:rgba(255,255,255,0.5); font-variant-numeric:tabular-nums; }
 .usage-bar { height:5px; border-radius:3px; background:rgba(255,255,255,0.12); overflow:hidden; margin-bottom:11px; }
-.usage-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#0EA5E9,#5DC2F1); }
-.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:linear-gradient(135deg,#0C8ECB,#0EA5E9); color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
+.usage-bar-fill { height:100%; border-radius:3px; background:#C78D66; }
+.usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:#9A5735; color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
 .usage-gopro:hover { opacity:0.9; }
 .sidebar-user { display:flex; align-items:center; gap:10px; padding:8px; border-radius:var(--r-md); cursor:pointer; transition:background 120ms; }
 .sidebar-user:hover { background:rgba(255,255,255,0.06); }
-.sb-avatar { width:32px; height:32px; border-radius:50%; background:var(--info-500); color:#fff; display:flex; align-items:center; justify-content:center; font:700 13px/1 var(--font-sans); flex-shrink:0; }
+.sb-avatar { width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,0.10); color:rgba(255,255,255,0.88); display:flex; align-items:center; justify-content:center; font:700 13px/1 var(--font-sans); flex-shrink:0; }
 .sb-name { font:600 12px/1.3 var(--font-sans); color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .sb-role { font:400 11px/1.2 var(--font-sans); color:rgba(255,255,255,0.4); }
 
@@ -66,9 +69,9 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .topbar-spacer { flex:1; }
 .topbar-search { display:flex; align-items:center; gap:8px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-md); padding:7px 12px; font:400 13px/1 var(--font-sans); color:var(--text-3); width:286px; flex-shrink:0; }
 .topbar-search svg { opacity:0.45; flex-shrink:0; }
-.ai-btn { display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,#6366f1,#8B5CF6); border-radius:var(--r-lg); padding:8px 14px; color:#fff; font:600 12px/1 var(--font-sans); cursor:pointer; border:none; transition:opacity 150ms; white-space:nowrap; }
+.ai-btn { display:flex; align-items:center; gap:8px; background:#9A5735; border-radius:var(--r-lg); padding:8px 14px; color:#fff; font:600 12px/1 var(--font-sans); cursor:pointer; border:none; transition:opacity 150ms; white-space:nowrap; }
 .ai-btn:hover { opacity:0.9; }
-.user-avatar { width:32px; height:32px; border-radius:50%; background:var(--danger-500); color:#fff; display:flex; align-items:center; justify-content:center; font:700 13px/1 var(--font-sans); cursor:pointer; flex-shrink:0; }
+.user-avatar { width:32px; height:32px; border-radius:50%; background:#F0E6DA; border:1px solid rgba(154,87,53,0.18); color:#8A4B25; display:flex; align-items:center; justify-content:center; font:700 13px/1 var(--font-sans); cursor:pointer; flex-shrink:0; }
 
 /* ── Summary bar ────────────────────────────────────────── */
 .summary-bar { display:flex; align-items:stretch; background:var(--surface); border-bottom:1px solid var(--border); padding:0 28px; flex-shrink:0; }
@@ -118,10 +121,10 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
 /* Card badges on photo */
 .horse-hero-top { position:absolute; top:10px; left:10px; right:10px; display:flex; align-items:center; justify-content:space-between; }
-.horse-disc-badge { padding:4px 10px; border-radius:9999px; background:rgba(14,165,233,0.85); backdrop-filter:blur(4px); color:#fff; font:600 11px/1 var(--font-sans); letter-spacing:0.3px; }
+.horse-disc-badge { padding:4px 10px; border-radius:9999px; background:rgba(154,87,53,0.85); backdrop-filter:blur(4px); color:#fff; font:600 11px/1 var(--font-sans); letter-spacing:0.3px; }
 .horse-status-badge { padding:4px 10px; border-radius:9999px; backdrop-filter:blur(4px); font:600 11px/1 var(--font-sans); letter-spacing:0.3px; }
 .horse-status-badge.claimed { background:rgba(34,197,94,0.85); color:#fff; }
-.horse-status-badge.shared  { background:rgba(139,92,246,0.85); color:#fff; }
+.horse-status-badge.shared  { background:rgba(154,87,53,0.85); color:#fff; }
 
 /* Card body */
 .horse-body { padding:14px 16px 0; }
@@ -146,7 +149,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .horse-action:hover { background:var(--bg); color:var(--text-1); }
 .horse-action + .horse-action { border-left:1px solid var(--border); }
 .horse-action.primary { color:var(--info-600); }
-.horse-action.primary:hover { background:rgba(14,165,233,0.05); }
+.horse-action.primary:hover { background:rgba(154,87,53,0.05); }
 
 /* ── Add horse card ─────────────────────────────────────── */
 .add-horse-card {
@@ -230,7 +233,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .new-dropdown-sep { height:1px; background:rgba(255,255,255,0.06); margin:4px 0; }
 * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,0.1) transparent; }
 </style>
-<style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#5DC2F1;background:rgba(93,194,241,0.12);border-radius:6px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
+<style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#C78D66;background:rgba(199,141,102,0.12);border-radius:8px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
 </head>
 <body>
 <div class="shell">
@@ -249,7 +252,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
     <div class="new-dropdown" id="new-dropdown">
       <a class="new-dropdown-item" href="AddHorse.html">
         <img src="../assets/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/>
-        Add Horse
+        Create profile
       </a>
       <a class="new-dropdown-item" href="Upload.html">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -274,7 +277,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
     </a>
     <a class="nav-item active" href="Horses.html">
       <img src="../assets/brand/horse-head.svg" style="width:16px;height:16px;object-fit:contain;opacity:0.9;" alt=""/>
-      Horse Profiles
+      Profiles
       <svg class="nav-arrow" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
     </a>
     <div class="sidebar-divider"></div>
@@ -291,7 +294,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       <div class="usage-widget">
         <div class="usage-top">
           <span class="usage-label">
-            <svg width="12" height="12" fill="none" stroke="#5DC2F1" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="12" height="12" fill="none" stroke="#C78D66" stroke-width="2" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Freemium
           </span>
           <span class="usage-count" id="usage-count">1 / 2 analyses</span>
@@ -324,7 +327,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       <div class="topbar-spacer"></div>
       <div class="topbar-search">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        Search horses, videos…
+        Search profiles, videos…
       </div>
       <button class="ai-btn" aria-label="Ask Alendis AI" onclick="location.href='Dashboard.html?chat=1'">
         <img src="../assets/brand/icon-white.svg" style="width:18px;height:18px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
@@ -337,25 +340,25 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
     <div class="summary-bar">
       <div class="summary-stat">
         <div class="summary-stat-inner">
-          <div class="summary-val"><span class="summary-dot" style="background:#0EA5E9"></span>6</div>
-          <div class="summary-label">Horses</div>
-          <div class="summary-sub">in your stable</div>
+          <div class="summary-val"><span class="summary-dot" style="background:#9A5735"></span>6</div>
+          <div class="summary-label">Profiles</div>
+          <div class="summary-sub">in your workspace</div>
         </div>
       </div>
       <div class="summary-stat">
         <div class="summary-stat-inner">
           <div class="summary-val"><span class="summary-dot" style="background:#22C55E"></span>133</div>
           <div class="summary-label">Total Videos</div>
-          <div class="summary-sub">across all horses</div>
+          <div class="summary-sub">across all profiles</div>
         </div>
       </div>
       <div class="summary-stat">
         <div class="summary-stat-inner">
-          <div class="summary-val pro-only"><span class="summary-dot" style="background:#8B5CF6"></span>93.6<span style="font-size:14px;font-weight:500;color:var(--text-3)">%</span></div>
+          <div class="summary-val pro-only"><span class="summary-dot" style="background:#9A5735"></span>93.6<span style="font-size:14px;font-weight:500;color:var(--text-3)">%</span></div>
           <div class="summary-val fm-only" style="font-size:22px"><span class="summary-dot" style="background:#22C55E"></span>Strong</div>
           <div class="summary-label">Avg. Symmetry</div>
           <div class="summary-sub pro-only">herd average</div>
-          <div class="summary-sub fm-only"><a href="Subscription.html" style="color:var(--pro-500,#2563EB);text-decoration:none;font-weight:600;">Unlock exact measurements →</a></div>
+          <div class="summary-sub fm-only"><a href="Subscription.html" style="color:var(--pro-500,#9A5735);text-decoration:none;font-weight:600;">Unlock exact measurements →</a></div>
         </div>
       </div>
       <div class="summary-stat">
@@ -369,7 +372,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
     <!-- Page toolbar -->
     <div class="page-toolbar">
-      <h1>Horse Profiles</h1>
+      <h1>Profiles</h1>
       <div class="toolbar-spacer"></div>
       <div class="filter-tabs">
         <button class="filter-tab active">All</button>
@@ -378,11 +381,11 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
       </div>
       <div class="toolbar-search">
         <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-        Search horses…
+        Search profiles…
       </div>
       <button class="add-horse-btn">
         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        Add Horse
+        Create profile
       </button>
     </div>
 
@@ -545,7 +548,7 @@ addCard.innerHTML = `
   <div class="add-horse-card-icon">
     <svg width="20" height="20" fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
   </div>
-  <div class="add-horse-card-title">Add a Horse</div>
+  <div class="add-horse-card-title">Create a profile</div>
   <div class="add-horse-card-sub">Build a longitudinal performance record for a new horse</div>
 `;
 grid.appendChild(addCard);
@@ -572,5 +575,6 @@ document.addEventListener('click', e => {
 </script>
 <script src="freemium-bar.js"></script>
 <script src="plan-toggle.js"></script>
+<script src="mobile-shell.js"></script>
 </body>
 </html>

@@ -9,9 +9,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"/>
 <style>
 *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+a { color:var(--info-600,#8A4B25); text-decoration:none; }
+a:hover { color:var(--info-500,#9A5735); }
+
 :root {
   --ink:#0A0A0A; --panel:#111317; --line:rgba(255,255,255,0.1);
-  --ai-400:#A78BFA; --ai-500:#8B5CF6; --ai-600:#7C3AED;
+  --ai-400:#C78D66; --ai-500:#9A5735; --ai-600:#8A4B25;
   --tx-1:#FFFFFF; --tx-2:rgba(255,255,255,0.7); --tx-3:rgba(255,255,255,0.45);
   --r-md:8px; --r-lg:12px; --r-xl:16px; --r-2xl:22px;
   --font-sans:"Inter",-apple-system,sans-serif;
@@ -45,7 +48,7 @@ body { display:flex; align-items:center; justify-content:center; min-height:100v
 .stage-step { font:500 13px/1.3 var(--font-sans); color:var(--tx-2); margin-top:6px; }
 .pct { font:700 40px/1 var(--font-metric); letter-spacing:-1.5px; font-variant-numeric:tabular-nums; }
 .track { height:6px; border-radius:3px; background:rgba(255,255,255,0.08); overflow:hidden; margin-bottom:10px; }
-.track-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#8B5CF6,#A78BFA); width:0%; transition:width 180ms linear; }
+.track-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,#9A5735,#C78D66); width:0%; transition:width 180ms linear; }
 .eta { display:flex; align-items:center; gap:6px; margin-bottom:26px; }
 .eta svg { color:var(--tx-3); }
 .eta span { font:400 12px/1 var(--font-sans); color:var(--tx-3); }
@@ -54,7 +57,7 @@ body { display:flex; align-items:center; justify-content:center; min-height:100v
 .st { display:flex; align-items:center; gap:13px; padding:11px 0; }
 .st-dot { width:22px; height:22px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); transition:all 200ms; }
 .st-dot.done { background:var(--ai-500); border-color:var(--ai-500); }
-.st-dot.active { border-color:var(--ai-500); background:rgba(139,92,246,0.2); }
+.st-dot.active { border-color:var(--ai-500); background:rgba(154,87,53,0.2); }
 .st-dot .live { width:6px; height:6px; border-radius:50%; background:var(--ai-500); animation:pulse 1.2s infinite; }
 .st-label { font:500 14px/1.3 var(--font-sans); color:var(--tx-3); transition:color 200ms; }
 .st.done .st-label { color:rgba(255,255,255,0.9); }

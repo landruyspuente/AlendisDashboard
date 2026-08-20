@@ -2,13 +2,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alendis — Analysis Tutorial (Interactive)</title>
 <style>
-:root{--bg:#0b0b0d;--surface:#161616;--surface2:#1f1f1f;--border:#2e2e2e;--text:#FCFCFC;--muted:#9a9a9a;--blue:#0EA5E9;--ai:#8B5CF6;--ok:#22C55E;--ease:cubic-bezier(.4,0,.2,1)}
+:root{--bg:#0b0b0d;--surface:#161616;--surface2:#1f1f1f;--border:#2e2e2e;--text:#FCFCFC;--muted:#9a9a9a;--blue:#9A5735;--ai:#B3673E;--ok:#22C55E;--ease:cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:18px 18px 22px;min-height:100%;display:flex;flex-direction:column;gap:14px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.3px}
-.brand .mk{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 210deg,#0EA5E9,#8B5CF6,#22C55E,#0EA5E9)}
+.brand .mk{width:26px;height:26px;border-radius:7px;background:conic-gradient(from 210deg,#9A5735,#B3673E,#22C55E,#9A5735)}
 .brand small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;letter-spacing:.3px}
 .count{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--muted)}
 .count b{color:#fff}
@@ -55,7 +55,7 @@ img.cursor{position:absolute;z-index:6;height:54px;width:auto;object-fit:contain
 .dot.on{background:var(--blue);transform:scale(1.2)}
 .dot.seen{background:#5a5a5a}
 .progress{height:3px;background:#242424;border-radius:9999px;overflow:hidden;margin-top:2px}
-.progress .bar{height:100%;width:0;background:linear-gradient(90deg,#0EA5E9,#8B5CF6);transition:width .3s var(--ease)}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg,#9A5735,#B3673E);transition:width .3s var(--ease)}
 @media(max-width:640px){.panel h2{font-size:19px}.panel p{font-size:14px}.wrap{padding:16px 14px 24px}.btn{padding:10px 15px;font-size:13px}}
 
 /* ---- closing slide ---- */
@@ -191,7 +191,7 @@ function playAnim(){
     a.onfinish=()=>{
       const last=pts[pts.length-1];
       ripple.style.left=last.x+'%'; ripple.style.top=last.y+'%';
-      const col=s.accent==='ai'?'#8B5CF6':s.accent==='ok'?'#22C55E':'#0EA5E9';
+      const col=s.accent==='ai'?'#B3673E':s.accent==='ok'?'#22C55E':'#9A5735';
       ripple.style.borderColor=col;
       const r=ripple.animate([{opacity:.9,transform:'translate(-50%,-50%) scale(.4)'},{opacity:0,transform:'translate(-50%,-50%) scale(2.6)'}],{duration:600,easing:'ease-out'});
       curAnim.push(r);

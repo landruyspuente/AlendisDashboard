@@ -34,7 +34,7 @@
 [data-plan="pro"] .locked-content{filter:none!important;-webkit-filter:none!important;pointer-events:auto!important;user-select:auto!important}\
 [data-plan="pro"] .locked-overlay{display:none!important}\
 [data-plan="pro"] .locked-wrap{overflow:visible}\
-[data-plan="pro"] .su-plan-badge{background:linear-gradient(135deg,var(--pro-500,#2563EB),var(--pro-400,#3B82F6))!important;color:#fff!important}\
+[data-plan="pro"] .su-plan-badge{background:rgba(199,141,102,0.12)!important;color:#C78D66!important}\
 #al-plan-toggle{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:6px 7px 6px 10px;border-radius:9999px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);font-family:var(--font-sans,Inter,sans-serif);user-select:none}\
 #al-plan-toggle.floating{position:fixed;left:18px;bottom:18px;z-index:9998;background:#1F1F1F;box-shadow:0 8px 24px rgba(0,0,0,0.28)}\
 #al-plan-toggle .apt-demo{font:700 8.5px/1 var(--font-sans,Inter,sans-serif);letter-spacing:1.1px;color:rgba(255,255,255,0.42);border:1px solid rgba(255,255,255,0.18);border-radius:4px;padding:3px 4px}\
@@ -45,7 +45,7 @@
 #al-plan-toggle .apt-btn{flex:1}\
 #al-plan-toggle .apt-btn:hover{color:#fff}\
 #al-plan-toggle[data-plan="freemium"] .apt-btn[data-v="freemium"]{background:#fff;color:#111}\
-#al-plan-toggle[data-plan="pro"] .apt-btn[data-v="pro"]{background:linear-gradient(135deg,var(--pro-500,#0EA5E9),var(--pro-400,#5DC2F1));color:#fff}\
+#al-plan-toggle[data-plan="pro"] .apt-btn[data-v="pro"]{background:#9A5735;color:#fff}\
 @media print{#al-plan-toggle{display:none}}';
 
   function mount(){

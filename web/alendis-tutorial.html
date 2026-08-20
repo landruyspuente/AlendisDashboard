@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alendis — see how your horse moves</title>
 <style>
-:root{--ai:#8B5CF6;--ok:#22C55E;--blue:#0EA5E9;--ease:cubic-bezier(.4,0,.2,1)}
+:root{--ai:#B3673E;--ok:#22C55E;--blue:#0EA5E9;--ease:cubic-bezier(.4,0,.2,1)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#08080A;color:#fff;font-family:'Plus Jakarta Sans',Inter,-apple-system,Segoe UI,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 .stage{position:relative;width:100%;height:100%;overflow:hidden;background:#08080A;cursor:pointer;container-type:size}
@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#08080A;color:#fff;font-family:'Plus J
 .beat.on .ph{transform:scale(1.14)}
 .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 5.4s linear}
 .beat.on .vid{transform:scale(1.07)}
-.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.42) 0%,rgba(8,8,10,0) 34%,rgba(8,8,10,.72) 100%)}
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.5) 0%,rgba(8,8,10,.1) 30%,rgba(8,8,10,.86) 100%)}
 /* caption */
 .cap{position:absolute;left:0;right:0;bottom:0;padding:0 5.5cqw 5cqh;display:flex;flex-direction:column;gap:.9cqh}
 .cap .k{font-weight:700;font-size:clamp(9.5px,1.9cqw,15px);line-height:1;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.62)}
@@ -45,11 +45,11 @@ html,body{margin:0;height:100%;background:#08080A;color:#fff;font-family:'Plus J
 /* zoom pane (report) */
 .zoom{position:absolute;inset:0;background-color:#0B0B0D;background-repeat:no-repeat;background-size:130%;background-position:center;transform-origin:74% 55%;transform:scale(1.01);transition:transform 5.4s linear}
 .beat.on .zoom{transform:scale(1.142)}
-.zoom+.scrim{background:linear-gradient(180deg,rgba(8,8,10,.3) 0%,rgba(8,8,10,0) 30%,rgba(8,8,10,.8) 82%,rgba(8,8,10,.96) 100%)}
+.zoom+.scrim{background:linear-gradient(180deg,rgba(8,8,10,.36) 0%,rgba(8,8,10,.1) 28%,rgba(8,8,10,.9) 80%,rgba(8,8,10,.98) 100%)}
 /* end card */
 .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4cqw}
-.end .ebg{position:absolute;inset:0;background-size:cover;background-position:52% 40%;filter:saturate(.9)}
-.end .esh{position:absolute;inset:0;background:radial-gradient(115% 90% at 50% 45%,rgba(8,8,10,.62),rgba(8,8,10,.9) 62%,rgba(8,8,10,.97))}
+.end .ebg{position:absolute;inset:0;background-size:cover;background-position:52% 40%;filter:saturate(.9) brightness(.9)}
+.end .esh{position:absolute;inset:0;background:radial-gradient(115% 90% at 50% 45%,rgba(8,8,10,.74),rgba(8,8,10,.94) 62%,rgba(8,8,10,.99))}
 .end .ein{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.1cqh}
 .end .k{font-weight:700;font-size:clamp(9.5px,1.9cqw,15px);line-height:1;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .end h1{margin:0;font-weight:700;font-size:clamp(23px,4.6cqw,46px);line-height:1.1;letter-spacing:-.025em;max-width:20ch;text-wrap:balance}
@@ -62,9 +62,10 @@ html,body{margin:0;height:100%;background:#08080A;color:#fff;font-family:'Plus J
 .eb.link{background:none;color:rgba(255,255,255,.66);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:1cqh}
 .eb.link:hover{color:#fff}
 /* progress + controls */
-.bars{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;gap:4px;padding:10px 12px}
-.bars .s{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22);overflow:hidden}
-.bars .s>i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+.bars{position:absolute;top:0;left:0;right:0;z-index:9;display:flex;gap:3px;padding:8px 12px;opacity:.55;transition:opacity .25s}
+.stage:hover .bars{opacity:1}
+.bars .s{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.bars .s>i{display:block;height:100%;width:0;background:rgba(255,255,255,.9);border-radius:2px}
 .pausebadge{position:absolute;z-index:9;right:14px;bottom:14px;display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:9999px;background:rgba(12,12,14,.6);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);font-weight:600;font-size:11.5px;line-height:1;color:rgba(255,255,255,.82);opacity:0;transition:opacity .25s;pointer-events:none}
 .stage.paused .pausebadge{opacity:1}
 .stage:hover .pausebadge{opacity:1}
@@ -99,7 +100,7 @@ html,body{margin:0;height:100%;background:#08080A;color:#fff;font-family:'Plus J
   </div>
 
   <div class="beat" data-dur="4400">
-    <div class="ph" style="background-image:url(../assets/tutorial/CLIP-tracked.png);filter:brightness(.38) saturate(.72)"></div>
+    <div class="ph" style="background-image:url(../assets/tutorial/CLIP-tracked.png);filter:brightness(.27) saturate(.72)"></div>
     <div class="num">
       <div class="v" id="score">0</div>
       <div class="u" id="verdict">Even movement</div>
@@ -131,12 +132,11 @@ html,body{margin:0;height:100%;background:#08080A;color:#fff;font-family:'Plus J
       <div class="ein">
         <div class="k">Under a minute</div>
         <h1>Now do it with your horse.</h1>
-        <p>Two analyses free. Checking your framing is free and unlimited — Alendis tells you if the clip works before you spend one.</p>
         <div class="ebtns">
           <button class="eb fill" id="go">Upload your video &rarr;</button>
-          <button class="eb out" id="again">&#8635; Watch again</button>
         </div>
-        <button class="eb link" id="steps">Prefer the step-by-step version?</button>
+        <button class="eb link" id="again">&#8635; Watch again</button>
+        <button class="eb link" id="steps" hidden>Step-by-step version</button>
       </div>
     </div>
   </div>

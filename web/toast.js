@@ -9,13 +9,13 @@
 .al-toast.in{transform:none;opacity:1}\
 .al-toast.out{transform:translateX(120%);opacity:0}\
 .al-toast-ic{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center}\
-.al-toast-ic.info{background:rgba(14,165,233,0.16);color:#5DC2F1}\
+.al-toast-ic.info{background:rgba(154,87,53,0.16);color:#C78D66}\
 .al-toast-ic.success{background:rgba(34,197,94,0.16);color:#4ADE80}\
 .al-toast-ic.warn{background:rgba(245,158,11,0.16);color:#FBBF24}\
 .al-toast-main{flex:1;min-width:0;padding-top:1px}\
 .al-toast-title{font:600 13.5px/1.35 "Inter",sans-serif;color:#fff}\
 .al-toast-msg{font:400 12.5px/1.45 "Inter",sans-serif;color:rgba(255,255,255,0.62);margin-top:2px}\
-.al-toast-action{display:inline-block;margin-top:8px;font:600 12px/1 "Inter",sans-serif;color:#5DC2F1;text-decoration:none}\
+.al-toast-action{display:inline-block;margin-top:8px;font:600 12px/1 "Inter",sans-serif;color:#C78D66;text-decoration:none}\
 .al-toast-action:hover{text-decoration:underline}\
 .al-toast-x{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:none;background:transparent;color:rgba(255,255,255,0.4);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color 120ms,background 120ms}\
 .al-toast-x:hover{color:#fff;background:rgba(255,255,255,0.08)}';
