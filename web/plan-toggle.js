@@ -27,7 +27,7 @@
 [data-plan="pro"] .fm-only{display:none!important}\
 [data-plan="freemium"] .pro-only{display:none!important}\
 [data-plan="pro"] .usage-widget,[data-plan="pro"] .al-fbar,[data-plan="pro"] .analysis-tab-lock,[data-plan="pro"] .analysis-tab-pro{display:none!important}\
-[data-plan="pro"] .stride-data-gate .finding-data-row,[data-plan="pro"] .stride-data-gate .finding-bullet,[data-plan="pro"] .stride-data-gate .hc-chart,[data-plan="pro"] .stride-data-gate .rcs-glance-grid{filter:none!important;-webkit-filter:none!important;pointer-events:auto!important;user-select:auto!important}\
+[data-plan="pro"] .stride-data-gate .finding-data-row,[data-plan="pro"] .stride-data-gate .finding-bullet,[data-plan="pro"] .stride-data-gate .frow-rows,[data-plan="pro"] .stride-data-gate .frow-why,[data-plan="pro"] .stride-data-gate .hc-chart,[data-plan="pro"] .stride-data-gate .rcs-glance-grid{filter:none!important;-webkit-filter:none!important;pointer-events:auto!important;user-select:auto!important}\
 [data-plan="pro"] .stride-data-gate-overlay,[data-plan="pro"] .rider-teaser,[data-plan="pro"] .upgrade-banner,[data-plan="pro"] .nudge-inline{display:none!important}\
 [data-plan="pro"] .vod-player-bg{filter:none!important;-webkit-filter:none!important;transform:none!important}\
 [data-plan="pro"] .seg-gate-content{filter:none!important;-webkit-filter:none!important;pointer-events:auto!important;user-select:auto!important}\

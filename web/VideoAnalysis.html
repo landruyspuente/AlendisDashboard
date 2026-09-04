@@ -13,7 +13,7 @@ a { color:var(--info-600,#8A4B25); text-decoration:none; }
 a:hover { color:var(--info-500,#9A5735); }
 
 :root {
-  --bg:#FAF9F6; --warm-600:#9A5735; --warm-500:#A76340; --warm-050:#F4E7D9; --card-warm:#FCFAF7;; --surface:#FFFFFF; --border:rgba(36,27,18,0.09); --border-strong:rgba(36,27,18,0.16);
+  --bg:#FAF9F6; --warm-600:#9A5735; --warm-500:#A76340; --warm-050:#F4E7D9; --card-warm:#FCFAF7; --surface:#FFFFFF; --border:rgba(36,27,18,0.09); --border-strong:rgba(36,27,18,0.16);
   --text-1:#1D1915; --text-2:#625D57; --text-3:#7A7469; --text-dis:#A39C91;
   --info-500:#9A5735; --info-600:#8A4B25; --info-400-dk:#C78D66;
   --success-500:#22C55E; --success-700:#1B9047; --success-50:#F0FDF4;
@@ -128,9 +128,19 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
   left:20%; width:60%;
 }
 .timeline-playhead { position:absolute; top:0; bottom:0; left:2%; width:2px; background:#fff; border-radius:1px; }
+/* Stride strip — detected strides on the same time axis */
+.stride-strip { margin:0 0 9px; }
+.stride-track { position:relative; height:16px; border-radius:4px; background:rgba(255,255,255,0.06); overflow:hidden; }
+.stride-run { position:absolute; top:0; bottom:0; background:rgba(95,207,149,0.55); box-shadow:inset 1px 0 0 rgba(12,20,16,0.45); }
+.stride-strip-legend { display:flex; align-items:center; gap:14px; margin-top:6px; font:400 10.5px/1.4 var(--font-sans); color:rgba(255,255,255,0.45); flex-wrap:wrap; }
+.stride-strip-legend b { color:rgba(255,255,255,0.8); font-weight:600; }
+.ssl-k { display:flex; align-items:center; gap:6px; }
+.ssl-sw { width:14px; height:8px; border-radius:2px; flex-shrink:0; }
+.ssl-sw.on { background:rgba(95,207,149,0.55); }
+.ssl-sw.off { background:rgba(255,255,255,0.06); }
 .timeline-actions { display:flex; align-items:center; gap:8px; padding-bottom:12px; }
 .create-segment-btn {
-  display:flex; align-items:center; gap:6px;
+  display:flex; align-items:center; gap:6px; flex-shrink:0; white-space:nowrap;
   padding:7px 14px; border-radius:9999px;
   background:transparent; border:1px solid rgba(255,255,255,0.3);
   color:#fff; font:600 12px/1 var(--font-sans); cursor:pointer;
@@ -156,7 +166,14 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .analysis-panel { background:var(--surface); border-left:1px solid var(--border); display:flex; flex-direction:column; overflow:hidden; min-width:0; }
 
 /* Analysis tabs */
-.analysis-tabs { display:flex; padding:0 16px; border-bottom:1px solid var(--border); flex-shrink:0; gap:2px; align-items:center; }
+.analysis-tabs { display:flex; padding:0 16px; border-bottom:1px solid var(--border); flex-shrink:0; gap:2px; align-items:center; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; -ms-overflow-style:none; scroll-snap-type:x proximity; overscroll-behavior-x:contain; }
+.analysis-tabs::-webkit-scrollbar { display:none; }
+/* Fade the right edge so an overflowing row reads as scrollable. Owned by CSS
+   and defaulted ON, so a stale state can never hide the affordance while the
+   row is clipped; switched off only where the row is known to fit. */
+.analysis-tabs { -webkit-mask:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%); mask:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent 100%); }
+@media (min-width:1051px) { .analysis-tabs { -webkit-mask:none; mask:none; } }
+.analysis-tab { flex-shrink:0; scroll-snap-align:start; }
 .analysis-tab { display:flex; align-items:center; gap:6px; padding:13px 11px 12px; font:500 13px/1 var(--font-sans); color:var(--text-3); border:none; background:none; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1px; transition:color 120ms; white-space:nowrap; }
 .analysis-tab:hover { color:var(--text-1); }
 .analysis-tab.active { color:var(--text-1); font-weight:600; border-bottom-color:transparent; }
@@ -169,7 +186,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .analysis-tab-pro { padding:2px 7px; border-radius:9999px; background:var(--pro-500); color:#fff; font:700 9px/1 var(--font-sans); letter-spacing:0.4px; text-transform:uppercase; }
 
 /* Analysis scroll body */
-.analysis-body { flex:1; overflow-y:auto; padding:18px 18px 48px; }
+.analysis-body { flex:1 1 auto; min-height:0; overflow-y:auto; padding:18px 18px 48px; }
 .analysis-body::-webkit-scrollbar { width:4px; }
 .analysis-body::-webkit-scrollbar-thumb { background:rgba(0,0,0,0.1); border-radius:2px; }
 
@@ -202,19 +219,133 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .a-card-link:hover { text-decoration:underline; }
 
 /* AI summary card */
-.ai-summary-card { background:var(--ai-50); border:1px solid rgba(154,87,53,0.15); border-left:3px solid var(--ai-500); border-radius:var(--r-xl); padding:14px 16px; margin-bottom:12px; }
+.ai-summary-card { background:var(--ai-50); border:1px solid rgba(154,87,53,0.15); border-left:3px solid var(--ai-500); border-radius:var(--r-xl); padding:14px 16px; }
+.vid-read .ai-summary-card { margin:0; background:#fff; }
+#tab-rider > .sil-card:first-child { margin-top:0; }
 .ai-label { font:600 10px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; color:var(--ai-500); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
 .ai-title { font:700 15px/1.3 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; margin-bottom:8px; }
 .ai-body  { font:400 13px/1.6 var(--font-sans); color:var(--text-2); }
 
-/* Readiness ring */
-.readiness-row { display:flex; align-items:center; gap:16px; padding:2px 0 12px; }
-.readiness-ring { position:relative; width:64px; height:64px; flex-shrink:0; }
-.readiness-ring-val { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font:700 20px/1 var(--font-metric); color:var(--success-700); font-variant-numeric:tabular-nums; }
-.readiness-info-label { font:700 14px/1.2 var(--font-sans); color:var(--success-700); margin-bottom:4px; display:flex; align-items:center; gap:6px; }
-.readiness-info-sub { font:400 12px/1.4 var(--font-sans); color:var(--text-3); margin-bottom:8px; }
-.readiness-bar { height:5px; border-radius:3px; background:var(--bg); overflow:hidden; }
-.readiness-bar-fill { height:100%; border-radius:3px; }
+/* ── Performance: metric nav + chart kit ────────────────── */
+.perf-nav { display:flex; gap:6px; overflow-x:auto; padding:0 1px 3px; margin-bottom:12px; scrollbar-width:none; }
+.perf-nav::-webkit-scrollbar { height:0; }
+.perf-nav button { flex:0 0 auto; font:500 11px/1 var(--font-sans); color:var(--text-2); background:var(--surface); border:1px solid var(--border); padding:7px 11px; border-radius:9999px; white-space:nowrap; cursor:pointer; transition:border-color 120ms,color 120ms; }
+.perf-nav button:hover { border-color:var(--border-strong); color:var(--text-1); }
+
+.ch-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); margin-bottom:12px; scroll-margin-top:10px; }
+.ch-hd { display:flex; align-items:center; gap:7px; padding:14px 16px 10px; }
+.ch-t { font:700 14.5px/1.3 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; }
+.ch-spark { color:var(--ai-500); flex-shrink:0; }
+.ch-tools { margin-left:auto; display:flex; gap:6px; flex-shrink:0; }
+.ch-tool { width:23px; height:23px; border-radius:7px; border:1px solid var(--border); background:var(--surface); display:grid; place-items:center; color:var(--text-3); cursor:pointer; }
+.ch-tool:hover { border-color:var(--border-strong); color:var(--text-1); }
+.ch-body { padding:0 16px 15px; }
+.ch-plot svg { display:block; width:100%; height:auto; }
+.ch-cap { font:400 11px/1.5 var(--font-sans); color:var(--text-3); margin-top:9px; }
+.ch-axt { font:500 9px/1 var(--font-sans); fill:var(--text-dis); }
+.ch-axl { font:500 9.5px/1 var(--font-metric); fill:var(--text-3); }
+
+.note-info { display:flex; gap:8px; padding:10px 12px; border-radius:var(--r-lg); background:var(--ai-50); border:1px solid rgba(154,87,53,0.16); font:400 11.5px/1.5 var(--font-sans); color:var(--text-2); }
+.note-info svg { flex-shrink:0; color:var(--ai-500); margin-top:2px; }
+
+/* Center-of-mass figure + linear stability score */
+.com-fig { position:relative; width:100%; max-width:268px; margin:4px auto 0; aspect-ratio:441/385; }
+.com-mini-h { position:absolute; inset:0; background:#E2DACD; -webkit-mask:url(../assets/horse-side-v2.png) center/contain no-repeat; mask:url(../assets/horse-side-v2.png) center/contain no-repeat; }
+.com-dot { position:absolute; left:50%; top:48%; width:15px; height:15px; border-radius:50%; background:var(--warm-600); border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,0.28); transform:translate(-50%,-50%); }
+.com-dot::after { content:''; position:absolute; inset:-9px; border-radius:50%; border:1px dashed rgba(154,87,53,0.5); }
+.sbar-row { display:flex; align-items:baseline; justify-content:space-between; margin:15px 0 7px; }
+.sbar-k { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3); }
+.sbar-v { font:700 15px/1 var(--font-metric); color:var(--warm-600); font-variant-numeric:tabular-nums; }
+.sbar { height:7px; border-radius:9999px; background:#EDE6DC; overflow:hidden; }
+.sbar i { display:block; height:100%; border-radius:9999px; background:var(--warm-600); }
+
+/* Hoof quadrants */
+.quad { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px; }
+.quad-t { border:1px solid var(--border); border-radius:var(--r-lg); padding:10px 11px; background:var(--card-warm); }
+.quad-t.off { background:var(--bg); border-style:dashed; }
+.quad-k { font:600 9.5px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-bottom:7px; }
+.quad-v { font:700 16px/1 var(--font-metric); color:var(--text-1); font-variant-numeric:tabular-nums; }
+.quad-v span { font:500 10px/1 var(--font-sans); color:var(--text-3); margin-left:3px; }
+.quad-s { font:400 10.5px/1.35 var(--font-sans); color:var(--text-3); margin-top:5px; }
+.quad-na { font:400 10.5px/1.4 var(--font-sans); color:var(--text-dis); }
+
+/* Angle figures */
+.ang { display:flex; align-items:center; justify-content:center; gap:14px; padding:4px 0 2px; }
+.ang-fig { position:relative; width:132px; aspect-ratio:1.2; flex-shrink:0; overflow:hidden; }
+.ang-fig .ang-wm { position:absolute; width:400%; left:-4%; top:-6%; background:#DED6C9; -webkit-mask:url(../assets/horse-side-v2.png) 0 0/contain no-repeat; mask:url(../assets/horse-side-v2.png) 0 0/contain no-repeat; aspect-ratio:441/385; opacity:0.5; }
+.ang-fig svg { position:absolute; inset:0; width:100%; height:100%; }
+.ang-read { font:700 26px/1 var(--font-metric); color:var(--warm-600); font-variant-numeric:tabular-nums; }
+.ang-read small { display:block; font:500 10px/1.3 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-top:5px; }
+
+/* Head position percentages */
+.dials { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.dial { text-align:center; }
+.dial svg { display:block; width:100%; height:auto; }
+.dial-v { font:700 15px/1 var(--font-metric); color:var(--text-1); margin-top:4px; font-variant-numeric:tabular-nums; }
+.dial.on .dial-v { color:var(--warm-600); }
+.dial-k { font:600 8.5px/1.3 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-top:3px; }
+
+/* Foot lift tiles */
+.lift { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.lift-t { border:1px solid var(--border); border-radius:var(--r-lg); padding:9px; background:var(--card-warm); text-align:center; }
+.lift-t svg { display:block; width:100%; height:auto; }
+.lift-v { font:700 17px/1 var(--font-metric); color:var(--warm-600); margin-top:6px; font-variant-numeric:tabular-nums; }
+.lift-k { font:600 8.5px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-top:4px; }
+
+/* Stride balance slider */
+.bal-track { position:relative; height:9px; border-radius:9999px; background:linear-gradient(90deg,rgba(154,87,53,0.22),#EAE2D6 50%,rgba(154,87,53,0.22)); }
+.bal-track::before { content:''; position:absolute; left:50%; top:-4px; bottom:-4px; width:1px; background:var(--border-strong); }
+.bal-knob { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:var(--text-1); border:2.5px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,0.3); }
+.bal-ax { display:flex; justify-content:space-between; font:500 9.5px/1 var(--font-sans); letter-spacing:0.7px; text-transform:uppercase; color:var(--text-dis); margin-top:9px; }
+.bal-res { text-align:center; margin-top:13px; padding-top:12px; border-top:1px solid var(--border); }
+.bal-res b { font:700 18px/1 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; }
+.bal-res span { display:block; font:600 10.5px/1 var(--font-sans); letter-spacing:0.9px; text-transform:uppercase; color:var(--warm-600); margin-top:6px; }
+
+/* Per-stride cycle tabs */
+.cyc-tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:11px; }
+.cyc-tab { font:600 10.5px/1 var(--font-sans); padding:6px 10px; border-radius:9999px; border:1px solid var(--border); background:var(--surface); color:var(--text-2); cursor:pointer; }
+.cyc-tab:hover { border-color:var(--border-strong); }
+.cyc-tab.on { background:var(--warm-600); border-color:var(--warm-600); color:#fff; }
+.cyc-sep { width:1px; align-self:stretch; background:var(--border); margin:0 3px; }
+
+/* ── Performance: center of mass opener ─────────────────── */
+.com-card { background:#fff; border:1px solid var(--border); border-radius:var(--r-xl); padding:15px 16px 13px; margin-bottom:12px; }
+.com-cap { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3); margin-bottom:7px; }
+.com-read { font:600 17px/1.35 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; margin-bottom:2px; }
+.com-read b { font:700 17px/1 var(--font-metric); color:var(--warm-600); font-variant-numeric:tabular-nums; }
+.com-sub { font:400 12px/1.5 var(--font-sans); color:var(--text-3); margin-bottom:10px; }
+.com-plot { position:relative; }
+.com-plot svg { display:block; width:100%; height:auto; }
+.com-axis { display:flex; justify-content:space-between; font:500 10px/1 var(--font-sans); letter-spacing:0.6px; text-transform:uppercase; color:var(--text-dis); margin-top:6px; }
+.com-facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; padding-top:11px; border-top:1px solid var(--border); }
+.com-fact-k { font:400 11px/1.3 var(--font-sans); color:var(--text-3); margin-bottom:3px; }
+.com-fact-v { font:700 15px/1 var(--font-metric); color:var(--text-1); font-variant-numeric:tabular-nums; }
+.com-fact-v span { font:500 11px/1 var(--font-sans); color:var(--text-3); margin-left:3px; }
+
+/* ── Left against right, with the gap drawn ─────────────── */
+.lr { padding:12px 0; border-top:1px solid var(--border); }
+.lr:first-of-type { border-top:0; padding-top:2px; }
+.lr-hd { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; }
+.lr-k { font:600 12px/1.35 var(--font-sans); color:var(--text-1); }
+.lr-k small { display:block; font:400 11px/1.45 var(--font-sans); color:var(--text-3); margin-top:2px; }
+.lr-gapchip { margin-left:auto; flex-shrink:0; font:600 10.5px/1 var(--font-sans); padding:5px 8px; border-radius:999px; background:rgba(154,87,53,0.10); color:var(--warm-600); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.lr-gapchip.even { background:rgba(5,150,105,0.12); color:#065F46; }
+.lr-ends { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
+.lr-num { font:600 12.5px/1 var(--font-metric); color:var(--text-2); font-variant-numeric:tabular-nums; }
+.lr-bars { position:relative; display:grid; grid-template-columns:1fr 1px 1fr; align-items:center; height:18px; }
+.lr-side { display:flex; height:11px; }
+.lr-side.l { flex-direction:row-reverse; }
+.lr-mid { width:1px; height:18px; background:var(--border-strong); }
+.lr-fill { height:11px; background:#DCD2C4; flex-shrink:0; }
+.lr-diff { height:11px; flex-shrink:0; min-width:14px; background:repeating-linear-gradient(135deg,rgba(154,87,53,0.62) 0 3px,rgba(154,87,53,0.10) 3px 9px); }
+.lr-side.l .lr-diff { border-right:2px dashed var(--warm-600); }
+.lr-side.r .lr-diff { border-left:2px dashed var(--warm-600); }
+.lr-side.l > :last-child { border-radius:3px 0 0 3px; }
+.lr-side.r > :last-child { border-radius:0 3px 3px 0; }
+.lr-foot { display:flex; justify-content:space-between; font:500 10px/1 var(--font-sans); letter-spacing:0.6px; text-transform:uppercase; color:var(--text-dis); margin-top:10px; }
+.lr-legend { display:flex; align-items:center; gap:8px; font:400 11px/1.45 var(--font-sans); color:var(--text-3); margin-top:13px; padding-top:11px; border-top:1px solid var(--border); }
+.lr-legend i { width:26px; height:11px; border-radius:2px; flex-shrink:0; background:repeating-linear-gradient(135deg,rgba(154,87,53,0.62) 0 3px,rgba(154,87,53,0.10) 3px 9px); border-left:2px dashed var(--warm-600); }
+
 
 /* Warning card */
 .warn-card { background:var(--warning-50); border:1px solid rgba(245,158,11,0.3); border-radius:var(--r-lg); padding:12px 14px; margin-bottom:12px; font:400 13px/1.5 var(--font-sans); color:#92400E; }
@@ -224,11 +355,95 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .finding-card.ok      { background:#F0FDF4; border:1px solid #A7F3D0; }
 .finding-card.warn    { background:#FFFBF0; border:1px solid #FCD34D; }
 .finding-card.neutral { background:var(--bg); border:1px solid var(--border); }
+.finding-head { display:flex; align-items:center; gap:9px; margin-bottom:7px; }
+.finding-glyph { width:44px; height:44px; display:grid; place-items:center; flex-shrink:0; }
+.finding-glyph::after { content:''; width:44px; height:44px; background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+.finding-glyph.ok   { color:#047857; }
+.finding-glyph.warn { color:#B45309; }
+.finding-name { font:700 15px/1.2 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.finding-chip { margin-left:auto; flex-shrink:0; font:600 10.5px/1 var(--font-sans); letter-spacing:0.3px; padding:5px 9px; border-radius:999px; white-space:nowrap; }
+.finding-chip.ok   { background:rgba(5,150,105,0.13);  color:#065F46; }
+.finding-chip.warn { background:rgba(217,119,6,0.15);  color:#92400E; }
+
+/* Pillar rows — each row carries its own reading */
+.frow { display:grid; grid-template-columns:9px 1fr auto; align-items:baseline; gap:10px; padding:8px 0; border-top:1px solid var(--border); }
+.frow:first-of-type { border-top:1px solid var(--border); }
+.frow-dot { width:7px; height:7px; border-radius:50%; margin-top:5px; }
+.frow.ok   .frow-dot { background:#059669; }
+.frow.warn .frow-dot { background:#D97706; }
+.frow-k { font:600 11px/1.4 var(--font-sans); color:var(--text-1); }
+.frow-k small { display:block; font:400 11px/1.45 var(--font-sans); color:var(--text-2); margin-top:2px; }
+.frow-v { font:400 11px/1.4 var(--font-metric,var(--font-sans)); color:var(--text-3,#8A8177); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.frow-v b { color:var(--text-2); font-weight:600; }
+.frow.warn .frow-v b { color:#92400E; }
+.frow-rows { margin-top:10px; }
+.frow-why { font:400 11.5px/1.5 var(--font-sans); color:var(--text-3,#8A8177); margin:9px 0 0; }
+/* no published range → reading shown, no verdict */
+.frow.pending .frow-dot { background:#C6BFB3; }
+.frow-rule { display:block; margin-top:3px; font:500 10px/1.35 var(--font-sans); color:var(--text-3); }
+.frow-rule.over { color:#92400E; }
+.frow-rule.none { color:var(--text-dis); }
+.finding-card.pending { background:var(--card-warm); border:1px solid var(--border); }
+.finding-card.pending.is-target { box-shadow:0 0 0 3px rgba(36,27,18,0.16); }
+.finding-glyph.pending { color:#A79E90; }
+.finding-chip.pending { background:rgba(36,27,18,0.06); color:var(--text-3); }
+.finding-link.pending { color:var(--text-2); }
+.rule-note { display:flex; align-items:flex-start; gap:8px; margin:0 0 10px; padding:10px 12px; border-radius:var(--r-lg); background:rgba(36,27,18,0.045); font:400 11.5px/1.5 var(--font-sans); color:var(--text-3); }
+.rule-note svg { flex-shrink:0; margin-top:2px; }
+.rule-note b { color:var(--text-2); font-weight:600; }
+.sil-mk.pending { border:2.5px solid #C6BFB3; color:#8A8177; box-shadow:0 2px 8px rgba(36,27,18,0.14); }
+.sil-mk.pending:hover, .sil-mk.pending:focus-visible, .sil-mk.pending.is-lit { box-shadow:0 0 0 6px rgba(36,27,18,0.08); }
+.sil-mk.pending.is-pinned { box-shadow:0 0 0 6px rgba(36,27,18,0.16); border-width:3px; }
+.lr-gapchip.pending { background:rgba(36,27,18,0.06); color:var(--text-3); }
+
+/* Pattern across pillars — rows pointing the same way */
+.pattern { display:flex; gap:11px; align-items:flex-start; margin-top:14px; padding:12px 14px; border-radius:var(--r-lg); background:rgba(217,119,6,0.07); border:1px solid rgba(217,119,6,0.2); }
+.pattern-i { width:20px; height:20px; flex-shrink:0; border-radius:50%; background:#D97706; color:#fff; display:grid; place-items:center; font:700 11px/1 var(--font-sans); margin-top:1px; }
+.pattern-tx { font:400 12.5px/1.55 var(--font-sans); color:var(--text-2); margin:0; }
+.pattern-tx b { color:var(--text-1); font-weight:600; }
+
+/* What you can do — the Invite step */
+.doable { border-top:1px solid var(--border); margin-top:14px; padding-top:15px; }
+.doable-h { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3,#8A8177); margin-bottom:7px; }
+.doable-p { font:400 13px/1.6 var(--font-sans); color:var(--text-2); margin:0; max-width:56ch; }
+
+/* Silhouette — where we looked */
+.sil-card { background:#fff; border:1px solid var(--border); border-radius:var(--r-xl); padding:12px 14px 10px; margin-bottom:12px; }
+.sil-cap { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3,#8A8177); margin-bottom:4px; }
+.sil-stage { position:relative; width:100%; max-width:360px; margin:0 auto; aspect-ratio:441/385; container-type:inline-size; }
+.sil-horse { position:absolute; inset:0; background:#DED6C9; -webkit-mask:url(../assets/horse-side-v2.png) center/contain no-repeat; mask:url(../assets/horse-side-v2.png) center/contain no-repeat; }
+.sil-ic { width:clamp(11px,8.3cqw,30px); height:clamp(11px,8.3cqw,30px); background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+.sil-mk { position:absolute; transform:translate(-50%,-50%); width:clamp(22px,11.7cqw,42px); height:clamp(22px,11.7cqw,42px); border-radius:50%; display:grid; place-items:center; background:#fff; cursor:pointer; padding:0; transition:transform .16s ease, box-shadow .16s ease; }
+.sil-mk.ok   { border:2.5px solid #059669; color:#047857; box-shadow:0 2px 8px rgba(4,120,87,0.22); }
+.sil-mk.warn { border:2.5px solid #D97706; color:#B45309; box-shadow:0 2px 8px rgba(180,83,9,0.22); }
+.sil-mk:hover, .sil-mk:focus-visible, .sil-mk.is-lit { transform:translate(-50%,-50%) scale(1.14); outline:none; }
+.sil-mk.ok:hover,   .sil-mk.ok:focus-visible,   .sil-mk.ok.is-lit   { box-shadow:0 0 0 6px rgba(5,150,105,0.18); }
+.sil-mk.warn:hover, .sil-mk.warn:focus-visible, .sil-mk.warn.is-lit { box-shadow:0 0 0 6px rgba(217,119,6,0.18); }
+.sil-mk.is-pinned { transform:translate(-50%,-50%) scale(1.2); }
+.sil-mk.ok.is-pinned   { box-shadow:0 0 0 6px rgba(5,150,105,0.28); border-width:3px; }
+.sil-mk.warn.is-pinned { box-shadow:0 0 0 6px rgba(217,119,6,0.30); border-width:3px; }
+/* while one is pinned, the others recede */
+.sil-stage.has-pin .sil-mk:not(.is-pinned) { opacity:0.4; }
+.sil-lb { position:absolute; left:50%; top:-6px; transform:translate(-50%,-100%); z-index:2; background:var(--text-1); color:#fff; font:600 11px/1 var(--font-sans); padding:6px 9px; border-radius:7px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .14s ease; }
+.sil-mk:hover .sil-lb, .sil-mk:focus-visible .sil-lb, .sil-mk.is-lit .sil-lb, .sil-mk.is-pinned .sil-lb { opacity:1; }
+/* markers near the top hang their label below instead */
+.sil-mk[data-lb="below"] .sil-lb { top:auto; bottom:-8px; transform:translate(-50%,100%); }
+.finding-card { scroll-margin-top:14px; transition:box-shadow .25s ease, transform .25s ease; }
+.finding-card.is-target { transform:translateY(-1px); }
+.finding-card.ok.is-target   { box-shadow:0 0 0 3px rgba(5,150,105,0.28); }
+.finding-card.warn.is-target { box-shadow:0 0 0 3px rgba(217,119,6,0.30); }
+@media (hover:hover) and (pointer:fine) {
+  .finding-card[data-p]:hover { cursor:default; }
+  .finding-card.ok[data-p]:hover   { box-shadow:0 0 0 2px rgba(5,150,105,0.18); }
+  .finding-card.warn[data-p]:hover { box-shadow:0 0 0 2px rgba(217,119,6,0.20); }
+}
+.sil-hint { text-align:center; font:400 11px/1 var(--font-sans); color:var(--text-3,#8A8177); margin-top:6px; }
+@media (max-width:600px){ .sil-stage { max-width:100%; } }
 .finding-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
 .finding-eyebrow.ok   { color:#065F46; }
 .finding-eyebrow.warn { color:#92400E; }
 .finding-eyebrow-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-.finding-title { font:700 14px/1.3 var(--font-sans); color:var(--text-1); margin-bottom:6px; letter-spacing:-0.1px; }
+.finding-title { font:600 13px/1.45 var(--font-sans); color:var(--text-1); margin-bottom:5px; letter-spacing:-0.05px; }
 .finding-body  { font:400 13px/1.6 var(--font-sans); color:var(--text-2); }
 .finding-data-row { background:rgba(255,255,255,0.7); border-radius:var(--r-md); padding:9px 12px; margin-top:8px; }
 .finding-data-label { font:500 10px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
@@ -280,6 +495,46 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 }
 @media (max-width:768px) {
   .sidebar { display:none; }
+}
+@media (max-width:860px) {
+  /* the horse stays put while the readings scroll under it */
+  .sil-card { position:sticky; top:0; z-index:5; background:#fff; margin-bottom:14px; transition:box-shadow .2s ease; }
+  .sil-card.is-stuck { box-shadow:0 6px 18px -10px rgba(36,27,18,0.4); border-bottom-color:rgba(36,27,18,0.14); }
+  .sil-stage { max-width:200px; }
+  .sil-hint { margin-top:5px; }
+  .vid-read > .hist { display:none; }
+  .analysis-panel > .hist { display:block !important; }
+  /* moved to the end of the reading flow on a phone */
+  .hist { margin-top:14px; background:var(--card-warm); border-color:rgba(36,27,18,0.14); }
+  .analysis-panel > .hist { margin:0 16px 24px; flex:0 0 auto; }
+  .stride-strip-legend { gap:4px 12px; font-size:10px; }
+
+  /* Performance charts on a phone */
+  .perf-nav { position:sticky; top:0; z-index:4; margin:0 -2px 12px; padding:8px 2px 9px; background:var(--bg); -webkit-mask:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%); mask:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%); }
+  .perf-nav button { padding:8px 12px; }
+  .ch-hd { padding:13px 14px 9px; gap:6px; }
+  .ch-t { font-size:13.5px; }
+  .ch-body { padding:0 14px 14px; }
+  .ch-card { scroll-margin-top:52px; }
+  .com-fig { max-width:230px; }
+  .quad-t { padding:9px 10px; }
+  .ang { gap:12px; }
+  .ang-fig { width:118px; }
+  .ang-read { font-size:23px; }
+  .lr-hd { flex-wrap:wrap; row-gap:5px; }
+  .lr-gapchip { margin-left:0; }
+  .cyc-tabs { gap:4px; }
+}
+@media (max-width:560px) {
+  .ch-tools { display:none; }
+  .dials { gap:5px; }
+  .dial-v { font-size:14px; }
+  .dial-k { font-size:8px; letter-spacing:0.5px; }
+}
+@media (max-width:400px) {
+  .quad { grid-template-columns:1fr; }
+  .ang { flex-direction:column; gap:6px; }
+  .ang-fig { width:150px; }
 }
 
 
@@ -354,19 +609,9 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .rider-teaser-cta { display:inline-flex; align-items:center; gap:7px; padding:11px 20px; border-radius:9999px; background:var(--text-1); color:#fff; font:700 12.5px/1 var(--font-sans); text-decoration:none; transition:opacity 150ms; }
 .rider-teaser-cta:hover { opacity:0.9; }
 
-/* Readiness — qualitative Freemium display (color-coded, no exact score) */
-.readiness-row[data-readiness="good"]  { --rd:var(--success-500); }
-.readiness-row[data-readiness="watch"] { --rd:var(--warning-500); }
-.readiness-row[data-readiness="alert"] { --rd:var(--danger-500); }
-.readiness-ring-fill { stroke:var(--rd,var(--success-500)); }
-.readiness-qual { height:5px; border-radius:3px; background:var(--rd,var(--success-500)); }
-.readiness-check { color:var(--rd,var(--success-500)); }
-.readiness-row[data-readiness] .readiness-info-label { color:var(--rd); }
-.readiness-row[data-readiness] .readiness-info-dot { background:var(--rd); }
-
 /* ── Soft gate (progressive reveal) ─────────────────────── */
 .stride-data-gate { position:relative; }
-.stride-data-gate .finding-data-row, .stride-data-gate .finding-bullet { filter:blur(5px); pointer-events:none; user-select:none; }
+.stride-data-gate .finding-data-row, .stride-data-gate .finding-bullet, .stride-data-gate .frow-rows, .stride-data-gate .frow-why { filter:blur(5px); pointer-events:none; user-select:none; }
 .stride-data-gate-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
 .stride-unlock-btn { display:flex; align-items:center; gap:7px; padding:10px 16px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:600 12.5px/1 var(--font-sans); text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,0.18); transition:opacity 120ms; }
 .stride-unlock-btn:hover { opacity:0.88; }
@@ -374,6 +619,40 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .softgate::after { content:''; position:absolute; left:0; right:0; bottom:0; height:110px; background:linear-gradient(180deg, rgba(255,255,255,0), var(--surface) 82%); pointer-events:none; }
 .softgate-more { position:relative; display:flex; align-items:center; justify-content:center; gap:7px; margin:-4px 0 14px; font:600 12px/1 var(--font-sans); color:var(--text-3); }
 .softgate-more::before, .softgate-more::after { content:''; height:1px; flex:1; background:var(--border); }
+
+/* ── Reading surface: below the video chrome it's paper ──── */
+.vid-read { flex:1; background:var(--bg); padding:14px 16px 20px; display:flex; flex-direction:column; gap:12px; }
+
+/* Two static copies, toggled by media query: the phone flow needs the block
+   at the end of the analysis panel, desktop needs it in the left column.
+   Both states are guarded by a condition so neither depends on source order. */
+@media (min-width:860.02px) { .analysis-panel > .hist { display:none; } }
+
+/* ── This horse over time ───────────────────────────────── */
+.hist { border-radius:var(--r-xl); padding:15px 16px 16px; background:#fff; border:1px solid var(--border); }
+.hist-hd { display:flex; align-items:center; gap:13px; margin-bottom:13px; }
+.hist-hd svg { flex-shrink:0; color:#A76340; }
+.hist-h { font:600 13px/1.2 var(--font-sans); color:var(--text-1); letter-spacing:-0.15px; }
+.hist-sub { font:400 11.5px/1.5 var(--font-sans); color:var(--text-3,#8A8177); margin:3px 0 0; }
+.sess-row { display:flex; flex-direction:column; gap:8px; }
+.sess { border:1px solid var(--border); border-radius:var(--r-md); padding:11px 13px; display:flex; align-items:center; gap:14px; min-width:0; }
+.sess.now { background:#FCFAF7; border-color:rgba(36,27,18,0.14); }
+.sess.next { border-style:dashed; border-color:rgba(36,27,18,0.13); }
+.sess-l { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; }
+.sess-top { display:flex; align-items:center; gap:7px; min-width:0; }
+.sess-date { font:600 12.5px/1 var(--font-sans); color:var(--text-1); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sess.next .sess-date { color:var(--text-3,#8A8177); font-weight:500; }
+.sess-tag { font:600 8.5px/1 var(--font-sans); letter-spacing:0.7px; text-transform:uppercase; color:#8A4A22; background:rgba(167,99,64,0.13); padding:4px 7px; border-radius:9999px; flex-shrink:0; }
+.sess-dots { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.sd { width:34px; height:34px; background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; flex-shrink:0; }
+.sd.ok { color:#047857; }
+.sd.warn { color:#B45309; }
+.sd-empty { width:26px; height:26px; border:1.5px dashed rgba(36,27,18,0.2); border-radius:50%; flex-shrink:0; }
+.sess-meta { font:400 10.5px/1 var(--font-sans); color:var(--text-3,#8A8177); }
+.hist-read { font:400 12px/1.55 var(--font-sans); color:var(--text-2); margin:13px 0 0; max-width:52ch; }
+.hist-cta { display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:9px 16px; border-radius:9999px; background:#A76340; color:#fff; font:700 12px/1 var(--font-sans); text-decoration:none; border:none; cursor:pointer; }
+.hist-cta:hover { opacity:0.9; }
+@media (max-width:430px){ .sess { flex-direction:column; align-items:flex-start; gap:9px; } }
 
 /* ── Contextual info banner (neutral, subtle) ───────────── */
 .upgrade-banner { position:relative; overflow:hidden; border-radius:var(--r-lg); padding:12px 14px; margin-top:6px; background:#111; border:1px solid #111; }
@@ -544,6 +823,14 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             <span class="timeline-tick">20s</span>
             <span class="timeline-tick">25s</span>
           </div>
+          <div class="stride-strip">
+            <div class="stride-track"><span class="stride-run" style="left:0.000%;width:5.067%"></span><span class="stride-run" style="left:5.067%;width:5.067%"></span><span class="stride-run" style="left:10.133%;width:5.067%"></span><span class="stride-run" style="left:15.200%;width:5.067%"></span><span class="stride-run" style="left:20.267%;width:5.067%"></span><span class="stride-run" style="left:33.333%;width:5.067%"></span><span class="stride-run" style="left:38.400%;width:5.067%"></span><span class="stride-run" style="left:43.467%;width:5.067%"></span><span class="stride-run" style="left:48.533%;width:5.067%"></span><span class="stride-run" style="left:61.600%;width:5.067%"></span><span class="stride-run" style="left:66.667%;width:5.067%"></span><span class="stride-run" style="left:71.733%;width:5.067%"></span><span class="stride-run" style="left:84.800%;width:5.067%"></span><span class="stride-run" style="left:89.867%;width:5.067%"></span><span class="stride-run" style="left:94.933%;width:5.067%"></span></div>
+            <div class="stride-strip-legend">
+              <span class="ssl-k"><span class="ssl-sw on"></span><b>15 strides</b> measured</span>
+              <span class="ssl-k"><span class="ssl-sw off"></span>gaps — turns, transitions, out of frame</span>
+              <span>covering <b>76%</b> of the clip</span>
+            </div>
+          </div>
           <div class="seg-gate">
           <div class="seg-gate-content">
           <div class="timeline-frames">
@@ -575,15 +862,55 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             </div>
           </div>
           </div>
+        </div>
 
-          <!-- Contextual info banner (neutral) -->
-          <div class="upgrade-banner">
-            <div class="upgrade-banner-label">
-              <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.5" fill="currentColor"/></svg>
-              About this analysis
+        <div class="vid-read">
+            <!-- AI summary -->
+            <div class="ai-summary-card">
+              <div class="ai-label">
+                <img src="../assets/brand/icon-black.svg" width="12" height="13" style="object-fit:contain;" alt=""/>
+                AI Summary
+              </div>
+              <div class="ai-title">Here's what your horse is telling you</div>
+              <div class="ai-body">Your horse is moving well overall. The head could be more steady, and one leg could be bending more evenly. Record again in a few days and see if this changes.</div>
+              <div style="height:1px;background:rgba(154,87,53,0.15);margin:12px 0 10px;"></div>
+              <div class="a-card-meta">
+                <span>15 strides</span><span class="a-card-meta-sep"></span>
+                <span>Trot / canter</span><span class="a-card-meta-sep"></span>
+                <span>Moderate coverage</span>
+              </div>
             </div>
-            <div class="upgrade-banner-title">You're seeing 3 of 9 movement insights</div>
-            <div class="upgrade-banner-body">This Rider view covers overall balance and readiness. The full movement breakdown — limb loading, joint angles and beat balance — lives in the Health and Performance tabs.</div>
+
+            <!-- This horse over time -->
+          <div class="hist">
+            <div class="hist-hd">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.8" r="5.6"/><path d="M12 5.1v2.7l2 1.5"/><path d="M3 18.8h18"/><circle cx="7" cy="18.8" r="2.1" fill="#fff"/><circle cx="12" cy="18.8" r="2.1" fill="#fff"/><circle cx="17" cy="18.8" r="2.1" fill="#fff"/></svg>
+              <div>
+                <div class="hist-h">This horse over time</div>
+                <div class="hist-sub">Each analysis carries the same four readings, so a pattern shows up on its own.</div>
+              </div>
+            </div>
+            <div class="sess-row">
+              <div class="sess now">
+                <div class="sess-l">
+                  <div class="sess-top"><span class="sess-date">24 Aug</span><span class="sess-tag">This one</span></div>
+                  <div class="sess-meta">15 strides · trot / canter</div>
+                </div>
+                <div class="sess-dots"><span class="sd ok" style="--ic:url(../assets/metrics/stride.png)" title="Stride"></span><span class="sd ok" style="--ic:url(../assets/metrics/hips.png)" title="Hips"></span><span class="sd warn" style="--ic:url(../assets/metrics/head.png)" title="Head"></span><span class="sd warn" style="--ic:url(../assets/metrics/flexibility.png)" title="Flexibility"></span></div>
+              </div>
+              <div class="sess next">
+                <div class="sess-l">
+                  <div class="sess-top"><span class="sess-date">Your next one</span></div>
+                  <div class="sess-meta">Not yet</div>
+                </div>
+                <div class="sess-dots"><span class="sd-empty"></span><span class="sd-empty"></span><span class="sd-empty"></span><span class="sd-empty"></span></div>
+              </div>
+            </div>
+            <p class="hist-read">Record again in a few days. Two is enough to see whether anything is changing.</p>
+            <a class="hist-cta" href="Upload.html">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              Upload another video
+            </a>
           </div>
         </div>
       </div>
@@ -616,20 +943,17 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
         <!-- RIDER VIEW tab -->
         <div class="analysis-body" id="tab-rider">
 
-          <!-- AI summary -->
-          <div class="ai-summary-card">
-            <div class="ai-label">
-              <img src="../assets/brand/icon-black.svg" width="12" height="13" style="object-fit:contain;" alt=""/>
-              AI Summary
+          <!-- Silhouette: where we looked -->
+          <div class="sil-card">
+            <div class="sil-cap">Where we looked</div>
+            <div class="sil-stage">
+              <div class="sil-horse"></div>
+      <button class="sil-mk pending" data-p="head" data-lb="below" style="left:11%;top:17%" aria-label="Head"><span class="sil-ic" style="--ic:url(../assets/metrics/head.png)"></span><span class="sil-lb">Head</span></button>
+      <button class="sil-mk pending" data-p="hips" data-lb="below" style="left:78%;top:41%" aria-label="Hips"><span class="sil-ic" style="--ic:url(../assets/metrics/hips.png)"></span><span class="sil-lb">Hips</span></button>
+      <button class="sil-mk pending" data-p="flex" style="left:31%;top:57%" aria-label="Flexibility"><span class="sil-ic" style="--ic:url(../assets/metrics/flexibility.png)"></span><span class="sil-lb">Flexibility</span></button>
+      <button class="sil-mk warn" data-p="stride" style="left:84%;top:86%" aria-label="Stride"><span class="sil-ic" style="--ic:url(../assets/metrics/stride.png)"></span><span class="sil-lb">Stride</span></button>
             </div>
-            <div class="ai-title">Here's what your horse is telling you</div>
-            <div class="ai-body">Your horse is moving well overall. The head could be more steady, and one leg could be bending more evenly. Record again in a few days and see if this changes.</div>
-            <div style="height:1px;background:rgba(154,87,53,0.15);margin:12px 0 10px;"></div>
-            <div class="a-card-meta">
-              <span>15 strides</span><span class="a-card-meta-sep"></span>
-              <span>Trot / canter</span><span class="a-card-meta-sep"></span>
-              <span>Moderate coverage</span>
-            </div>
+            <div class="sil-hint">Tap a marker to jump to its reading — tap it again to release</div>
           </div>
 
           <!-- Contextual chat invite -->
@@ -640,45 +964,6 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             <div class="chat-invite-tx">
               <b>Questions about this analysis?</b>
               <span>Ask Alendis AI why the head nod is asymmetric →</span>
-            </div>
-          </div>
-
-          <!-- Readiness Index -->
-          <div class="a-card">
-            <div class="a-card-head" style="display:flex;align-items:center;justify-content:space-between;">
-              <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Readiness Index</span>
-              <a class="a-card-link pro-only" href="#" style="margin-top:0">See full data →</a>
-              <a class="a-card-link fm-only" href="Subscription.html" style="margin-top:0;color:var(--pro-500);display:flex;align-items:center;gap:5px;">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
-                Unlock exact score →
-              </a>
-            </div>
-            <div class="a-card-body">
-              <div class="readiness-row" data-readiness="good">
-                <div class="readiness-ring">
-                  <svg width="64" height="64" viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="26" fill="none" stroke="#E5E7EB" stroke-width="5"/>
-                    <circle class="pro-only" cx="32" cy="32" r="26" fill="none" stroke="#22C55E" stroke-width="5"
-                      stroke-dasharray="149.6 13.7" stroke-linecap="round" transform="rotate(-90 32 32)"/>
-                    <circle class="fm-only readiness-ring-fill" cx="32" cy="32" r="26" fill="none" stroke-width="5"/>
-                  </svg>
-                  <div class="readiness-ring-val pro-only">95</div>
-                  <div class="readiness-ring-val fm-only readiness-check" aria-label="Optimal">
-                    <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                  </div>
-                </div>
-                <div style="flex:1">
-                  <div class="readiness-info-label">
-                    <span class="readiness-info-dot" style="width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;"></span>
-                    Optimal
-                  </div>
-                  <div class="readiness-info-sub">Landing evenly and moving freely</div>
-                  <div class="readiness-bar pro-only">
-                    <div class="readiness-bar-fill" style="width:95%;background:var(--success-500);"></div>
-                  </div>
-                  <div class="readiness-qual fm-only" aria-hidden="true"></div>
-                </div>
-              </div>
             </div>
           </div>
 
@@ -701,54 +986,32 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             We saw about half the strides. Record again for a fuller picture.
           </div>
 
-          <!-- Finding: Stride -->
-          <div class="finding-card ok">
-            <div class="finding-eyebrow ok">
-              <span class="finding-eyebrow-dot" style="background:var(--success-500)"></span>
-              STRIDE
-            </div>
-            <div class="finding-title">Landing evenly on all four</div>
-            <div class="finding-body">All four legs are taking equal weight. Your horse feels balanced on every stride.</div>
-            <div class="stride-data-gate">
-            <div class="finding-data-row">
-              <div class="finding-data-label">FRONT</div>
-              <div class="finding-data-vals">
-                <span>Left: <b>168.6°</b></span>
-                <span>Right: <b>157.9°</b></span>
-                <span>Difference: <b>21.4°</b></span>
-              </div>
-            </div>
-            <div class="finding-data-row">
-              <div class="finding-data-label">BACK</div>
-              <div class="finding-data-vals">
-                <span>Left: <b>169.1°</b></span>
-                <span>Right: <b>170.8°</b></span>
-                <span>Difference: <b>3.4°</b></span>
-              </div>
-            </div>
-            <div class="stride-data-gate-overlay">
-              <a class="stride-unlock-btn" href="Subscription.html">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
-                Unlock exact measurements
-              </a>
-            </div>
-            </div>
-            <a class="finding-link ok" href="#">See full data →</a>
+          <div class="rule-note">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>A reading is only judged against a <b>published range</b>. Where no range exists yet, the measurement is shown in grey and <b>no verdict is given</b>.</span>
           </div>
 
-          <!-- Finding: Head -->
-          <div class="finding-card warn">
-            <div class="finding-eyebrow warn">
-              <span class="finding-eyebrow-dot" style="background:var(--warning-500)"></span>
-              HEAD MOVEMENT
+          <!-- Finding: Stride -->
+          <div class="finding-card warn" data-p="stride">
+            <div class="finding-head">
+              <span class="finding-glyph warn" style="--ic:url(../assets/metrics/stride.png)"></span>
+              <span class="finding-name">Stride</span>
+              <span class="finding-chip warn">Watching</span>
             </div>
-            <div class="finding-title">The head could be more steady</div>
-            <div class="finding-body">The head is moving a little more than usual through the stride. Something to keep an eye on over the next few rides.</div>
+            <div class="finding-title">Front legs differ by 21.4° — the limit is 3°</div>
+            <div class="finding-body">Both ends sit over the published limit for stride asymmetry. The front is 18.4° over; the hind legs are 0.4° over.</div>
             <div class="stride-data-gate">
-            <div class="finding-data-row">
-              <div class="finding-data-vals">
-                <span>Impact asymmetry: <b>28.54% trunk</b></span>
-              </div>
+            <div class="frow-rows">
+            <div class="frow warn">
+              <span class="frow-dot"></span>
+              <div class="frow-k">Front legs<small>Right front reaches 10.7° short of the left</small></div>
+              <div class="frow-v">L <b>168.6°</b> · R <b>157.9°</b><br/>asymmetry <b>21.4°</b><span class="frow-rule over">limit 3° · over by 18.4°</span></div>
+            </div>
+            <div class="frow warn">
+              <span class="frow-dot"></span>
+              <div class="frow-k">Back legs<small>Close, but past the limit</small></div>
+              <div class="frow-v">L <b>169.1°</b> · R <b>170.8°</b><br/>asymmetry <b>3.4°</b><span class="frow-rule over">limit 3° · over by 0.4°</span></div>
+            </div>
             </div>
             <div class="stride-data-gate-overlay">
               <a class="stride-unlock-btn" href="Subscription.html">
@@ -760,20 +1023,22 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             <a class="finding-link warn" href="#">See full data →</a>
           </div>
 
-          <!-- Finding: Hips -->
-          <div class="finding-card ok">
-            <div class="finding-eyebrow ok">
-              <span class="finding-eyebrow-dot" style="background:var(--success-500)"></span>
-              HIPS
+          <!-- Finding: Head -->
+          <div class="finding-card pending" data-p="head">
+            <div class="finding-head">
+              <span class="finding-glyph pending" style="--ic:url(../assets/metrics/head.png)"></span>
+              <span class="finding-name">Head</span>
+              <span class="finding-chip pending">No range yet</span>
             </div>
-            <div class="finding-title">Moving evenly through the hips</div>
-            <div class="finding-body">Both hips are rising and dropping the same amount. Your horse feels balanced in the hindquarters.</div>
+            <div class="finding-title">Impact asymmetry: 28.54% of trunk height</div>
+            <div class="finding-body">This is the measurement, not a judgement. There is no published range for head impact asymmetry yet, so we are not calling it steady or unsteady.</div>
             <div class="stride-data-gate">
-            <div class="finding-data-row">
-              <div class="finding-data-vals">
-                <span>Impact asymmetry: <b>0.79% trunk</b></span>
-                <span>Push-off asymmetry: <b>1.05% trunk</b></span>
-              </div>
+            <div class="frow-rows">
+            <div class="frow pending">
+              <span class="frow-dot"></span>
+              <div class="frow-k">Through the stride<small>Difference between the two down-phases of the nod</small></div>
+              <div class="frow-v">impact asymmetry<br/><b>28.54%</b> of trunk height<span class="frow-rule none">no published range</span></div>
+            </div>
             </div>
             <div class="stride-data-gate-overlay">
               <a class="stride-unlock-btn" href="Subscription.html">
@@ -782,37 +1047,66 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               </a>
             </div>
             </div>
-            <a class="finding-link ok" href="#">See full data →</a>
+            <a class="finding-link pending" href="#">See full data →</a>
+          </div>
+
+          <!-- Finding: Hips -->
+          <div class="finding-card pending" data-p="hips">
+            <div class="finding-head">
+              <span class="finding-glyph pending" style="--ic:url(../assets/metrics/hips.png)"></span>
+              <span class="finding-name">Hips</span>
+              <span class="finding-chip pending">No range yet</span>
+            </div>
+            <div class="finding-title">Hip asymmetry: 0.79% on impact, 1.05% on push-off</div>
+            <div class="finding-body">Both figures are small, but there is no published range for hip asymmetry yet — so the numbers are shown without a verdict.</div>
+            <div class="stride-data-gate">
+            <div class="frow-rows">
+            <div class="frow pending">
+              <span class="frow-dot"></span>
+              <div class="frow-k">On impact<small>Difference between the two hips as they drop</small></div>
+              <div class="frow-v">asymmetry<br/><b>0.79%</b> of trunk height<span class="frow-rule none">no published range</span></div>
+            </div>
+            <div class="frow pending">
+              <span class="frow-dot"></span>
+              <div class="frow-k">On push-off<small>Difference between the two hips as they lift</small></div>
+              <div class="frow-v">asymmetry<br/><b>1.05%</b> of trunk height<span class="frow-rule none">no published range</span></div>
+            </div>
+            </div>
+            <div class="stride-data-gate-overlay">
+              <a class="stride-unlock-btn" href="Subscription.html">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
+                Unlock exact measurements
+              </a>
+            </div>
+            </div>
+            <a class="finding-link pending" href="#">See full data →</a>
           </div>
 
           <!-- Finding: Flexibility -->
-          <div class="finding-card warn">
-            <div class="finding-eyebrow warn">
-              <span class="finding-eyebrow-dot" style="background:var(--warning-500)"></span>
-              FLEXIBILITY
+          <div class="finding-card pending" data-p="flex">
+            <div class="finding-head">
+              <span class="finding-glyph pending" style="--ic:url(../assets/metrics/flexibility.png)"></span>
+              <span class="finding-name">Flexibility</span>
+              <span class="finding-chip pending">No range yet</span>
             </div>
-            <div class="finding-title">Some legs could be bending more evenly</div>
-            <div class="finding-body">One side is bending through a slightly different range than the other. Worth watching over your next few sessions.</div>
-            <div class="finding-bullet">The left front leg is bending through a smaller range than the other side</div>
-            <div class="finding-data-row">
-              <div class="finding-data-vals">
-                <span>Left: <b>80.9°</b></span>
-                <span>Right: <b>93.2°</b></span>
-                <span>Difference: <b>12.3°</b></span>
-              </div>
+            <div class="finding-title">Right side bends 12.3° less in front, 13.3° less behind</div>
+            <div class="finding-body">There is no published range for range of motion yet, so these differences are reported as measurements — not as a verdict.</div>
+            <div class="frow-rows">
+            <div class="frow pending">
+              <span class="frow-dot"></span>
+              <div class="frow-k">Front legs<small>Right front bends through a smaller range</small></div>
+              <div class="frow-v">L <b>93.2°</b> · R <b>80.9°</b><br/>difference <b>12.3°</b><span class="frow-rule none">no published range</span></div>
+            </div>
             </div>
             <div class="stride-data-gate">
-              <div class="finding-bullet">The right hind leg shows a similar pattern, slightly more pronounced</div>
-              <div class="finding-data-row">
-                <div class="finding-data-vals">
-                  <span>Left: <b>82.1°</b></span>
-                  <span>Right: <b>95.4°</b></span>
-                  <span>Difference: <b>13.3°</b></span>
-                </div>
+              <div class="frow-rows">
+              <div class="frow pending">
+                <span class="frow-dot"></span>
+                <div class="frow-k">Back legs<small>The same direction, slightly larger</small></div>
+                <div class="frow-v">L <b>95.4°</b> · R <b>82.1°</b><br/>difference <b>13.3°</b><span class="frow-rule none">no published range</span></div>
               </div>
-              <div class="finding-data-row">
-                <div class="finding-data-vals"><span>Trend over sessions: worsening slightly</span></div>
               </div>
+              <p class="frow-why">Across sessions this one is worsening slightly.</p>
               <div class="stride-data-gate-overlay">
                 <a class="stride-unlock-btn" href="Subscription.html">
                   <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
@@ -820,6 +1114,18 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                 </a>
               </div>
             </div>
+          </div>
+
+          <!-- Rows pointing the same way -->
+          <div class="pattern">
+            <span class="pattern-i">!</span>
+            <p class="pattern-tx">Two readings point the same way: <b>Stride</b> and <b>Flexibility</b> both single out the <b>right side</b>. Only Stride has a published limit — Flexibility is an observation until its range lands — but the agreement in direction is worth mentioning to whoever knows this horse.</p>
+          </div>
+
+          <!-- What you can do -->
+          <div class="doable">
+            <div class="doable-h">What you can do</div>
+            <p class="doable-p">Stride asymmetry is over its 3° limit at both ends — mention it to whoever knows this horse. Record again in a few days so the pattern can be read across sessions.</p>
           </div>
 
         </div>
@@ -842,7 +1148,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <div style="display:flex;align-items:center;gap:8px;padding:16px 20px 12px;border-bottom:1px solid var(--border);">
                 <svg width="15" height="15" fill="none" stroke="var(--text-1)" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Movement Health Analysis</span>
-                <button style="margin-left:auto;padding:6px 14px;border-radius:9999px;border:1.5px solid #10B981;background:transparent;color:#10B981;font:600 12px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;gap:5px;">
+                <button style="margin-left:auto;padding:6px 14px;border-radius:9999px;border:1.5px solid #9A5735;background:transparent;color:#9A5735;font:600 12px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;gap:5px;">
                   <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                   Set as Baseline
                 </button>
@@ -850,64 +1156,36 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 
               <!-- Chart area -->
               <div style="position:relative;background:#FAFAFA;padding:24px 0 24px;">
+                <img src="../assets/horse-top.png" alt="" style="position:absolute;left:50%;top:50%;height:88%;transform:translate(-50%,-50%);opacity:0.18;pointer-events:none;"/>
                 <svg id="lemniscate-chart" viewBox="0 0 700 500" style="width:100%;display:block;" xmlns="http://www.w3.org/2000/svg">
 
-                <!-- ── Horse silhouette — top view ─────────────────── -->
-                <g opacity="0.11" fill="#374151">
-                  <!-- Ears -->
-                  <ellipse cx="340" cy="52" rx="7" ry="12" transform="rotate(-10 340 52)"/>
-                  <ellipse cx="360" cy="52" rx="7" ry="12" transform="rotate(10 360 52)"/>
-                  <!-- Head -->
-                  <ellipse cx="350" cy="75" rx="20" ry="28"/>
-                  <!-- Muzzle/nose -->
-                  <ellipse cx="350" cy="48" rx="14" ry="18"/>
-                  <!-- Neck -->
-                  <ellipse cx="350" cy="118" rx="28" ry="34"/>
-                  <!-- Withers -->
-                  <ellipse cx="350" cy="165" rx="34" ry="30"/>
-                  <!-- Main body -->
-                  <ellipse cx="350" cy="230" rx="44" ry="65"/>
-                  <!-- Loin -->
-                  <ellipse cx="350" cy="305" rx="40" ry="40"/>
-                  <!-- Hindquarters -->
-                  <ellipse cx="350" cy="355" rx="38" ry="35"/>
-                  <!-- Tail base -->
-                  <ellipse cx="350" cy="395" rx="20" ry="22"/>
-                  <!-- Tail -->
-                  <ellipse cx="350" cy="430" rx="12" ry="28"/>
-                  <!-- Front legs (pairs) -->
-                  <rect x="306" y="170" width="11" height="60" rx="5"/>
-                  <rect x="383" y="170" width="11" height="60" rx="5"/>
-                  <!-- Hind legs (pairs) -->
-                  <rect x="308" y="330" width="11" height="65" rx="5"/>
-                  <rect x="381" y="330" width="11" height="65" rx="5"/>
-                </g>
+                <!-- Horse silhouette lives behind the chart as a masked layer -->
 
                 <!-- ── Axis lines ──────────────────────────────────── -->
-                <line x1="60" y1="250" x2="640" y2="250" stroke="#D1D5DB" stroke-width="1"/>
-                <line x1="350" y1="60" x2="350" y2="440" stroke="#D1D5DB" stroke-width="1"/>
+                <line x1="60" y1="250" x2="640" y2="250" stroke="rgba(36,27,18,0.16)" stroke-width="1"/>
+                <line x1="350" y1="60" x2="350" y2="440" stroke="rgba(36,27,18,0.16)" stroke-width="1"/>
 
                 <!-- ── Axis labels ─────────────────────────────────── -->
-                <text x="75" y="244" font-family="Inter,sans-serif" font-size="11" fill="#9CA3AF" font-weight="500">LEFT (-X)</text>
-                <text x="548" y="244" font-family="Inter,sans-serif" font-size="11" fill="#9CA3AF" font-weight="500">RIGHT (+X)</text>
+                <text x="75" y="244" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">LEFT (-X)</text>
+                <text x="548" y="244" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">RIGHT (+X)</text>
 
                 <!-- ── Multiple stacked lemniscates ───────────────── -->
                 <!-- Black outer strokes — 6 layers, slightly varying size -->
-                <path d="M350,250 C350,250 222,155 152,250 C117,297 140,358 194,358 C272,358 350,250 350,250 C350,250 478,155 548,250 C583,297 560,358 506,358 C428,358 350,250 350,250Z" fill="none" stroke="#1a1a2e" stroke-width="1.8" opacity="0.75"/>
-                <path d="M350,250 C350,250 218,160 148,250 C113,296 136,354 190,354 C268,354 350,250 350,250 C350,250 482,160 552,250 C587,296 564,354 510,354 C432,354 350,250 350,250Z" fill="none" stroke="#1a1a2e" stroke-width="1.5" opacity="0.55"/>
-                <path d="M350,250 C350,250 214,165 144,250 C109,295 132,350 186,350 C264,350 350,250 350,250 C350,250 486,165 556,250 C591,295 568,350 514,350 C436,350 350,250 350,250Z" fill="none" stroke="#1a1a2e" stroke-width="1.3" opacity="0.4"/>
-                <path d="M350,250 C350,250 210,170 140,250 C105,294 128,346 182,346 C260,346 350,250 350,250 C350,250 490,170 560,250 C595,294 572,346 518,346 C440,346 350,250 350,250Z" fill="none" stroke="#1a1a2e" stroke-width="1" opacity="0.28"/>
-                <path d="M350,250 C350,250 206,175 136,250 C101,293 124,342 178,342 C256,342 350,250 350,250 C350,250 494,175 564,250 C599,293 576,342 522,342 C444,342 350,250 350,250Z" fill="none" stroke="#1a1a2e" stroke-width="0.8" opacity="0.18"/>
+                <path d="M350,250 C350,250 222,155 152,250 C117,297 140,358 194,358 C272,358 350,250 350,250 C350,250 478,155 548,250 C583,297 560,358 506,358 C428,358 350,250 350,250Z" fill="none" stroke="#8A4B25" stroke-width="1.8" opacity="0.75"/>
+                <path d="M350,250 C350,250 218,160 148,250 C113,296 136,354 190,354 C268,354 350,250 350,250 C350,250 482,160 552,250 C587,296 564,354 510,354 C432,354 350,250 350,250Z" fill="none" stroke="#8A4B25" stroke-width="1.5" opacity="0.55"/>
+                <path d="M350,250 C350,250 214,165 144,250 C109,295 132,350 186,350 C264,350 350,250 350,250 C350,250 486,165 556,250 C591,295 568,350 514,350 C436,350 350,250 350,250Z" fill="none" stroke="#8A4B25" stroke-width="1.3" opacity="0.4"/>
+                <path d="M350,250 C350,250 210,170 140,250 C105,294 128,346 182,346 C260,346 350,250 350,250 C350,250 490,170 560,250 C595,294 572,346 518,346 C440,346 350,250 350,250Z" fill="none" stroke="#8A4B25" stroke-width="1" opacity="0.28"/>
+                <path d="M350,250 C350,250 206,175 136,250 C101,293 124,342 178,342 C256,342 350,250 350,250 C350,250 494,175 564,250 C599,293 576,342 522,342 C444,342 350,250 350,250Z" fill="none" stroke="#8A4B25" stroke-width="0.8" opacity="0.18"/>
 
                 <!-- Green inner strokes — 5 layers -->
-                <path d="M350,250 C350,250 248,178 200,250 C176,285 194,328 232,328 C292,328 350,250 350,250 C350,250 452,178 500,250 C524,285 506,328 468,328 C408,328 350,250 350,250Z" fill="none" stroke="#10B981" stroke-width="2.2" opacity="0.9"/>
-                <path d="M350,250 C350,250 244,182 196,250 C173,284 190,324 228,324 C288,324 350,250 350,250 C350,250 456,182 504,250 C527,284 510,324 472,324 C412,324 350,250 350,250Z" fill="none" stroke="#10B981" stroke-width="1.6" opacity="0.65"/>
-                <path d="M350,250 C350,250 240,186 192,250 C170,283 186,320 224,320 C284,320 350,250 350,250 C350,250 460,186 508,250 C530,283 514,320 476,320 C416,320 350,250 350,250Z" fill="none" stroke="#10B981" stroke-width="1.2" opacity="0.45"/>
-                <path d="M350,250 C350,250 236,190 188,250 C167,282 182,316 220,316 C280,316 350,250 350,250 C350,250 464,190 512,250 C533,282 518,316 480,316 C420,316 350,250 350,250Z" fill="none" stroke="#10B981" stroke-width="0.8" opacity="0.28"/>
-                <path d="M350,250 C350,250 232,194 184,250 C164,281 178,312 216,312 C276,312 350,250 350,250 C350,250 468,194 516,250 C536,281 522,312 484,312 C424,312 350,250 350,250Z" fill="none" stroke="#10B981" stroke-width="0.5" opacity="0.15"/>
+                <path d="M350,250 C350,250 248,178 200,250 C176,285 194,328 232,328 C292,328 350,250 350,250 C350,250 452,178 500,250 C524,285 506,328 468,328 C408,328 350,250 350,250Z" fill="none" stroke="#C78D66" stroke-width="2.2" opacity="0.9"/>
+                <path d="M350,250 C350,250 244,182 196,250 C173,284 190,324 228,324 C288,324 350,250 350,250 C350,250 456,182 504,250 C527,284 510,324 472,324 C412,324 350,250 350,250Z" fill="none" stroke="#C78D66" stroke-width="1.6" opacity="0.65"/>
+                <path d="M350,250 C350,250 240,186 192,250 C170,283 186,320 224,320 C284,320 350,250 350,250 C350,250 460,186 508,250 C530,283 514,320 476,320 C416,320 350,250 350,250Z" fill="none" stroke="#C78D66" stroke-width="1.2" opacity="0.45"/>
+                <path d="M350,250 C350,250 236,190 188,250 C167,282 182,316 220,316 C280,316 350,250 350,250 C350,250 464,190 512,250 C533,282 518,316 480,316 C420,316 350,250 350,250Z" fill="none" stroke="#C78D66" stroke-width="0.8" opacity="0.28"/>
+                <path d="M350,250 C350,250 232,194 184,250 C164,281 178,312 216,312 C276,312 350,250 350,250 C350,250 468,194 516,250 C536,281 522,312 484,312 C424,312 350,250 350,250Z" fill="none" stroke="#C78D66" stroke-width="0.5" opacity="0.15"/>
 
                 <!-- ── Center circle (orange/gold) ─────────────────── -->
-                <circle cx="350" cy="250" r="42" fill="rgba(255,255,255,0.9)" stroke="#F59E0B" stroke-width="2.5"/>
+                <circle cx="350" cy="250" r="42" fill="rgba(255,255,255,0.9)" stroke="#9A5735" stroke-width="2.5"/>
                 <!-- Spider/cross inside -->
                 <line x1="350" y1="212" x2="350" y2="288" stroke="#C78D66" stroke-width="1.2" opacity="0.8"/>
                 <line x1="312" y1="250" x2="388" y2="250" stroke="#C78D66" stroke-width="1.2" opacity="0.8"/>
@@ -1294,87 +1572,353 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                   <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                   Performance
                 </div>
-                <div class="ai-title">Tölt beat is clean with strong suspension</div>
-                <div class="ai-body">A clear four-beat rhythm with even left–right timing. Center of mass stays centered through transitions, and poll carriage is consistent.</div>
+                <div class="ai-title">Weight sits slightly left through the whole clip</div>
+                <div class="ai-body">Center of mass drifts 3.4 cm left of the midline and stays there. Stride frequency and beat balance hold steady, so it reads as a carriage habit rather than a rhythm fault.</div>
               </div>
 
-              <!-- Performance score -->
-              <div class="a-card">
-                <div class="a-card-head" style="display:flex;align-items:center;justify-content:space-between;">
-                  <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Performance Index</span>
-                  <a class="a-card-link" href="#" style="margin-top:0">See full data →</a>
-                </div>
-                <div class="a-card-body">
-                  <div class="readiness-row">
-                    <div class="readiness-ring">
-                      <svg width="64" height="64" viewBox="0 0 64 64">
-                        <circle cx="32" cy="32" r="26" fill="none" stroke="#E5E7EB" stroke-width="5"/>
-                        <circle cx="32" cy="32" r="26" fill="none" stroke="var(--pro-500)" stroke-width="5" stroke-dasharray="139 24" stroke-linecap="round" transform="rotate(-90 32 32)"/>
-                      </svg>
-                      <div class="readiness-ring-val" style="color:var(--pro-500)">88</div>
-                    </div>
-                    <div style="flex:1">
-                      <div class="readiness-info-label" style="color:var(--pro-500)">Strong</div>
-                      <div class="readiness-info-sub">Even four-beat tölt with good elevation</div>
-                      <div class="readiness-bar"><div class="readiness-bar-fill" style="width:88%;background:var(--pro-500);"></div></div>
-                    </div>
-                  </div>
-                </div>
+              <div class="perf-nav">
+                <button data-go="p-com">Center of Mass</button>
+                <button data-go="p-hoof">Hoof Analysis</button>
+                <button data-go="p-beat">Beat Balance</button>
+                <button data-go="p-spm">Stride Frequency</button>
+                <button data-go="p-poll">Poll Angle</button>
+                <button data-go="p-head">Head Position</button>
+                <button data-go="p-lift">Front Foot Lift</button>
+                <button data-go="p-bal">Stride Balance</button>
+                <button data-go="p-cyc">Per-Stride Cycle</button>
               </div>
 
-              <!-- Beat Balance card -->
-              <div class="a-card">
-                <div class="a-card-head"><div class="a-card-title">Beat Balance</div></div>
-                <div class="a-card-body">
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-                    <div class="metric-val-name">4-beat regularity</div>
-                    <div><span class="metric-val-num">96</span><span class="metric-val-unit">%</span></div>
+              <!-- Center of Mass — opens the panel -->
+              <div class="ch-card" id="p-com">
+                <div class="ch-hd">
+                  <div class="ch-t">Center of Mass Analysis</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                <div class="com-fig">
+                  <div class="com-mini-h"></div>
+                  <div class="com-dot"></div>
+                </div>
+                <div class="sbar-row"><span class="sbar-k">Stability score</span><span class="sbar-v">87%</span></div>
+                <div class="sbar"><i style="width:87%"></i></div>
+                <div class="com-read" style="margin-top:15px">Sits <b>3.4 cm</b> left of the midline</div>
+                <div class="com-sub">Path of the body's balance point across the 15 detected strides.</div>
+                <div class="com-plot">
+                  <svg viewBox="0 0 320 84" preserveAspectRatio="none" style="height:84px">
+                    <path d="M8,42 L8,30 L38,26 L68,34 L98,24 L128,29 L158,22 L188,31 L218,25 L248,33 L278,27 L312,31 L312,42 Z" fill="rgba(154,87,53,0.10)"/>
+                    <line x1="8" y1="42" x2="312" y2="42" stroke="rgba(36,27,18,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+                    <line x1="8" y1="28" x2="312" y2="28" stroke="rgba(154,87,53,0.45)" stroke-width="1"/>
+                    <path d="M8,30 L38,26 L68,34 L98,24 L128,29 L158,22 L188,31 L218,25 L248,33 L278,27 L312,31" fill="none" stroke="var(--warm-600)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                    <text x="312" y="24" text-anchor="end" style="font:600 9px Inter,sans-serif" fill="var(--warm-600)">mean</text>
+                    <text x="8" y="55" style="font:600 9px Inter,sans-serif" fill="rgba(36,27,18,0.45)">midline</text>
+                  </svg>
+                </div>
+                <div class="com-axis"><span>Left</span><span>Start → end of clip</span><span>Right</span></div>
+                <div class="com-facts">
+                  <div>
+                    <div class="com-fact-k">Sway range</div>
+                    <div class="com-fact-v">5.1<span>cm</span></div>
                   </div>
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div>
-                    <div class="metric-val-name">Left–right timing Δ</div>
-                    <div><span class="metric-val-num">2.1</span><span class="metric-val-unit">%</span></div>
+                  <div>
+                    <div class="com-fact-k">Time left of midline</div>
+                    <div class="com-fact-v">86<span>%</span></div>
                   </div>
                 </div>
-              </div>
-
-              <!-- Center of Mass + Poll Angle -->
-              <div class="a-card">
-                <div class="a-card-head"><div class="a-card-title">Center of Mass &amp; Carriage</div></div>
-                <div class="a-card-body">
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg></div>
-                    <div class="metric-val-name">COM lateral sway</div>
-                    <div><span class="metric-val-num">3.4</span><span class="metric-val-unit">cm</span></div>
-                  </div>
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/></svg></div>
-                    <div class="metric-val-name">Poll angle (mean)</div>
-                    <div><span class="metric-val-num">98</span><span class="metric-val-unit">°</span></div>
-                  </div>
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M2 12h4l3 8 4-16 3 8h4"/></svg></div>
-                    <div class="metric-val-name">Suspension time</div>
-                    <div><span class="metric-val-num">0.18</span><span class="metric-val-unit">s</span></div>
-                  </div>
                 </div>
               </div>
 
               <!-- Hoof Analysis -->
-              <div class="a-card">
-                <div class="a-card-head"><div class="a-card-title">Hoof Analysis</div></div>
-                <div class="a-card-body">
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/></svg></div>
-                    <div class="metric-val-name">Flight arc symmetry</div>
-                    <div><span class="metric-val-num">91</span><span class="metric-val-unit">%</span></div>
+              <div class="ch-card" id="p-hoof">
+                <div class="ch-hd">
+                  <div class="ch-t">Hoof Analysis</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                  <div class="note-info">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <span>Filmed from the left side. Right-side readings come from the far limbs, so they carry lower confidence.</span>
                   </div>
-                  <div class="metric-val-row">
-                    <div class="metric-val-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-                    <div class="metric-val-name">Breakover timing</div>
-                    <div><span class="metric-val-num">Even</span></div>
+                  <div class="quad">
+                    <div class="quad-t">
+                      <div class="quad-k">Front left</div>
+                      <div class="quad-v">12.8<span>cm</span></div>
+                      <div class="quad-s">Flat landing, even breakover</div>
+                    </div>
+                    <div class="quad-t off">
+                      <div class="quad-k">Front right</div>
+                      <div class="quad-v">14.2<span>cm</span></div>
+                      <div class="quad-s">Far side — lower confidence</div>
+                    </div>
+                    <div class="quad-t">
+                      <div class="quad-k">Hind left</div>
+                      <div class="quad-v">9.4<span>cm</span></div>
+                      <div class="quad-s">Toe-first at contact</div>
+                    </div>
+                    <div class="quad-t off">
+                      <div class="quad-k">Hind right</div>
+                      <div class="quad-na">Not enough clean frames from this angle.</div>
+                    </div>
                   </div>
+                  <div class="ch-cap">Peak flight-arc height per limb, averaged over the detected strides.</div>
+                </div>
+              </div>
+
+              <!-- Beat Balance -->
+              <div class="ch-card" id="p-beat">
+                <div class="ch-hd">
+                  <div class="ch-t">Beat Balance (combined LAP/DAP)</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end">
+                        <text x="26" y="15">50%</text><text x="26" y="42">25%</text><text x="26" y="70">0%</text><text x="26" y="97">-25%</text><text x="26" y="125">-50%</text>
+                      </g>
+                      <line x1="31" y1="12" x2="31" y2="122" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="122" x2="262" y2="122" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="67" x2="262" y2="67" stroke="rgba(36,27,18,0.20)" stroke-dasharray="4 4"/>
+                      <path d="M38,46 C98,44.6 170,43.6 258,43" fill="none" stroke="var(--warm-600)" stroke-width="2.2" stroke-linecap="round"/>
+                      <circle cx="38" cy="46" r="3.4" fill="var(--warm-600)"/>
+                      <text x="38" y="28" class="ch-axt" style="font-weight:700">Tölt</text>
+                      <g class="ch-axt" text-anchor="middle">
+                        <text x="48" y="136">0:02</text><text x="118" y="136">0:05</text><text x="188" y="136">0:08</text><text x="256" y="136">0:11</text>
+                        <text x="147" y="152">Time (mm:ss)</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="ch-cap">Positive is lateral, negative is diagonal. It holds near +20% — a clean four-beat tölt.</div>
+                </div>
+              </div>
+
+              <!-- Stride Frequency -->
+              <div class="ch-card" id="p-spm">
+                <div class="ch-hd">
+                  <div class="ch-t">Stride Frequency (SPM)</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end">
+                        <text x="26" y="15">250</text><text x="26" y="70">124</text><text x="26" y="125">0</text>
+                      </g>
+                      <line x1="31" y1="12" x2="31" y2="122" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="122" x2="262" y2="122" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="67" x2="262" y2="67" stroke="rgba(154,87,53,0.28)" stroke-dasharray="4 4"/>
+                      <path d="M38,68 L70,66.4 L102,67.4 L134,65.8 L166,67 L198,66.2 L230,67.2 L258,66.4" fill="none" stroke="var(--warm-600)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+                      <circle cx="38" cy="68" r="3.4" fill="var(--warm-600)"/>
+                      <g class="ch-axt" text-anchor="middle">
+                        <text x="40" y="136">0:00</text><text x="112" y="136">0:03</text><text x="184" y="136">0:06</text><text x="256" y="136">0:10</text>
+                        <text x="147" y="152">Time (mm:ss)</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="ch-cap">Steady at 124 spm across the clip — no drift as the ride goes on.</div>
+                </div>
+              </div>
+
+              <!-- Poll Angle -->
+              <div class="ch-card" id="p-poll">
+                <div class="ch-hd">
+                  <div class="ch-t">Poll Angle</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                  <div class="ang">
+                    <div class="ang-fig">
+                      <div class="ang-wm"></div>
+                      <svg viewBox="0 0 132 110">
+                        <line x1="60" y1="20" x2="60" y2="92" stroke="rgba(36,27,18,0.35)" stroke-width="1.4" stroke-dasharray="4 4"/>
+                        <path d="M60,62 A26,26 0 0 1 83,76" fill="none" stroke="var(--warm-600)" stroke-width="1.4"/>
+                        <line x1="60" y1="92" x2="115" y2="63" stroke="var(--warm-600)" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="60" cy="92" r="3.2" fill="var(--warm-600)"/>
+                      </svg>
+                    </div>
+                    <div class="ang-read">62°<small>Mean poll</small></div>
+                  </div>
+                  <div class="ch-cap">Angle between the vertical and the poll–withers line. Consistent through the clip.</div>
+                </div>
+              </div>
+
+              <!-- Head Position -->
+              <div class="ch-card" id="p-head">
+                <div class="ch-hd">
+                  <div class="ch-t">Head Position</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                  <div class="ang">
+                    <div class="ang-fig">
+                      <div class="ang-wm"></div>
+                      <svg viewBox="0 0 132 110">
+                        <line x1="60" y1="20" x2="60" y2="92" stroke="rgba(36,27,18,0.35)" stroke-width="1.4" stroke-dasharray="4 4"/>
+                        <path d="M60,58 A34,34 0 0 1 73,63" fill="none" stroke="var(--warm-600)" stroke-width="1.4"/>
+                        <line x1="60" y1="92" x2="83" y2="37" stroke="var(--warm-600)" stroke-width="2.4" stroke-linecap="round"/>
+                        <circle cx="60" cy="92" r="3.2" fill="var(--warm-600)"/>
+                      </svg>
+                    </div>
+                    <div class="ang-read">23°<small>In front of vertical</small></div>
+                  </div>
+                  <div class="dials" style="margin-top:15px;padding-top:13px;border-top:1px solid var(--border)">
+                    <div class="dial">
+                      <svg viewBox="0 0 60 40"><path d="M6,32 A24,24 0 0 1 54,32" fill="none" stroke="#EDE6DC" stroke-width="7" stroke-linecap="round"/></svg>
+                      <div class="dial-v">0%</div>
+                      <div class="dial-k">Behind</div>
+                    </div>
+                    <div class="dial">
+                      <svg viewBox="0 0 60 40"><path d="M6,32 A24,24 0 0 1 54,32" fill="none" stroke="#EDE6DC" stroke-width="7" stroke-linecap="round"/></svg>
+                      <div class="dial-v">0%</div>
+                      <div class="dial-k">Vertical</div>
+                    </div>
+                    <div class="dial on">
+                      <svg viewBox="0 0 60 40"><path d="M6,32 A24,24 0 0 1 54,32" fill="none" stroke="#EDE6DC" stroke-width="7" stroke-linecap="round"/><path d="M6,32 A24,24 0 0 1 54,32" fill="none" stroke="var(--warm-600)" stroke-width="7" stroke-linecap="round" stroke-dasharray="76 76"/></svg>
+                      <div class="dial-v">100%</div>
+                      <div class="dial-k">In front</div>
+                    </div>
+                  </div>
+                  <div class="ch-cap">Share of frames in each zone. Frames without usable head keypoints are excluded.</div>
+                </div>
+              </div>
+
+              <!-- Front Foot Lift -->
+              <div class="ch-card" id="p-lift">
+                <div class="ch-hd">
+                  <div class="ch-t">Front Foot Lift</div>
+                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <div class="ch-body">
+                  <div class="lift">
+                    <div class="lift-t">
+                      <svg viewBox="0 0 96 62">
+                        <path d="M14,52 L82,52 L14,14 Z" fill="rgba(154,87,53,0.10)"/>
+                        <line x1="14" y1="52" x2="82" y2="52" stroke="rgba(36,27,18,0.30)" stroke-width="1.4"/>
+                        <line x1="14" y1="52" x2="14" y2="14" stroke="rgba(36,27,18,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                        <line x1="14" y1="52" x2="78" y2="18" stroke="var(--warm-600)" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M40,52 A26,26 0 0 0 36,38" fill="none" stroke="var(--warm-600)" stroke-width="1.3"/>
+                      </svg>
+                      <div class="lift-v">28°</div>
+                      <div class="lift-k">Left front</div>
+                    </div>
+                    <div class="lift-t">
+                      <svg viewBox="0 0 96 62">
+                        <path d="M14,52 L82,52 L44,44 Z" fill="rgba(154,87,53,0.10)"/>
+                        <line x1="14" y1="52" x2="82" y2="52" stroke="rgba(36,27,18,0.30)" stroke-width="1.4"/>
+                        <line x1="14" y1="52" x2="14" y2="14" stroke="rgba(36,27,18,0.22)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                        <line x1="14" y1="52" x2="80" y2="47" stroke="var(--warm-600)" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M40,52 A26,26 0 0 0 39.6,50" fill="none" stroke="var(--warm-600)" stroke-width="1.3"/>
+                      </svg>
+                      <div class="lift-v">4°</div>
+                      <div class="lift-k">Right front</div>
+                    </div>
+                  </div>
+                  <div class="ch-cap">Peak lift of each foreleg above the ground line. Part of the difference is the camera angle — the far leg reads low.</div>
+                </div>
+              </div>
+
+              <!-- Stride Balance: left against right, gap drawn -->
+              <div class="ch-card" id="p-bal">
+                <div class="ch-hd">
+                  <div class="ch-t">Balance between feet in stride</div>
+                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
+                </div>
+                <div class="ch-body">
+                  <div class="bal-track"><span class="bal-knob" style="left:54%"></span></div>
+                  <div class="bal-ax"><span>LF higher</span><span>Even</span><span>RF higher</span></div>
+                  <div class="bal-res"><b>Near balanced</b><span>Balance: 96%</span></div>
+                </div>
+                <div class="ch-body" style="padding-top:0">
+                  <div class="lr">
+                    <div class="lr-hd">
+                      <div class="lr-k">Weight at mid-stance<small>Share of load carried by each side</small></div>
+                      <span class="lr-gapchip pending">gap 4 pts</span>
+                    </div>
+                    <div class="lr-ends"><span class="lr-num">52%</span><span class="lr-num">48%</span></div>
+                    <div class="lr-bars">
+                      <div class="lr-side l"><i class="lr-fill" style="width:72%"></i><i class="lr-diff" style="width:8%"></i></div>
+                      <span class="lr-mid"></span>
+                      <div class="lr-side r"><i class="lr-fill" style="width:72%"></i></div>
+                    </div>
+                  </div>
+                  <div class="lr">
+                    <div class="lr-hd">
+                      <div class="lr-k">Stance duration<small>How long each side stays loaded</small></div>
+                      <span class="lr-gapchip pending">gap 0.02 s</span>
+                    </div>
+                    <div class="lr-ends"><span class="lr-num">0.33 s</span><span class="lr-num">0.31 s</span></div>
+                    <div class="lr-bars">
+                      <div class="lr-side l"><i class="lr-fill" style="width:70%"></i><i class="lr-diff" style="width:6%"></i></div>
+                      <span class="lr-mid"></span>
+                      <div class="lr-side r"><i class="lr-fill" style="width:70%"></i></div>
+                    </div>
+                  </div>
+                  <div class="lr">
+                    <div class="lr-hd">
+                      <div class="lr-k">Hoof flight arc<small>Peak height of the swinging foreleg</small></div>
+                      <span class="lr-gapchip pending">gap 1.4 cm</span>
+                    </div>
+                    <div class="lr-ends"><span class="lr-num">12.8 cm</span><span class="lr-num">14.2 cm</span></div>
+                    <div class="lr-bars">
+                      <div class="lr-side l"><i class="lr-fill" style="width:66%"></i></div>
+                      <span class="lr-mid"></span>
+                      <div class="lr-side r"><i class="lr-fill" style="width:66%"></i><i class="lr-diff" style="width:11%"></i></div>
+                    </div>
+                  </div>
+                  <div class="lr">
+                    <div class="lr-hd">
+                      <div class="lr-k">Hind push-off<small>Force phase before suspension</small></div>
+                      <span class="lr-gapchip pending">gap 0.00 s</span>
+                    </div>
+                    <div class="lr-ends"><span class="lr-num">0.19 s</span><span class="lr-num">0.19 s</span></div>
+                    <div class="lr-bars">
+                      <div class="lr-side l"><i class="lr-fill" style="width:74%"></i></div>
+                      <span class="lr-mid"></span>
+                      <div class="lr-side r"><i class="lr-fill" style="width:74%"></i></div>
+                    </div>
+                  </div>
+                  <div class="lr-foot"><span>Left</span><span>Midline</span><span>Right</span></div>
+                  <div class="lr-legend"><i></i>The hatched piece past the dashed line is the difference between the two sides. None of these four has a published range yet, so the gap is shown without a verdict.</div>
+                </div>
+              </div>
+
+              <!-- Per-stride cycle -->
+              <div class="ch-card" id="p-cyc">
+                <div class="ch-hd">
+                  <div class="ch-t">Average stride cycle (mean ± 95% CI)</div>
+                </div>
+                <div class="ch-body">
+                  <div class="cyc-tabs">
+                    <button class="cyc-tab on">Average</button>
+                    <button class="cyc-tab">Per-stride</button>
+                    <span class="cyc-sep"></span>
+                    <button class="cyc-tab on">Head</button>
+                    <button class="cyc-tab">Withers</button>
+                    <button class="cyc-tab">Sacrum</button>
+                  </div>
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end">
+                        <text x="28" y="17">14</text><text x="28" y="70">0</text><text x="28" y="124">-14</text>
+                      </g>
+                      <line x1="33" y1="14" x2="33" y2="121" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="33" y1="121" x2="262" y2="121" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="33" y1="67" x2="262" y2="67" stroke="rgba(36,27,18,0.16)" stroke-dasharray="4 4"/>
+                      <g stroke="rgba(36,27,18,0.09)"><line x1="90" y1="14" x2="90" y2="121"/><line x1="147" y1="14" x2="147" y2="121"/><line x1="204" y1="14" x2="204" y2="121"/></g>
+                      <path d="M34,67 q14.25,-30 28.5,0 q14.25,30 28.5,0 q14.25,-30 28.5,0 q14.25,30 28.5,0 q14.25,-30 28.5,0 q14.25,30 28.5,0 q14.25,-30 28.5,0 q14.25,30 28.5,0" fill="none" stroke="rgba(154,87,53,0.16)" stroke-width="20" stroke-linecap="round"/>
+                      <path d="M34,67 q14.25,-30 28.5,0 q14.25,30 28.5,0 q14.25,-30 28.5,0 q14.25,30 28.5,0 q14.25,-30 28.5,0 q14.25,30 28.5,0 q14.25,-30 28.5,0 q14.25,30 28.5,0" fill="none" stroke="var(--warm-600)" stroke-width="2.2" stroke-linecap="round"/>
+                      <g class="ch-axt" text-anchor="middle">
+                        <text x="34" y="136">0%</text><text x="90" y="136">25%</text><text x="147" y="136">50%</text><text x="204" y="136">75%</text><text x="258" y="136">100%</text>
+                        <text x="147" y="152">Stride cycle</text>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="ch-cap">Head height averaged over 8 strides, phase-normalised. The band is the 95% CI — a wider band means less stride-to-stride consistency. Screening-grade.</div>
                 </div>
               </div>
             </div>
@@ -1405,6 +1949,38 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
           </div>
         </div>
 
+        <!-- This horse over time (phone: stacked flow puts it here) -->
+        <div class="hist">
+          <div class="hist-hd">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.8" r="5.6"/><path d="M12 5.1v2.7l2 1.5"/><path d="M3 18.8h18"/><circle cx="7" cy="18.8" r="2.1" fill="#fff"/><circle cx="12" cy="18.8" r="2.1" fill="#fff"/><circle cx="17" cy="18.8" r="2.1" fill="#fff"/></svg>
+            <div>
+              <div class="hist-h">This horse over time</div>
+              <div class="hist-sub">Each analysis carries the same four readings, so a pattern shows up on its own.</div>
+            </div>
+          </div>
+          <div class="sess-row">
+            <div class="sess now">
+              <div class="sess-l">
+                <div class="sess-top"><span class="sess-date">24 Aug</span><span class="sess-tag">This one</span></div>
+                <div class="sess-meta">15 strides · trot / canter</div>
+              </div>
+              <div class="sess-dots"><span class="sd ok" style="--ic:url(../assets/metrics/stride.png)" title="Stride"></span><span class="sd ok" style="--ic:url(../assets/metrics/hips.png)" title="Hips"></span><span class="sd warn" style="--ic:url(../assets/metrics/head.png)" title="Head"></span><span class="sd warn" style="--ic:url(../assets/metrics/flexibility.png)" title="Flexibility"></span></div>
+            </div>
+            <div class="sess next">
+              <div class="sess-l">
+                <div class="sess-top"><span class="sess-date">Your next one</span></div>
+                <div class="sess-meta">Not yet</div>
+              </div>
+              <div class="sess-dots"><span class="sd-empty"></span><span class="sd-empty"></span><span class="sd-empty"></span><span class="sd-empty"></span></div>
+            </div>
+          </div>
+          <p class="hist-read">Record again in a few days. Two is enough to see whether anything is changing.</p>
+          <a class="hist-cta" href="Upload.html">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            Upload another video
+          </a>
+        </div>
+
       </div><!-- /analysis-panel -->
     </div><!-- /split -->
   </main>
@@ -1412,6 +1988,19 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 
 <script>
 /* ── Tab switching ──────────────────────────────────────── */
+/* Performance metric nav — scroll the panel to a card */
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.perf-nav button');
+  if (!b) return;
+  var card = document.getElementById(b.dataset.go);
+  if (!card) return;
+  var sc = card.parentElement;
+  while (sc && sc !== document.body && sc.scrollHeight <= sc.clientHeight + 2) sc = sc.parentElement;
+  if (!sc || sc === document.body) return;
+  var nav = b.parentElement, off = 10;
+  if (getComputedStyle(nav).position === 'sticky') off = nav.offsetHeight + 8;
+  sc.scrollTop += card.getBoundingClientRect().top - sc.getBoundingClientRect().top - off;
+});
 function switchTab(name) {
   ['rider','health','perf'].forEach(t => {
     document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
@@ -1496,5 +2085,88 @@ document.addEventListener('click', e => {
 <script src="freemium-bar.js"></script>
 <script src="plan-toggle.js"></script>
 <script src="mobile-shell.js"></script>
+<script>
+(function(){
+  function scroller(el){
+    for(var n=el.parentElement;n;n=n.parentElement){
+      var o=getComputedStyle(n).overflowY;
+      if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight+2) return n;
+    }
+    return null;
+  }
+  var stage=document.querySelector('.sil-stage');
+  function mkFor(p){ return document.querySelector('.sil-mk[data-p="'+p+'"]'); }
+  function clearLit(){ document.querySelectorAll('.sil-mk.is-lit').forEach(function(m){m.classList.remove('is-lit')}); }
+  function clearPin(){
+    document.querySelectorAll('.sil-mk.is-pinned').forEach(function(m){m.classList.remove('is-pinned')});
+    if(stage) stage.classList.remove('has-pin');
+  }
+  /* card → marker (pointer only; a tap must not leave a marker stuck lit) */
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.finding-card[data-p]').forEach(function(card){
+      card.addEventListener('mouseenter',function(){
+        var m=mkFor(card.dataset.p); if(!m||document.querySelector('.sil-mk.is-pinned')) return;
+        clearLit(); m.classList.add('is-lit');
+      });
+      card.addEventListener('mouseleave',clearLit);
+    });
+  }
+  /* tap outside releases the pin */
+  document.addEventListener('click',function(e){
+    if(!e.target.closest||!e.target.closest('.sil-mk')) clearPin();
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') clearPin(); });
+
+  /* On a phone the columns stack, so the history block would land between
+     Create Segment and the first reading. Move it to the end of the flow. */
+  var mqStack=window.matchMedia('(max-width:860px)');
+
+  /* sticky silhouette casts a shadow only once it is actually stuck */
+  var silCard=document.querySelector('.sil-card');
+  if(silCard&&'IntersectionObserver' in window){
+    var sentinel=document.createElement('div');
+    sentinel.style.cssText='height:1px;margin:0;padding:0;flex:0 0 auto;';
+    silCard.parentElement.insertBefore(sentinel,silCard);
+    new IntersectionObserver(function(es){
+      if(mqStack.matches) silCard.classList.toggle('is-stuck',!es[0].isIntersecting);
+      else silCard.classList.remove('is-stuck');
+    },{threshold:0}).observe(sentinel);
+  }
+
+  document.addEventListener('click',function(e){
+    var mk=e.target.closest&&e.target.closest('.sil-mk'); if(!mk) return;
+    var wasPinned=mk.classList.contains('is-pinned');
+    clearPin();
+    if(!wasPinned){ mk.classList.add('is-pinned'); if(stage) stage.classList.add('has-pin'); }
+    if(wasPinned) return;
+    var card=document.querySelector('.finding-card[data-p="'+mk.dataset.p+'"]'); if(!card) return;
+    var sc=scroller(card);
+    var pad=14;
+    if(silCard&&getComputedStyle(silCard).position==='sticky') pad+=silCard.getBoundingClientRect().height+8;
+    var dy=card.getBoundingClientRect().top-(sc?sc.getBoundingClientRect().top:0)-pad;
+    var el=sc||document.scrollingElement, from=el.scrollTop;
+    var max=el.scrollHeight-el.clientHeight, to=Math.max(0,Math.min(max,from+dy));
+    /* Timer-driven tween: some embedding frames never deliver rAF callbacks,
+       and the scroll position must not depend on one. A final timer assigns the
+       end position outright, so the jump always lands even if no frame runs. */
+    var t0=Date.now(), DUR=340, done=false;
+    function apply(p){
+      var e=p<0.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      el.scrollTop=from+(to-from)*e;
+    }
+    function step(){
+      if(done) return;
+      var p=Math.min(1,(Date.now()-t0)/DUR);
+      apply(p);
+      if(p<1) setTimeout(step,16); else done=true;
+    }
+    step();
+    setTimeout(function(){ if(!done){ done=true; el.scrollTop=to; } },DUR+80);
+    document.querySelectorAll('.finding-card.is-target').forEach(function(c){c.classList.remove('is-target')});
+    card.classList.add('is-target');
+    setTimeout(function(){card.classList.remove('is-target')},1600);
+  });
+})();
+</script>
 </body>
 </html>
