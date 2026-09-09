@@ -86,7 +86,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
 /* ── Page toolbar ───────────────────────────────────────── */
 .page-toolbar { display:flex; align-items:center; gap:10px; padding:16px 28px; border-bottom:1px solid var(--border); background:var(--surface); position:sticky; top:0; z-index:5; }
-.page-toolbar h1 { font:700 18px/1 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
+.page-toolbar h1 { font:700 20px/1.15 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
 .toolbar-spacer { flex:1; }
 .filter-tabs { display:flex; gap:2px; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-lg); padding:3px; }
 .filter-tab { padding:6px 14px; border-radius:var(--r-md); font:500 12px/1 var(--font-sans); color:var(--text-3); border:none; background:none; cursor:pointer; transition:background 120ms, color 120ms; }
@@ -197,6 +197,14 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 .hc-cval { text-align:right; font:700 12px/1 var(--font-metric); font-variant-numeric:tabular-nums; }
 .hc-cval.good { color:var(--success-700); }
 .hc-cval.watch { color:var(--warning-500); }
+.hc-cval.pending { color:var(--text-3); }
+/* Verdict tokens — one line, same grammar as the video feed and the analysis panel */
+.hc-verdicts { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 9px; }
+.hc-vchip { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:9999px; font:600 10.5px/1.35 var(--font-sans); white-space:nowrap; }
+.hc-vchip::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.hc-vchip.good { background:rgba(34,197,94,0.12); color:#1B9047; }
+.hc-vchip.watch { background:rgba(245,158,11,0.14); color:#A8550D; }
+.hc-vchip.pending { background:rgba(36,27,18,0.07); color:var(--text-2); }
 .hc-axis { display:grid; grid-template-columns:repeat(6,1fr); margin-top:7px; padding:0 30px 0 68px; }
 .hc-axis span { font:400 9px/1 var(--font-sans); color:var(--text-dis); text-align:center; }
 .hc-quick { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
@@ -410,12 +418,15 @@ const grid = document.getElementById('horses-grid');
 
 /* ── New mono card (first card — design under review) ───── */
 function hcSpark(pts, tone, splitAt){
-  const good='#22C55E', watch='#F59E0B', W=300, H=20;
+  const good='#22C55E', watch='#F59E0B', grey='#C6BFB3', W=300, H=20;
   const xs = pts.map((_,i)=> 6 + i*((W-12)/(pts.length-1)));
   const ys = pts.map(v => 16 - ((v-62)/30)*12);
   const P = i => `${xs[i].toFixed(0)},${ys[i].toFixed(1)}`;
   let lines='', dots='';
-  if (tone === 'good') {
+  if (tone === 'pending') {
+    lines = `<polyline points="${xs.map((x,i)=>P(i)).join(' ')}" fill="none" stroke="${grey}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    dots = xs.map((x,i)=>`<circle cx="${x.toFixed(0)}" cy="${ys[i].toFixed(1)}" r="2.4" fill="${grey}"/>`).join('');
+  } else if (tone === 'good') {
     lines = `<polyline points="${xs.map((x,i)=>P(i)).join(' ')}" fill="none" stroke="${good}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
     dots = xs.map((x,i)=>`<circle cx="${x.toFixed(0)}" cy="${ys[i].toFixed(1)}" r="2.4" fill="${good}"/>`).join('');
   } else {
@@ -431,15 +442,24 @@ const BLESI = {
   initials:'Bl', name:'Blesi', meta:'Gelding · 6y · Icelandic', fav:true,
   photo:'../assets/photos/horse-white-riding.jpg',
   location:'Selfoss, Iceland', lastVideo:'2d ago',
-  summary:'Showed slight stride asymmetry this week. Hips and head stayed steady; flexibility worth a closer look.',
+  summary:'Stride drifted below its published limit this week. Hips, head and flexibility have no published range yet.',
   dates:['Mar 12','Mar 20','Mar 28','Apr 5','Apr 14','Apr 22'],
   metrics:[
     { k:'S', name:'Stride', val:68, tone:'watch', split:3, pts:[74,73,72,70,69,68] },
-    { k:'H', name:'Hips',   val:85, tone:'good',  split:6, pts:[84,85,85,86,85,85] },
-    { k:'D', name:'Head',   val:89, tone:'good',  split:6, pts:[88,89,89,90,89,89] },
-    { k:'F', name:'Flex',   val:68, tone:'watch', split:2, pts:[76,74,72,70,69,68] },
+    { k:'H', name:'Hips',   val:85, tone:'pending', split:6, pts:[84,85,85,86,85,85] },
+    { k:'D', name:'Head',   val:89, tone:'pending', split:6, pts:[88,89,89,90,89,89] },
+    { k:'F', name:'Flex',   val:68, tone:'pending', split:2, pts:[76,74,72,70,69,68] },
   ],
 };
+
+/* One verdict line per profile: the single ranged reading, then the rest as "not yet readable". */
+function hcVerdicts(h){
+  const stride = h.metrics.find(m => m.name === 'Stride');
+  if (!stride) return '';
+  const ok = stride.tone === 'good';
+  const pend = h.metrics.filter(m => m.tone === 'pending').length;
+  return `<div class="hc-verdicts"><span class="hc-vchip ${ok ? 'good' : 'watch'}">Stride ${ok ? 'within range' : 'watching'}</span>${pend ? `<span class="hc-vchip pending">${pend} not yet readable</span>` : ''}</div>`;
+}
 
 function renderHCard(h, gated){
   const card = document.createElement('div');
@@ -473,6 +493,7 @@ function renderHCard(h, gated){
     </div>
     <div class="hc-divider"></div>
     <div class="hc-summary">${h.summary}</div>
+    ${hcVerdicts(h)}
     ${gated ? '<div class="stride-data-gate">' : ''}
     <div class="hc-chart">
       ${rows}
@@ -504,13 +525,14 @@ function renderHCard(h, gated){
 }
 
 const HC_DATES = ['Mar 12','Mar 20','Mar 28','Apr 5','Apr 14','Apr 22'];
+/* Prose says only what a published range supports. Everything else is named, not judged. */
 const HC_SUMMARIES = {
-  thor:  'Consistent, even loading across all four limbs. Best month yet.',
-  bella: 'Free-walk range of motion up this week; cadence smooth and symmetric.',
-  rokkur:'Beat balance holding near competition level — watch left-fore push-off.',
-  luna:  'Approach symmetry solid; landing impact even on both forelimbs.',
-  storm: 'Recovery walks show a steady symmetry gain — loading normalising well.',
-  dagur: 'Groundwork foundation building; keep reinforcing rhythm each session.',
+  thor:  'Stride has held inside its published limit all month.',
+  bella: 'Stride steady inside its limit; the other three readings have no range yet.',
+  rokkur:'Stride sits close to its limit — worth watching over the next few sessions.',
+  luna:  'Stride inside its limit across recent sessions.',
+  storm: 'Stride is drifting toward its limit during recovery walks.',
+  dagur: 'Stride inside its limit; too few sessions yet for a trend.',
 };
 
 function seriesFrom(base, tone){
@@ -529,9 +551,9 @@ function horseToHCard(h){
     dates: HC_DATES,
     metrics: [
       { k:'S', name:'Stride', val:Math.max(60,s-8), tone:(s-8)<80?'watch':'good', split:3, pts:seriesFrom(Math.max(60,s-8), (s-8)<80?'watch':'good') },
-      { k:'H', name:'Hips',   val:Math.min(97,s-2), tone:'good', split:6, pts:seriesFrom(Math.min(97,s-2),'good') },
-      { k:'D', name:'Head',   val:Math.min(97,s+1), tone:'good', split:6, pts:seriesFrom(Math.min(97,s+1),'good') },
-      { k:'F', name:'Flex',   val:Math.max(60,s-6), tone:(s-6)<80?'watch':'good', split:2, pts:seriesFrom(Math.max(60,s-6), (s-6)<80?'watch':'good') },
+      { k:'H', name:'Hips',   val:Math.min(97,s-2), tone:'pending', split:6, pts:seriesFrom(Math.min(97,s-2),'good') },
+      { k:'D', name:'Head',   val:Math.min(97,s+1), tone:'pending', split:6, pts:seriesFrom(Math.min(97,s+1),'good') },
+      { k:'F', name:'Flex',   val:Math.max(60,s-6), tone:'pending', split:2, pts:seriesFrom(Math.max(60,s-6), (s-6)<80?'watch':'good') },
     ],
   };
 }

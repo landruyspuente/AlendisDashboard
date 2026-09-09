@@ -5,10 +5,10 @@
 (function () {
   var CSS = '\
 .al-toast-wrap{position:fixed;top:16px;right:16px;z-index:9999;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:360px}\
-.al-toast{pointer-events:auto;display:flex;gap:12px;align-items:flex-start;background:#0A0A0A;color:#fff;border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:14px 14px 14px 15px;box-shadow:0 16px 40px rgba(0,0,0,0.28);transform:translateX(120%);opacity:0;transition:transform 320ms cubic-bezier(.16,1,.3,1),opacity 320ms}\
+.al-toast{pointer-events:auto;display:flex;gap:12px;align-items:flex-start;background:#0A0A0A;color:#fff;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:14px 14px 14px 15px;box-shadow:0 16px 40px rgba(0,0,0,0.28);transform:translateX(120%);opacity:0;transition:transform 320ms cubic-bezier(.16,1,.3,1),opacity 320ms}\
 .al-toast.in{transform:none;opacity:1}\
 .al-toast.out{transform:translateX(120%);opacity:0}\
-.al-toast-ic{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center}\
+.al-toast-ic{width:30px;height:30px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center}\
 .al-toast-ic.info{background:rgba(154,87,53,0.16);color:#C78D66}\
 .al-toast-ic.success{background:rgba(34,197,94,0.16);color:#4ADE80}\
 .al-toast-ic.warn{background:rgba(245,158,11,0.16);color:#FBBF24}\

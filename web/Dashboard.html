@@ -108,7 +108,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
 
 /* ── Page header ────────────────────────────────────────── */
 .page-header { margin-bottom:22px; display:flex; align-items:flex-end; justify-content:space-between; gap:20px; }
-.page-header h1 { font:700 28px/1.15 var(--font-sans); letter-spacing:-0.7px; }
+.page-header h1 { font:700 32px/1.12 var(--font-sans); letter-spacing:-0.7px; }
 .page-header p { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:3px; }
 
 /* ── Hero action cards ──────────────────────────────────── */
@@ -235,7 +235,7 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 /* ── Scheduling calendar ────────────────────────────────── */
 .cal-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); padding:18px 20px; }
 .cal-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
-.cal-title { font:700 17px/1.1 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
+.cal-title { font:700 20px/1.15 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
 .cal-sub { font:400 12px/1.4 var(--font-sans); color:var(--text-3); margin-top:3px; }
 .cal-nav { display:flex; align-items:center; gap:6px; flex-shrink:0; }
 .cal-nav button { height:32px; min-width:32px; padding:0; border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); color:var(--text-2); cursor:pointer; display:flex; align-items:center; justify-content:center; transition:border-color 120ms, background 120ms; }
@@ -324,8 +324,8 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 
 /* ── My Profiles (Top 4) ─────────────────────────────────── */
 .myp-head { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:2px; }
-.myp-title { font:700 15px/1 var(--font-sans); color:var(--text-1); display:flex; align-items:center; gap:7px; }
-.myp-subtitle { font:400 12px/1.5 var(--font-sans); color:var(--text-3); margin:4px 0 12px; }
+.myp-title { font:700 20px/1.15 var(--font-sans); color:var(--text-1); display:flex; align-items:center; gap:7px; }
+.myp-subtitle { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin:4px 0 12px; }
 .myp-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:28px; }
 .myp-card { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); padding:14px; box-shadow:var(--shadow-sm); min-width:0; }
 .myp-card-head { display:flex; align-items:center; gap:9px; margin-bottom:8px; }
@@ -361,7 +361,7 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 /* ── Section header ─────────────────────────────────────── */
 .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
 .section-head-left { display:flex; align-items:center; gap:8px; }
-.section-head h2 { font:600 15px/1 var(--font-sans); color:var(--text-1); }
+.section-head h2 { font:600 20px/1.15 var(--font-sans); color:var(--text-1); }
 .section-action { font:500 12px/1 var(--font-sans); color:var(--info-600); cursor:pointer; background:none; border:none; padding:4px 0; }
 .section-action:hover { text-decoration:underline; }
 
@@ -455,6 +455,9 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 .rcs-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
 .rcs-dot.steady { background:var(--success-500,#22c55e); }
 .rcs-dot.watch { background:#F59E0B; }
+.rcs-glance-note { display:inline-flex; align-items:center; gap:5px; margin-top:8px; padding:3px 8px; border-radius:9999px; background:rgba(36,27,18,0.07); color:var(--text-2); font:600 10.5px/1.35 var(--font-sans); }
+.rcs-glance-note::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.stride-data-gate .rcs-glance-note { filter:blur(5px); pointer-events:none; user-select:none; }
 
 /* ── Blur gate (locked data) ─────────────────────────────── */
 .stride-data-gate { position:relative; }
@@ -485,8 +488,8 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 .attach-overlay.open { display:flex; }
 .attach-sheet { width:100%; max-width:420px; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:0 24px 60px rgba(0,0,0,0.28); overflow:hidden; }
 .attach-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:20px 22px 14px; }
-.attach-title { font:700 17px/1.2 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; }
-.attach-sub { font:400 13px/1.4 var(--font-sans); color:var(--text-3); margin-top:4px; }
+.attach-title { font:700 20px/1.2 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; }
+.attach-sub { font:400 14px/1.45 var(--font-sans); color:var(--text-3); margin-top:4px; }
 .attach-close { width:32px; height:32px; border-radius:50%; border:none; background:var(--bg); color:var(--text-3); cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 120ms; }
 .attach-close:hover { background:var(--border); color:var(--text-1); }
 .attach-list { max-height:340px; overflow:auto; padding:0 12px; }
@@ -532,8 +535,8 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 .subscribe-cta:hover { box-shadow:var(--shadow-sm); border-left-color:var(--info-600); }
 .subscribe-cta-tx { flex:1; min-width:240px; }
 .subscribe-cta-eyebrow { display:inline-flex; align-items:center; gap:6px; font:600 10px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; color:var(--info-600); margin-bottom:5px; }
-.subscribe-cta-title { font:700 17px/1.3 var(--font-sans); letter-spacing:-0.2px; color:var(--text-1); margin-bottom:3px; }
-.subscribe-cta-body { font:400 13px/1.55 var(--font-sans); color:var(--text-3); }
+.subscribe-cta-title { font:700 20px/1.25 var(--font-sans); letter-spacing:-0.2px; color:var(--text-1); margin-bottom:3px; }
+.subscribe-cta-body { font:400 14px/1.55 var(--font-sans); color:var(--text-3); }
 .subscribe-cta-btn { flex-shrink:0; display:inline-flex; align-items:center; gap:7px; padding:11px 20px; border-radius:var(--r-md); background:var(--info-500); color:#fff; font:600 13px/1 var(--font-sans); }
 
 .usage-widget { margin:0 0 10px; padding:12px; border-radius:var(--r-lg); background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); }
@@ -552,7 +555,7 @@ body.is-new:not(.is-first) .hero-guide { display:inline-flex; }
 
 /* ── VOD carousel ───────────────────────────────────────── */
 .vod-header { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-.vod-title-text { font:600 15px/1 var(--font-sans); color:var(--text-1); }
+.vod-title-text { font:600 20px/1.15 var(--font-sans); color:var(--text-1); }
 .vod-scroll { display:flex; gap:14px; overflow-x:auto; padding-bottom:6px; }
 .vod-scroll::-webkit-scrollbar { height:0; }
 .vod-card { flex-shrink:0; width:220px; cursor:pointer; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden; transition:transform 150ms, box-shadow 150ms; }
@@ -602,8 +605,8 @@ body.is-new .workspace-left .hero-cards { grid-template-columns:1fr; }
 .sample-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:18px 22px 16px; border-bottom:1px solid var(--border); }
 .sample-eyebrow { display:flex; align-items:center; gap:8px; font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3); }
 .sample-tag { padding:3px 7px; border-radius:8px; background:var(--bg); border:1px solid var(--border); color:var(--text-2); letter-spacing:0.6px; }
-.sample-title { font:700 19px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); margin-top:9px; }
-.sample-sub { font:400 13.5px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:520px; text-wrap:pretty; }
+.sample-title { font:700 20px/1.2 var(--font-sans); letter-spacing:-0.4px; color:var(--text-1); margin-top:9px; }
+.sample-sub { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; max-width:520px; text-wrap:pretty; }
 .sample-open { flex-shrink:0; display:flex; align-items:center; gap:7px; padding:10px 14px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); color:var(--text-1); font:600 12.5px/1 var(--font-sans); text-decoration:none; white-space:nowrap; }
 .sample-open:hover { border-color:var(--border-strong); background:var(--bg); }
 .sample-body { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:20px; padding:20px 22px; align-items:stretch; }
@@ -682,8 +685,8 @@ body.is-first .dir-bd, body.is-first .dir-a, body.is-first .dir-e { display:none
 .next-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); box-shadow:var(--shadow-sm); padding:20px 22px 22px; display:flex; flex-direction:column; }
 .next-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--info-600); }
 .next-card.gated .next-eyebrow { color:var(--text-3); }
-.next-title { font:700 18px/1.25 var(--font-sans); letter-spacing:-0.35px; color:var(--text-1); margin-top:9px; }
-.next-desc { font:400 13.5px/1.55 var(--font-sans); color:var(--text-3); margin-top:6px; text-wrap:pretty; }
+.next-title { font:700 20px/1.25 var(--font-sans); letter-spacing:-0.35px; color:var(--text-1); margin-top:9px; }
+.next-desc { font:400 14px/1.55 var(--font-sans); color:var(--text-3); margin-top:6px; text-wrap:pretty; }
 .next-body { flex:1; margin-top:14px; }
 .next-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .next-slot { border:1px solid var(--border); border-radius:var(--r-md); background:var(--bg); padding:12px 13px; }
@@ -756,7 +759,7 @@ body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner 
 .hero-tagline { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-bottom:14px; }
 /* Free-plan strip — docked to the top of the content */
 .free-banner { align-items:center; gap:11px; margin:-28px -28px 22px; padding:8px 28px; background:#EDF3E8; border-bottom:1px solid rgba(66,96,52,0.16); }
-.fb-logo { flex-shrink:0; width:18px; height:18px; background:#426034; -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; }
+.fb-logo { flex-shrink:0; width:18px; height:18px; background:#426034; -webkit-mask:url(../assets-pub/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets-pub/brand/icon-black.svg) center/contain no-repeat; }
 .fb-tx { font:400 13.5px/1.35 var(--font-sans); color:#426034; }
 .fb-tx b { font-weight:700; }
 .fb-x { flex-shrink:0; margin-left:auto; width:24px; height:24px; border:0; border-radius:8px; background:transparent; color:rgba(66,96,52,0.55); cursor:pointer; display:flex; align-items:center; justify-content:center; }
@@ -766,7 +769,7 @@ body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner 
 /* ── Phase 0 v5: the CTA card IS the page ─────────────────── */
 .hero-v5 { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:22px; align-items:stretch; margin-bottom:26px; min-height:min(432px, calc(60vh - var(--topbar-h) - 67px)); }
 .cta-card { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center; background:#FFFCF7; border:1px solid #E5DACA; border-radius:20px; padding:clamp(24px,3.2vh,42px) clamp(26px,3vw,46px); box-shadow:0 18px 44px -22px rgba(74,55,32,0.34); }
-.cta-card::before { content:''; position:absolute; top:60%; left:64%; transform:translate(-50%,-50%); width:min(60%,330px); aspect-ratio:1; opacity:0.028; background:#B3541E; -webkit-mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets/brand/icon-black.svg) center/contain no-repeat; pointer-events:none; }
+.cta-card::before { content:''; position:absolute; top:60%; left:64%; transform:translate(-50%,-50%); width:min(60%,330px); aspect-ratio:1; opacity:0.028; background:#B3541E; -webkit-mask:url(../assets-pub/brand/icon-black.svg) center/contain no-repeat; mask:url(../assets-pub/brand/icon-black.svg) center/contain no-repeat; pointer-events:none; }
 .cta-card > * { position:relative; z-index:1; }
 .cta-h { font:700 clamp(32px,3.1vw,44px)/1.06 var(--font-sans); letter-spacing:-1.1px; color:#241B12; margin-bottom:8px; text-wrap:pretty; }
 .cta-sub { font:400 clamp(15px,1.2vw,18px)/1.4 var(--font-sans); color:#5C5044; margin-bottom:14px; max-width:32ch; text-wrap:pretty; }
@@ -777,7 +780,7 @@ body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner 
 .hero-vid { position:relative; border-radius:20px; overflow:hidden; background:#08080A; box-shadow:0 18px 44px -22px rgba(74,55,32,0.34); }
 .hero-vid iframe { display:block; width:100%; height:100%; border:0; }
 .demo-col { display:flex; flex-direction:column; gap:10px; min-width:0; background:#FFFCF7; border:1px solid #E5DACA; border-radius:20px; padding:clamp(20px,2.4vh,30px) clamp(20px,2vw,30px); box-shadow:0 18px 44px -22px rgba(74,55,32,0.34); }
-.demo-col .hero-vid { flex:1; min-height:0; border-radius:14px; box-shadow:none; border:1px solid rgba(36,27,18,0.08); }
+.demo-col .hero-vid { flex:1; min-height:0; border-radius:var(--r-xl); box-shadow:none; border:1px solid rgba(36,27,18,0.08); }
 .demo-eyebrow { font:600 12.5px/1 var(--font-sans); letter-spacing:1.6px; text-transform:uppercase; color:#9A8C7C; }
 .demo-h { font:600 clamp(19px,1.68vw,24px)/1.3 var(--font-sans); letter-spacing:-0.3px; color:#241B12; margin-bottom:2px; text-wrap:pretty; }
 .demo-link { margin-top:auto; align-self:flex-start; display:inline-flex; align-items:center; gap:7px; padding:2px 0; font:600 13.5px/1 var(--font-sans); color:#241B12; text-decoration:none; border-bottom:1px solid rgba(36,27,18,0.2); }
@@ -825,8 +828,8 @@ body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner 
 .tut-modal.open { display:flex; }
 .tut-panel { background:var(--surface); border-radius:var(--r-2xl); box-shadow:var(--shadow-lg); max-width:min(1280px,95vw); width:100%; overflow:hidden; }
 .tut-panel-head { padding:20px 24px 14px; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
-.tut-panel-head h3 { font:700 19px/1.25 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
-.tut-panel-head p { font:400 13px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; }
+.tut-panel-head h3 { font:700 20px/1.25 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); }
+.tut-panel-head p { font:400 14px/1.5 var(--font-sans); color:var(--text-3); margin-top:5px; }
 .tut-close { flex-shrink:0; width:36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text-2); cursor:pointer; display:grid; place-items:center; }
 .tut-close:hover { background:var(--bg); }
 .tut-frame { position:relative; margin:0 20px; border-radius:var(--r-lg); overflow:hidden; background:#0A0A0A; aspect-ratio:16/9; max-height:calc(100vh - 210px); }
@@ -923,7 +926,7 @@ body.is-first .hero-v5, body.is-first .hero-tagline, body.is-first .free-banner 
   .topbar-search { display:none; }
   /* the brand is the identity here — ASK becomes a quiet icon button */
   .ai-btn { width:36px; height:36px; padding:0; justify-content:center; background:rgba(154,87,53,0.10); border:1px solid rgba(154,87,53,0.30); border-radius:var(--r-md); }
-  .ai-btn img { width:17px !important; height:17px !important; filter:none !important; background:#9A5735; -webkit-mask:url(../assets/brand/icon-white.svg) center/contain no-repeat; mask:url(../assets/brand/icon-white.svg) center/contain no-repeat; }
+  .ai-btn img { width:17px !important; height:17px !important; filter:none !important; background:#9A5735; -webkit-mask:url(../assets-pub/brand/icon-white.svg) center/contain no-repeat; mask:url(../assets-pub/brand/icon-white.svg) center/contain no-repeat; }
   .ai-btn-tx { display:none; }
   .help-btn { width:36px; height:36px; }
   .user-avatar { width:34px; height:34px; }
@@ -1052,7 +1055,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
 .mail-modal.open { display:flex; }
 .mail-panel { width:100%; max-width:720px; height:calc(100vh - 48px); background:var(--surface); border-radius:var(--r-2xl); box-shadow:var(--shadow-xl); display:flex; flex-direction:column; overflow:hidden; }
 .mail-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding:18px 22px 14px; border-bottom:1px solid var(--border); }
-.mail-head h3 { font:700 16px/1.25 var(--font-sans); color:var(--text-1); }
+.mail-head h3 { font:700 20px/1.25 var(--font-sans); color:var(--text-1); }
 .mail-head p { font:400 12.5px/1.45 var(--font-sans); color:var(--text-3); margin-top:4px; }
 .mail-body { flex:1; min-height:0; background:#F2F1EE; }
 .mail-body iframe { width:100%; height:100%; border:0; display:block; }
@@ -1097,6 +1100,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
 .seg button.active { background:var(--neutral-950); color:#fff; }
 .tweaks-hint { font:400 11px/1.4 var(--font-sans); color:var(--text-dis); margin-top:10px; }
 </style>
+<meta name="ext-resource-dependency" content="../assets-pub/photos/horse-white-riding.jpg" data-resource-id="photos/horse-white-riding.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/photos/horse-dressage-formal.jpg" data-resource-id="photos/horse-dressage-formal.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/photos/horse-dark-trot.jpg" data-resource-id="photos/horse-dark-trot.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/photos/horse-jumping-bay.jpg" data-resource-id="photos/horse-jumping-bay.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/photos/horse-warmup-bay.jpg" data-resource-id="photos/horse-warmup-bay.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/metrics/stride.png" data-resource-id="metrics/stride.png" /><meta name="ext-resource-dependency" content="../assets-pub/metrics/hips.png" data-resource-id="metrics/hips.png" /><meta name="ext-resource-dependency" content="../assets-pub/metrics/head.png" data-resource-id="metrics/head.png" /><meta name="ext-resource-dependency" content="../assets-pub/metrics/flexibility.png" data-resource-id="metrics/flexibility.png" /><meta name="ext-resource-dependency" content="../assets-pub/photos/horse-training-lead.jpg" data-resource-id="photos/horse-training-lead.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/photos/horse-center-bay.jpg" data-resource-id="photos/horse-center-bay.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/brand/icon-white.svg" data-resource-id="brand/icon-white.svg" /><script>window.A=function(p){return (window.__resources&&window.__resources[p])||('../assets-pub/'+p)};</script>
 </head>
 <body>
 <div class="shell">
@@ -1106,7 +1110,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
   <!-- ── SIDEBAR ───────────────────────────────────────── -->
   <aside class="sidebar">
     <div class="sidebar-logo" style="cursor:pointer" onclick="window.location='Dashboard.html'" title="Go to My Workspace">
-      <img src="../assets/brand/logo-white.svg" alt="Alendis"/>
+      <img src="../assets-pub/brand/logo-white.svg" alt="Alendis"/>
     </div>
     <div style="position:relative;">
     <button class="sidebar-new-btn" id="new-btn" onclick="toggleNewMenu()">
@@ -1116,7 +1120,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
     </button>
     <div class="new-dropdown" id="new-dropdown">
       <a class="new-dropdown-item" href="AddHorse.html">
-        <img src="../assets/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/>
+        <img src="../assets-pub/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/>
         Create profile
       </a>
       <a class="new-dropdown-item" href="Upload.html">
@@ -1141,7 +1145,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
       <svg class="nav-arrow" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
     </a>
     <a class="nav-item" href="Horses.html">
-      <img src="../assets/brand/horse-head.svg" style="width:16px;height:16px;object-fit:contain;opacity:0.8;" alt=""/>
+      <img src="../assets-pub/brand/horse-head.svg" style="width:16px;height:16px;object-fit:contain;opacity:0.8;" alt=""/>
       My Profiles
       <svg class="nav-arrow" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
     </a>
@@ -1191,7 +1195,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
   <main class="main">
     <header class="topbar">
       <button class="mob-burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <a class="topbar-brand" href="Dashboard.html" aria-label="Alendis"><img src="../assets/brand/logo-black.svg" alt="Alendis"/></a>
+      <a class="topbar-brand" href="Dashboard.html" aria-label="Alendis"><img src="../assets-pub/brand/logo-black.svg" alt="Alendis"/></a>
       <span class="topbar-title old-only" hidden>My Workspace</span>
       <div class="topbar-spacer"></div>
       <div class="topbar-search">
@@ -1199,7 +1203,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
         Search profiles, videos, events…
       </div>
       <button class="ai-btn" onclick="openAIChat()">
-        <img src="../assets/brand/icon-white.svg" style="width:18px;height:18px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
+        <img src="../assets-pub/brand/icon-white.svg" style="width:18px;height:18px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
         <span class="ai-btn-tx">ASK · Alendis AI</span>
       </button>
       <button class="help-btn" id="help-btn" onclick="openGuide()" aria-label="How Alendis works" title="How Alendis works">?</button>
@@ -1281,7 +1285,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
         <!-- New Horse — light -->
         <div class="hero-card light" onclick="window.location='AddHorse.html'" style="cursor:pointer;">
           <div class="hero-icon" style="background:var(--bg);">
-            <img src="../assets/brand/horse-head.svg" style="width:34px;height:34px;object-fit:contain;filter:brightness(0);" alt="Horse"/>
+            <img src="../assets-pub/brand/horse-head.svg" style="width:34px;height:34px;object-fit:contain;filter:brightness(0);" alt="Horse"/>
           </div>
           <div class="hero-card-text">
             <div class="hero-card-title">Create profile</div>
@@ -1307,7 +1311,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
           <div class="insight-tile-dots" id="attn-dots" onclick="event.stopPropagation();"></div>
         </div>
         <a class="insight-tile" href="#" onclick="openGuide();return false;">
-          <div class="tut-thumb"><img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/><span class="tut-play"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
+          <div class="tut-thumb"><img src="../assets-pub/tutorial-poster-z.jpg" alt="Frame from the tutorial: starting an AI analysis"/><span class="tut-play"><svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
           <div class="insight-tile-tx">
             <div class="insight-tile-label">How it works</div>
             <div class="insight-tile-body"><strong>From phone video to movement score</strong></div>
@@ -1432,30 +1436,30 @@ body.is-new .usage-widget.old-only { display:none !important; }
         </div>
         <div class="res-body">
           <a class="res-frame" href="VideoAnalysis.html">
-            <img src="../assets/photos/horse-side-brown.jpg" alt="Your first analysed session"/>
+            <img src="../assets-pub/photos/horse-side-brown.jpg" alt="Your first analysed session"/>
             <span class="res-frame-cap">Your session &middot; 24s &middot; side-on pass<span>141 strides tracked &middot; 18 keypoints per frame</span></span>
           </a>
           <div class="res-right">
             <div class="res-metrics">
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/stride.png" alt=""/><div class="sample-metric-name">Stride symmetry</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/stride.png" alt=""/><div class="sample-metric-name">Stride symmetry</div></div>
                 <div class="sample-metric-val">92.8<i>%</i></div>
               </div>
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/flexibility.png" alt=""/><div class="sample-metric-name">Beat balance</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/flexibility.png" alt=""/><div class="sample-metric-name">Beat balance</div></div>
                 <div class="sample-metric-val">89.4<i>%</i></div>
               </div>
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/head.png" alt=""/><div class="sample-metric-name">Head symmetry</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/head.png" alt=""/><div class="sample-metric-name">Head symmetry</div></div>
                 <div class="sample-metric-val">0.71<i>SI</i></div>
               </div>
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/hips.png" alt=""/><div class="sample-metric-name">Pelvis symmetry</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/hips.png" alt=""/><div class="sample-metric-name">Pelvis symmetry</div></div>
                 <div class="sample-metric-val">0.86<i>SI</i></div>
               </div>
             </div>
             <div class="res-insight">
-              <div class="res-insight-ic"><img src="../assets/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/></div>
+              <div class="res-insight-ic"><img src="../assets-pub/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/></div>
               <div class="res-insight-tx">Symmetry is <b>within normal range</b> on both diagonals. One session can't tell you about change — film again in about a week and Alendis will compare the two.</div>
             </div>
           </div>
@@ -1511,31 +1515,31 @@ body.is-new .usage-widget.old-only { display:none !important; }
         </div>
         <div class="sample-body">
           <a class="sample-frame" href="VideoAnalysis.html">
-            <img src="../assets/photos/horse-dark-trot.jpg" alt="Sample analysed session: horse at tölt, side-on"/>
+            <img src="../assets-pub/photos/horse-dark-trot.jpg" alt="Sample analysed session: horse at tölt, side-on"/>
             <span class="sample-frame-badge"><i class="sample-frame-dot"></i>Analysed</span>
             <span class="sample-frame-cap">T&ouml;lt &middot; 22s &middot; side-on pass<span>134 strides tracked &middot; 18 keypoints per frame</span></span>
           </a>
           <div class="sample-right">
             <div class="sample-metrics">
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/stride.png" alt=""/><div class="sample-metric-name">Stride symmetry</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/stride.png" alt=""/><div class="sample-metric-name">Stride symmetry</div></div>
                 <div class="sample-metric-val">94.2<i>%</i></div>
               </div>
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/flexibility.png" alt=""/><div class="sample-metric-name">Beat balance</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/flexibility.png" alt=""/><div class="sample-metric-name">Beat balance</div></div>
                 <div class="sample-metric-val">91.5<i>%</i></div>
               </div>
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/head.png" alt=""/><div class="sample-metric-name">Head symmetry</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/head.png" alt=""/><div class="sample-metric-name">Head symmetry</div></div>
                 <div class="sample-metric-val">0.74<i>SI</i></div>
               </div>
               <div class="sample-metric">
-                <div class="sample-metric-top"><img src="../assets/metrics/hips.png" alt=""/><div class="sample-metric-name">Pelvis symmetry</div></div>
+                <div class="sample-metric-top"><img src="../assets-pub/metrics/hips.png" alt=""/><div class="sample-metric-name">Pelvis symmetry</div></div>
                 <div class="sample-metric-val">0.89<i>SI</i></div>
               </div>
             </div>
             <div class="sample-insight">
-              <div class="sample-insight-ic"><img src="../assets/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/></div>
+              <div class="sample-insight-ic"><img src="../assets-pub/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/></div>
               <div class="sample-insight-tx">Beat balance is <b>strong</b> and stride duration is even side to side. The left hind carries slightly less load through push-off &mdash; worth watching over the next few sessions rather than acting on today.</div>
             </div>
           </div>
@@ -1550,31 +1554,31 @@ body.is-new .usage-widget.old-only { display:none !important; }
       <div class="horse-filters old-only" style="display:none;">
         <div class="horse-chip active">All</div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-white-riding.jpg" alt="Thor"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-white-riding.jpg" alt="Thor"/>
           Thor
         </div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-dressage-formal.jpg" alt="Bella"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-dressage-formal.jpg" alt="Bella"/>
           Bella
         </div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-dark-trot.jpg" alt="Rökkur"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-dark-trot.jpg" alt="Rökkur"/>
           Rökkur
         </div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-jumping-bay.jpg" alt="Luna"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-jumping-bay.jpg" alt="Luna"/>
           Luna
         </div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-warmup-bay.jpg" alt="Stormur"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-warmup-bay.jpg" alt="Stormur"/>
           Stormur
         </div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-training-lead.jpg" alt="Dagur"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-training-lead.jpg" alt="Dagur"/>
           Dagur
         </div>
         <div class="horse-chip">
-          <img class="horse-chip-photo" src="../assets/photos/horse-center-bay.jpg" alt="Breki"/>
+          <img class="horse-chip-photo" src="../assets-pub/photos/horse-center-bay.jpg" alt="Breki"/>
           Breki
         </div>
       </div>
@@ -1582,7 +1586,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
       <!-- ── AI Insight ─────────────────────────────────── -->
       <div class="ai-insight old-only" style="display:none;">
         <div class="ai-insight-icon">
-          <img src="../assets/brand/icon-white.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
+          <img src="../assets-pub/brand/icon-white.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1);" alt="Alendis AI"/>
         </div>
         <div class="ai-insight-tx">
           <div class="ai-insight-label" id="ai-insight-label">AI Insight · Your Herd</div>
@@ -1594,7 +1598,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
 
       <!-- ── My Profiles (Top 4) ────────────────────────── -->
       <div class="myp-head old-only">
-        <div class="myp-title"><img src="../assets/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0);" alt=""/>My Profiles</div>
+        <div class="myp-title"><img src="../assets-pub/brand/horse-head.svg" style="width:15px;height:15px;object-fit:contain;filter:brightness(0);" alt=""/>My Profiles</div>
         <a class="section-action" href="Horses.html">All profiles &rarr;</a>
       </div>
       <div class="myp-subtitle old-only">Top 4 &middot; starred first, then most recent</div>
@@ -1673,7 +1677,7 @@ body.is-new .usage-widget.old-only { display:none !important; }
           <span style="font:600 10px/1 var(--font-sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--text-dis);">Movement Health Analysis</span>
         </div>
         <div style="padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Movement Symmetry Analysis</span>
+          <span style="font:700 20px/1.15 var(--font-sans);color:var(--text-1);">Movement Symmetry Analysis</span>
           <a class="pro-only" href="VideoAnalysis.html" style="font:600 12px/1 var(--font-sans);color:var(--info-600);text-decoration:none;">See full data →</a>
           <a class="fm-only" href="Subscription.html" style="font:600 12px/1 var(--font-sans);color:var(--pro-500);text-decoration:none;display:flex;align-items:center;gap:5px;"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>Unlock exact measurements →</a>
         </div>
@@ -1763,10 +1767,10 @@ body.is-new .usage-widget.old-only { display:none !important; }
 <script>
 /* ── Data ───────────────────────────────────────────────── */
 const VIDEOS = [
-  { title:'Morning Session', horse:'Thor', gait:'Tölt',     sym:96.8, date:'Apr 18, 2026', dur:'2:34', profileDays:'2w ago', photo:'../assets/photos/horse-white-riding.jpg',     hphoto:'../assets/photos/horse-white-riding.jpg', metrics:{stride:'steady',hips:'steady',head:'steady',flex:'watch'} },
-  { title:'Dressage Practice',   horse:'Bella',gait:'Dressage', sym:94.2, date:'Apr 17, 2026', dur:'3:12', profileDays:'3w ago', photo:'../assets/photos/horse-dressage-formal.jpg',  hphoto:'../assets/photos/horse-dressage-formal.jpg', metrics:{stride:'steady',hips:'steady',head:'steady',flex:'steady'}, attachedHorse:'Bella' },
-  { title:'Competition Prep', horse:'Rökkur',gait:'Tölt',    sym:91.5, date:'Apr 15, 2026', dur:'4:05', profileDays:'3w ago', photo:'../assets/photos/horse-dark-trot.jpg',        hphoto:'../assets/photos/horse-dark-trot.jpg', metrics:{stride:'watch',hips:'steady',head:'steady',flex:'watch'} },
-  { title:'Jumping Course',        horse:'Luna', gait:'Jumping',  sym:88.3, date:'Apr 14, 2026', dur:'2:01', profileDays:'4w ago', photo:'../assets/photos/horse-jumping-bay.jpg',      hphoto:'../assets/photos/horse-jumping-bay.jpg', metrics:{stride:'watch',hips:'steady',head:'watch',flex:'watch'}, attachedHorse:'Luna' },
+  { title:'Morning Session', horse:'Thor', gait:'Tölt',     sym:96.8, date:'Apr 18, 2026', dur:'2:34', profileDays:'2w ago', photo:window.A('photos/horse-white-riding.jpg'),     hphoto:window.A('photos/horse-white-riding.jpg'), metrics:{stride:'steady',hips:'steady',head:'steady',flex:'watch'} },
+  { title:'Dressage Practice',   horse:'Bella',gait:'Dressage', sym:94.2, date:'Apr 17, 2026', dur:'3:12', profileDays:'3w ago', photo:window.A('photos/horse-dressage-formal.jpg'),  hphoto:window.A('photos/horse-dressage-formal.jpg'), metrics:{stride:'steady',hips:'steady',head:'steady',flex:'steady'}, attachedHorse:'Bella' },
+  { title:'Competition Prep', horse:'Rökkur',gait:'Tölt',    sym:91.5, date:'Apr 15, 2026', dur:'4:05', profileDays:'3w ago', photo:window.A('photos/horse-dark-trot.jpg'),        hphoto:window.A('photos/horse-dark-trot.jpg'), metrics:{stride:'watch',hips:'steady',head:'steady',flex:'watch'} },
+  { title:'Jumping Course',        horse:'Luna', gait:'Jumping',  sym:88.3, date:'Apr 14, 2026', dur:'2:01', profileDays:'4w ago', photo:window.A('photos/horse-jumping-bay.jpg'),      hphoto:window.A('photos/horse-jumping-bay.jpg'), metrics:{stride:'watch',hips:'steady',head:'watch',flex:'watch'}, attachedHorse:'Luna' },
 ];
 
 const HEALTH = [
@@ -1792,19 +1796,19 @@ const PERF = [
 ];
 
 const VOD = [
-  { title:'MDU 2026 // Pace // 17 June',    date:'4/16/2026', cover:'../assets/photos/horse-warmup-bay.jpg',    live:true  },
-  { title:'VD 2026 // T1 & Pace // 14 Apr', date:'4/13/2026', cover:'../assets/photos/horse-dark-trot.jpg',    live:false },
-  { title:'MDU 2026 // 12 April // T1',     date:'4/12/2026', cover:'../assets/photos/horse-dressage-formal.jpg', live:false },
-  { title:'MDU 2026 / F1 / 01 March',       date:'3/1/2026',  cover:'../assets/photos/horse-jumping-bay.jpg',  live:false },
+  { title:'MDU 2026 // Pace // 17 June',    date:'4/16/2026', cover:window.A('photos/horse-warmup-bay.jpg'),    live:true  },
+  { title:'VD 2026 // T1 & Pace // 14 Apr', date:'4/13/2026', cover:window.A('photos/horse-dark-trot.jpg'),    live:false },
+  { title:'MDU 2026 // 12 April // T1',     date:'4/12/2026', cover:window.A('photos/horse-dressage-formal.jpg'), live:false },
+  { title:'MDU 2026 / F1 / 01 March',       date:'3/1/2026',  cover:window.A('photos/horse-jumping-bay.jpg'),  live:false },
 ];
 
 /* ── Render Video Overview Status ───────────────────────── */
 const vList = document.getElementById('video-list');
 const METRIC_ICONS = {
-  stride: { src:'../assets/metrics/stride.png',      name:'Stride' },
-  hips:   { src:'../assets/metrics/hips.png',        name:'Hips' },
-  head:   { src:'../assets/metrics/head.png',        name:'Head' },
-  flex:   { src:'../assets/metrics/flexibility.png', name:'Flex' },
+  stride: { src:window.A('metrics/stride.png'),      name:'Stride' },
+  hips:   { src:window.A('metrics/hips.png'),        name:'Hips' },
+  head:   { src:window.A('metrics/head.png'),        name:'Head' },
+  flex:   { src:window.A('metrics/flexibility.png'), name:'Flex' },
 };
 VIDEOS.forEach((v, idx) => {
   const el = document.createElement('div');
@@ -1852,7 +1856,7 @@ VIDEOS.forEach((v, idx) => {
 /* ── Attention tile carousel (stride week-over-week) ─────── */
 const ATTENTION_HORSES = [
   { name:'Blesi', note:'stride shift this week', last:74, now:79 },
-  { name:'Reykur', note:'stride & hips shift', last:88, now:91 },
+  { name:'Reykur', note:'stride shift', last:88, now:91 },
   { name:'Solkraft', note:'steady stride trend', last:94, now:96 },
 ];
 (function(){
@@ -1893,10 +1897,10 @@ const ATTENTION_HORSES = [
 
 /* ── Render My Profiles (Top 4) ──────────────────────────── */
 const MY_PROFILES = [
-  { name:'Blesi', initials:'Bl', starred:true, time:'2d ago', photo:'../assets/photos/horse-jumping-bay.jpg', summary:'Showed slight stride asymmetry this week. Hips and head stayed steady; flexibility is worth a closer look.' },
-  { name:'Perla fra Akureyri', initials:'Pe', starred:true, time:'1w ago', photo:'../assets/photos/horse-dressage-formal.jpg', summary:'Steady across all four \u2014 stride, hips, head and flexibility all in baseline.' },
-  { name:'Reykur', initials:'Re', starred:false, time:'3d ago', photo:'../assets/photos/horse-dark-trot.jpg', summary:'Showing some shift in stride and hips; head and flexibility look fine.' },
-  { name:'Solkraft', initials:'So', starred:false, time:'5d ago', photo:'../assets/photos/horse-white-riding.jpg', summary:'Steady on stride and hips; head carriage worth a quick look on the next session.' },
+  { name:'Blesi', initials:'Bl', starred:true, time:'2d ago', photo:window.A('photos/horse-jumping-bay.jpg'), summary:'Stride drifted below its published limit this week.' },
+  { name:'Perla fra Akureyri', initials:'Pe', starred:true, time:'1w ago', photo:window.A('photos/horse-dressage-formal.jpg'), summary:'Stride has held inside its published limit all week.' },
+  { name:'Reykur', initials:'Re', starred:false, time:'3d ago', photo:window.A('photos/horse-dark-trot.jpg'), summary:'Stride sits close to its limit \u2014 worth watching next session.' },
+  { name:'Solkraft', initials:'So', starred:false, time:'5d ago', photo:window.A('photos/horse-white-riding.jpg'), summary:'Stride steady inside its limit across recent sessions.' },
 ];
 const mypGrid = document.getElementById('myp-grid');
 MY_PROFILES.forEach(p => {
@@ -1920,11 +1924,11 @@ MY_PROFILES.forEach(p => {
 
 /* ── Render Recently Created Segments ────────────────────── */
 const SEGMENTS = [
-  { name:'Solkraft', gait:'Trot', status:'analyzed', photo:'../assets/photos/horse-white-riding.jpg', metrics:{stride:'steady',hips:'steady',head:'watch',flex:'steady'}, values:{stride:'96%',hips:'94%',head:'81%',flex:'92%'} },
-  { name:'Perla', gait:'Walk', status:'processing', photo:'../assets/photos/horse-dressage-formal.jpg' },
-  { name:'Blesi', gait:'Canter', status:'analyzed', photo:'../assets/photos/horse-jumping-bay.jpg', metrics:{stride:'watch',hips:'steady',head:'steady',flex:'watch'}, values:{stride:'79%',hips:'93%',head:'90%',flex:'77%'} },
-  { name:'Ryta', gait:'T\u00f6lt', status:'analyzed', photo:'../assets/photos/horse-dark-trot.jpg', metrics:{stride:'steady',hips:'watch',head:'steady',flex:'steady'}, values:{stride:'95%',hips:'80%',head:'91%',flex:'93%'} },
-  { name:'Vinur', gait:'Pace', status:'processing', photo:'../assets/photos/horse-training-lead.jpg' },
+  { name:'Solkraft', gait:'Trot', status:'analyzed', photo:window.A('photos/horse-white-riding.jpg'), metrics:{stride:'steady',hips:'steady',head:'watch',flex:'steady'}, values:{stride:'96%',hips:'94%',head:'81%',flex:'92%'} },
+  { name:'Perla', gait:'Walk', status:'processing', photo:window.A('photos/horse-dressage-formal.jpg') },
+  { name:'Blesi', gait:'Canter', status:'analyzed', photo:window.A('photos/horse-jumping-bay.jpg'), metrics:{stride:'watch',hips:'steady',head:'steady',flex:'watch'}, values:{stride:'79%',hips:'93%',head:'90%',flex:'77%'} },
+  { name:'Ryta', gait:'T\u00f6lt', status:'analyzed', photo:window.A('photos/horse-dark-trot.jpg'), metrics:{stride:'steady',hips:'watch',head:'steady',flex:'steady'}, values:{stride:'95%',hips:'80%',head:'91%',flex:'93%'} },
+  { name:'Vinur', gait:'Pace', status:'processing', photo:window.A('photos/horse-training-lead.jpg') },
 ];
 const segList = document.getElementById('segments-list');
 const METRIC_ABBR = { stride:'Stride', hips:'Hips', head:'Head', flex:'Flex' };
@@ -1939,7 +1943,9 @@ SEGMENTS.forEach((s, idx) => {
   const glanceHtml = isProcessing
     ? `<div class="rcs-glance-pending">At a glance &middot; pending</div>`
     : (() => {
-        const glanceGrid = `<div class="rcs-glance-grid">${['stride','hips','head','flex'].map(k => `<div class="rcs-glance-item"><span class="rcs-dot ${s.metrics[k]}"></span>${METRIC_ABBR[k]}: <span class="val ${s.metrics[k]}">${s.values[k]}</span></div>`).join('')}</div>`;
+        /* Only Stride has a published limit today, so only Stride gets a verdict.
+           The other three name themselves and stay grey — same rule as the analysis panel. */
+        const glanceGrid = `<div class="rcs-glance-grid"><div class="rcs-glance-item"><span class="rcs-dot ${s.metrics.stride}"></span>Stride: <span class="val ${s.metrics.stride}">${s.values.stride}</span></div></div><div class="rcs-glance-note">3 not yet readable</div>`;
         return idx > 0
           ? `<div class="stride-data-gate rcs-glance-gate">${glanceGrid}<div class="stride-data-gate-overlay"><a class="stride-unlock-btn" href="Subscription.html" onclick="event.stopPropagation();"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>Unlock full analysis</a></div></div>`
           : glanceGrid;
@@ -1957,13 +1963,13 @@ SEGMENTS.forEach((s, idx) => {
 
 /* ── Attach-to-profile selector ─────────────────────────── */
 const ATTACH_HORSES = [
-  { name:'Thor',    photo:'../assets/photos/horse-white-riding.jpg' },
-  { name:'Bella',   photo:'../assets/photos/horse-dressage-formal.jpg' },
-  { name:'Rökkur',  photo:'../assets/photos/horse-dark-trot.jpg' },
-  { name:'Luna',    photo:'../assets/photos/horse-jumping-bay.jpg' },
-  { name:'Stormur', photo:'../assets/photos/horse-warmup-bay.jpg' },
-  { name:'Dagur',   photo:'../assets/photos/horse-training-lead.jpg' },
-  { name:'Breki',   photo:'../assets/photos/horse-center-bay.jpg' },
+  { name:'Thor',    photo:window.A('photos/horse-white-riding.jpg') },
+  { name:'Bella',   photo:window.A('photos/horse-dressage-formal.jpg') },
+  { name:'Rökkur',  photo:window.A('photos/horse-dark-trot.jpg') },
+  { name:'Luna',    photo:window.A('photos/horse-jumping-bay.jpg') },
+  { name:'Stormur', photo:window.A('photos/horse-warmup-bay.jpg') },
+  { name:'Dagur',   photo:window.A('photos/horse-training-lead.jpg') },
+  { name:'Breki',   photo:window.A('photos/horse-center-bay.jpg') },
 ];
 (function(){
   const list = document.getElementById('attach-list');
@@ -2077,7 +2083,7 @@ document.querySelectorAll('.horse-chip').forEach(chip => {
 <div class="ai-panel" id="ai-panel">
   <div class="ai-panel-head">
     <div class="ai-panel-avatar">
-      <img src="../assets/brand/icon-white.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1);" alt="AI"/>
+      <img src="../assets-pub/brand/icon-white.svg" style="width:22px;height:22px;object-fit:contain;filter:brightness(0) invert(1);" alt="AI"/>
     </div>
     <div>
       <div class="ai-panel-name">Alendis AI</div>
@@ -2090,7 +2096,7 @@ document.querySelectorAll('.horse-chip').forEach(chip => {
   <div class="ai-msgs" id="ai-msgs">
     <div class="ai-empty" id="ai-empty">
       <div class="ai-empty-av">
-        <img src="../assets/brand/icon-white.svg" style="width:40px;height:40px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/>
+        <img src="../assets-pub/brand/icon-white.svg" style="width:40px;height:40px;object-fit:contain;filter:brightness(0) invert(1);" alt=""/>
       </div>
       <h2>Hello! 👋</h2>
       <p>Ask me anything about horses, gaits, biomechanics, training, and equestrian topics!</p>
@@ -2147,10 +2153,10 @@ function aiRender() {
     convo.style.display = 'block';
     convo.innerHTML = aiMessages.map(m => `
       <div class="ai-msg-row ${m.role === 'user' ? 'user' : ''}">
-        ${m.role === 'assistant' ? '<div class="ai-msg-av"><img src="../assets/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;" alt=""/></div>' : ''}
+        ${m.role === 'assistant' ? '<div class="ai-msg-av"><img src=window.A("brand/icon-white.svg") style="width:16px;height:16px;object-fit:contain;" alt=""/></div>' : ''}
         <div class="ai-bubble ${m.role === 'user' ? 'user' : 'bot'}">${m.content.replace(/\n/g,'<br>')}</div>
       </div>`).join('') +
-      (aiLoading ? '<div class="ai-msg-row"><div class="ai-msg-av"><img src="../assets/brand/icon-white.svg" style="width:16px;height:16px;object-fit:contain;" alt=""/></div><div class="ai-typing"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div></div>' : '');
+      (aiLoading ? '<div class="ai-msg-row"><div class="ai-msg-av"><img src=window.A("brand/icon-white.svg") style="width:16px;height:16px;object-fit:contain;" alt=""/></div><div class="ai-typing"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div></div>' : '');
     const msgs = document.getElementById('ai-msgs');
     msgs.scrollTop = msgs.scrollHeight;
   }
@@ -2508,10 +2514,10 @@ try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch
       </div>
     </div>
     <div class="tut-frame">
-      <img src="../assets/tutorial-poster-z.png" alt="Frame from the tutorial: starting an AI analysis"/>
+      <img src="../assets-pub/tutorial-poster-z.jpg" alt="Frame from the tutorial: starting an AI analysis"/>
       <div class="tut-frame-play"><span><svg width="20" height="20" fill="#111" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></div>
       <div class="tut-end" id="tut-end">
-        <img class="tut-end-logo" src="../assets/brand/icon-white.svg" width="44" height="44" alt="Alendis"/>
+        <img class="tut-end-logo" src="../assets-pub/brand/icon-white.svg" width="44" height="44" alt="Alendis"/>
         <div class="tut-end-eyebrow">That's the whole flow</div>
         <div class="tut-end-title">Try it for free</div>
         <div class="tut-end-sub">Your first two analyses are included — nothing to pay to see your first result.</div>
@@ -2593,5 +2599,6 @@ try { window.parent.postMessage({ type: '__edit_mode_available' }, '*'); } catch
 <script src="freemium-bar.js"></script>
 <script src="plan-toggle.js"></script>
 <script src="state-toggle.js"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" data-bg-color="#F7F1E7"><rect width="240" height="240" fill="#F7F1E7"/><circle cx="120" cy="120" r="46" fill="none" stroke="#9A5735" stroke-width="8"/><path d="M120 84v36l26 15" fill="none" stroke="#9A5735" stroke-width="8" stroke-linecap="round"/></svg></template>
 </body>
 </html>

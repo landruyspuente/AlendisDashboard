@@ -76,7 +76,8 @@ img.cursor{position:absolute;z-index:6;height:54px;width:auto;object-fit:contain
 .endcard .ebtn.out:hover{border-color:#fff;background:rgba(45,45,52,.55)}
 .endcard.show .einner{animation:fadeup .55s var(--ease)}
 .head{padding-right:44px}
-</style></head>
+</style><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-01_dashboard.jpg" data-resource-id="tut/SS-01_dashboard.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-02_uploader-empty.jpg" data-resource-id="tut/SS-02_uploader-empty.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-03_uploader-filled.jpg" data-resource-id="tut/SS-03_uploader-filled.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-04_ai-analyzing.jpg" data-resource-id="tut/SS-04_ai-analyzing.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-05_analyzed-library.jpg" data-resource-id="tut/SS-05_analyzed-library.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-06_results-readiness.jpg" data-resource-id="tut/SS-06_results-readiness.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-07_movement-symmetry.jpg" data-resource-id="tut/SS-07_movement-symmetry.jpg" /><meta name="ext-resource-dependency" content="../assets-pub/tutorial/SS-08_performance-stride.jpg" data-resource-id="tut/SS-08_performance-stride.jpg" /><script>window.A_TUT={get:function(f){return (window.__resources&&window.__resources['tut/'+f])||('../assets-pub/tutorial/'+f)}};</script>
+</head>
 <body>
 <div class="wrap">
   <div class="head">
@@ -157,7 +158,7 @@ function render(){
   }
   endcard.style.display='none'; img.style.opacity='1';
   badge.style.display=''; timeEl.style.display=''; if(hintEl) hintEl.style.display='';
-  img.src='../assets/tutorial/'+s.img;
+  img.src=window.A_TUT.get(s.img);
   badge.textContent=s.step.includes('AI')?'3 / 4':(s.step.includes('1')?'1 / 4':s.step.includes('2')?'2 / 4':'4 / 4');
   badge.className='badge '+(s.accent==='ai'?'ai':s.accent==='ok'?'ok':'');
   timeEl.textContent=s.t;
@@ -216,4 +217,5 @@ document.getElementById('eupload').addEventListener('click',function(e){e.stopPr
 document.getElementById('ereplay2').addEventListener('click',function(e){e.stopPropagation();go(0);});
 render();
 </script>
+<template id="__bundler_thumbnail" data-bg-color="#0b0b0d"><svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="240" fill="#0b0b0d"/><rect x="60" y="72" width="120" height="80" rx="9" fill="none" stroke="#C98A5E" stroke-width="9"/><circle cx="98" cy="176" r="8" fill="#C98A5E"/><circle cx="120" cy="176" r="8" fill="#6b5a49"/><circle cx="142" cy="176" r="8" fill="#6b5a49"/></svg></template>
 </body></html>

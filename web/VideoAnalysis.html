@@ -17,7 +17,7 @@ a:hover { color:var(--info-500,#9A5735); }
   --text-1:#1D1915; --text-2:#625D57; --text-3:#7A7469; --text-dis:#A39C91;
   --info-500:#9A5735; --info-600:#8A4B25; --info-400-dk:#C78D66;
   --success-500:#22C55E; --success-700:#1B9047; --success-50:#F0FDF4;
-  --warning-500:#F59E0B; --warning-50:#FFFBF0;
+  --warning-500:#A79E90; --warning-50:#FFFBF0;
   --danger-500:#EF4444;
   --ai-500:#9A5735; --ai-50:#FDF8F3;
   --pro-500:#9A5735; --pro-400:#A76340; --pro-50:#FDF8F3;
@@ -89,16 +89,6 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .video-area video,
 .video-area img.video-placeholder { width:100%; height:100%; object-fit:cover; display:block; }
 
-/* Analysis coverage badge */
-.analysis-badge {
-  position:absolute; top:14px; left:14px;
-  background:rgba(34,197,94,0.9); backdrop-filter:blur(4px);
-  border-radius:9999px; padding:5px 12px;
-  font:600 12px/1 var(--font-sans); color:#fff;
-  display:flex; align-items:center; gap:6px;
-}
-
-/* Video controls */
 .video-controls {
   position:absolute; bottom:0; left:0; right:0;
   background:linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
@@ -113,6 +103,31 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .vc-bar-thumb { position:absolute; top:50%; left:0%; transform:translate(-50%,-50%); width:10px; height:10px; border-radius:50%; background:#fff; }
 .vc-speed { font:600 11px/1 var(--font-sans); color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.1); border-radius:var(--r-sm); padding:4px 7px; border:none; cursor:pointer; flex-shrink:0; }
 .vc-full { background:none; border:none; color:rgba(255,255,255,0.7); cursor:pointer; display:flex; align-items:center; flex-shrink:0; }
+
+/* Clip identity — name, date and the two things you do to a clip */
+.vbar { display:flex; align-items:flex-start; justify-content:space-between; gap:12px 16px; flex-wrap:wrap; padding:13px 14px 12px; background:#000; flex-shrink:0; }
+.vtitle { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.vtitle-row { display:flex; align-items:center; gap:7px; }
+.vtitle-row b { font:700 15px/1.25 var(--font-sans); color:#fff; letter-spacing:-0.2px; }
+.vtitle p { font:400 12px/1 var(--font-sans); color:rgba(255,255,255,0.45); padding-left:2px; }
+.vico { width:26px; height:26px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:transparent; border:1px solid rgba(255,255,255,0.16); color:rgba(255,255,255,0.6); cursor:pointer; transition:color 150ms, border-color 150ms; }
+.vico svg { width:14px; height:14px; }
+.vico:hover { color:#fff; border-color:rgba(255,255,255,0.4); }
+.vacts { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.vb2 { display:flex; align-items:center; gap:7px; white-space:nowrap; padding:8px 14px; border-radius:9999px; background:transparent; border:1px solid rgba(255,255,255,0.22); color:rgba(255,255,255,0.85); font:600 12px/1 var(--font-sans); cursor:pointer; transition:background 150ms; }
+.vb2 svg { width:14px; height:14px; flex:none; }
+.vb2:hover { background:rgba(255,255,255,0.1); }
+.vb2.solid { background:#fff; border-color:#fff; color:#12100e; }
+.vb2.solid:hover { background:rgba(255,255,255,0.88); }
+.vmenu { position:relative; display:flex; }
+.vico-more { width:30px; height:30px; }
+.vico-more svg { width:16px; height:16px; }
+.vmenu-pop { position:absolute; right:0; top:calc(100% + 6px); z-index:40; display:none; flex-direction:column; min-width:196px; padding:5px; border-radius:12px; background:var(--neutral-800,#1F1F1F); border:1px solid rgba(255,255,255,0.1); box-shadow:0 12px 30px rgba(0,0,0,0.5); }
+.vmenu.open .vmenu-pop { display:flex; }
+.vmenu.open .vico-more { color:#fff; border-color:rgba(255,255,255,0.4); }
+.vmenu-item { display:flex; align-items:center; gap:9px; width:100%; padding:9px 10px; border-radius:8px; background:transparent; border:none; color:rgba(255,255,255,0.85); font:500 12.5px/1 var(--font-sans); text-align:left; white-space:nowrap; cursor:pointer; }
+.vmenu-item svg { width:14px; height:14px; flex:none; opacity:0.7; }
+.vmenu-item:hover { background:rgba(255,255,255,0.08); color:#fff; }
 
 /* Timeline strip */
 .timeline-strip { background:var(--neutral-900); padding:12px 14px 0; flex-shrink:0; }
@@ -147,18 +162,6 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
   transition:background 150ms;
 }
 .create-segment-btn:hover { background:rgba(255,255,255,0.1); }
-/* Segments gate (Freemium) */
-.seg-gate { position:relative; }
-[data-plan="freemium"] .seg-gate-content { filter:blur(4px); -webkit-filter:blur(4px); pointer-events:none; user-select:none; }
-.seg-gate-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:0 12px; }
-.seg-gate-card { display:flex; align-items:center; gap:13px; padding:11px 14px; border-radius:9999px; background:rgba(15,15,15,0.92); border:1px solid rgba(255,255,255,0.14); box-shadow:0 10px 30px rgba(0,0,0,0.45); max-width:100%; }
-.seg-gate-lk { width:26px; height:26px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--pro-500); }
-.seg-gate-tx { min-width:0; display:flex; flex-direction:column; gap:3px; }
-.seg-gate-tx b { font:700 12.5px/1.2 var(--font-sans); color:#fff; }
-.seg-gate-tx span { font:400 11.5px/1.35 var(--font-sans); color:rgba(255,255,255,0.55); }
-.seg-gate-cta { flex-shrink:0; display:inline-flex; align-items:center; padding:9px 16px; border-radius:9999px; background:var(--pro-500); color:#fff; font:700 12px/1 var(--font-sans); text-decoration:none; }
-.seg-gate-cta:hover { opacity:0.9; }
-@media (max-width:900px) { .seg-gate-tx span { display:none; } }
 
 .timeline-hint { font:400 12px/1.5 var(--font-sans); color:rgba(255,255,255,0.4); }
 
@@ -181,9 +184,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .analysis-tab.active { background:#333338; border:2px solid #8A9099; border-radius:9999px; color:#fff; padding:9px 13px; margin:6px 0; }
 .analysis-tab.active .analysis-tab-pill { background:transparent; padding:0; }
 .analysis-tab-pill { padding:3px 9px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:600 11px/1 var(--font-sans); }
-.analysis-tab-lock { display:flex; align-items:center; color:var(--text-dis); margin-left:-1px; }
 .analysis-tab.active .analysis-tab-lock { color:var(--pro-500); }
-.analysis-tab-pro { padding:2px 7px; border-radius:9999px; background:var(--pro-500); color:#fff; font:700 9px/1 var(--font-sans); letter-spacing:0.4px; text-transform:uppercase; }
 
 /* Analysis scroll body */
 .analysis-body { flex:1 1 auto; min-height:0; overflow-y:auto; padding:18px 18px 48px; }
@@ -204,27 +205,12 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
   background:var(--surface); color:var(--text-2); border-color:var(--border);
 }
 .health-chip-toggle.off:hover { border-color:var(--border-strong); }
-.health-chip-eye { display:flex; align-items:center; }
 
 /* ── Health section ─────────────────────────────────────── */
 .health-section { margin-bottom:4px; }
 .a-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); margin-bottom:12px; overflow:hidden; }
-.a-card-head { padding:14px 16px 12px; }
-.a-card-title { font:700 15px/1.3 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; }
-.a-card-body  { padding:0 16px 16px; }
-.a-card-sub   { font:400 12px/1.5 var(--font-sans); color:var(--text-3); margin-top:8px; }
-.a-card-meta  { font:400 11px/1.3 var(--font-sans); color:var(--text-dis); margin-top:10px; display:flex; gap:6px; align-items:center; }
-.a-card-meta-sep { width:3px; height:3px; border-radius:50%; background:var(--text-dis); }
-.a-card-link  { font:600 12px/1 var(--font-sans); color:var(--info-600); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:4px; margin-top:12px; }
-.a-card-link:hover { text-decoration:underline; }
 
-/* AI summary card */
-.ai-summary-card { background:var(--ai-50); border:1px solid rgba(154,87,53,0.15); border-left:3px solid var(--ai-500); border-radius:var(--r-xl); padding:14px 16px; }
 .vid-read .ai-summary-card { margin:0; background:#fff; }
-#tab-rider > .sil-card:first-child { margin-top:0; }
-.ai-label { font:600 10px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; color:var(--ai-500); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
-.ai-title { font:700 15px/1.3 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; margin-bottom:8px; }
-.ai-body  { font:400 13px/1.6 var(--font-sans); color:var(--text-2); }
 
 /* ── Performance: metric nav + chart kit ────────────────── */
 .perf-nav { display:flex; gap:6px; overflow-x:auto; padding:0 1px 3px; margin-bottom:12px; scrollbar-width:none; }
@@ -236,8 +222,10 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .ch-hd { display:flex; align-items:center; gap:7px; padding:14px 16px 10px; }
 .ch-t { font:700 14.5px/1.3 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; }
 .ch-spark { color:var(--ai-500); flex-shrink:0; }
+.ch-ico { width:38px; height:38px; flex-shrink:0; display:block; object-fit:contain; }
+.ch-ico-mask { background:#8A4B25; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
 .ch-tools { margin-left:auto; display:flex; gap:6px; flex-shrink:0; }
-.ch-tool { width:23px; height:23px; border-radius:7px; border:1px solid var(--border); background:var(--surface); display:grid; place-items:center; color:var(--text-3); cursor:pointer; }
+.ch-tool { width:23px; height:23px; border-radius:var(--r-md); border:1px solid var(--border); background:var(--surface); display:grid; place-items:center; color:var(--text-3); cursor:pointer; }
 .ch-tool:hover { border-color:var(--border-strong); color:var(--text-1); }
 .ch-body { padding:0 16px 15px; }
 .ch-plot svg { display:block; width:100%; height:auto; }
@@ -248,19 +236,8 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .note-info { display:flex; gap:8px; padding:10px 12px; border-radius:var(--r-lg); background:var(--ai-50); border:1px solid rgba(154,87,53,0.16); font:400 11.5px/1.5 var(--font-sans); color:var(--text-2); }
 .note-info svg { flex-shrink:0; color:var(--ai-500); margin-top:2px; }
 
-/* Center-of-mass figure + linear stability score */
-.com-fig { position:relative; width:100%; max-width:268px; margin:4px auto 0; aspect-ratio:441/385; }
-.com-mini-h { position:absolute; inset:0; background:#E2DACD; -webkit-mask:url(../assets/horse-side-v2.png) center/contain no-repeat; mask:url(../assets/horse-side-v2.png) center/contain no-repeat; }
-.com-dot { position:absolute; left:50%; top:48%; width:15px; height:15px; border-radius:50%; background:var(--warm-600); border:3px solid #fff; box-shadow:0 1px 6px rgba(0,0,0,0.28); transform:translate(-50%,-50%); }
-.com-dot::after { content:''; position:absolute; inset:-9px; border-radius:50%; border:1px dashed rgba(154,87,53,0.5); }
-.sbar-row { display:flex; align-items:baseline; justify-content:space-between; margin:15px 0 7px; }
-.sbar-k { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3); }
-.sbar-v { font:700 15px/1 var(--font-metric); color:var(--warm-600); font-variant-numeric:tabular-nums; }
-.sbar { height:7px; border-radius:9999px; background:#EDE6DC; overflow:hidden; }
-.sbar i { display:block; height:100%; border-radius:9999px; background:var(--warm-600); }
-
 /* Hoof quadrants */
-.quad { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:11px; }
+.quad { display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:8px; margin-top:11px; }
 .quad-t { border:1px solid var(--border); border-radius:var(--r-lg); padding:10px 11px; background:var(--card-warm); }
 .quad-t.off { background:var(--bg); border-style:dashed; }
 .quad-k { font:600 9.5px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-bottom:7px; }
@@ -286,20 +263,11 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .dial-k { font:600 8.5px/1.3 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-top:3px; }
 
 /* Foot lift tiles */
-.lift { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.lift { display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:9px; }
 .lift-t { border:1px solid var(--border); border-radius:var(--r-lg); padding:9px; background:var(--card-warm); text-align:center; }
 .lift-t svg { display:block; width:100%; height:auto; }
 .lift-v { font:700 17px/1 var(--font-metric); color:var(--warm-600); margin-top:6px; font-variant-numeric:tabular-nums; }
 .lift-k { font:600 8.5px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-top:4px; }
-
-/* Stride balance slider */
-.bal-track { position:relative; height:9px; border-radius:9999px; background:linear-gradient(90deg,rgba(154,87,53,0.22),#EAE2D6 50%,rgba(154,87,53,0.22)); }
-.bal-track::before { content:''; position:absolute; left:50%; top:-4px; bottom:-4px; width:1px; background:var(--border-strong); }
-.bal-knob { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:14px; height:14px; border-radius:50%; background:var(--text-1); border:2.5px solid #fff; box-shadow:0 1px 5px rgba(0,0,0,0.3); }
-.bal-ax { display:flex; justify-content:space-between; font:500 9.5px/1 var(--font-sans); letter-spacing:0.7px; text-transform:uppercase; color:var(--text-dis); margin-top:9px; }
-.bal-res { text-align:center; margin-top:13px; padding-top:12px; border-top:1px solid var(--border); }
-.bal-res b { font:700 18px/1 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; }
-.bal-res span { display:block; font:600 10.5px/1 var(--font-sans); letter-spacing:0.9px; text-transform:uppercase; color:var(--warm-600); margin-top:6px; }
 
 /* Per-stride cycle tabs */
 .cyc-tabs { display:flex; gap:5px; flex-wrap:wrap; margin-bottom:11px; }
@@ -308,161 +276,33 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .cyc-tab.on { background:var(--warm-600); border-color:var(--warm-600); color:#fff; }
 .cyc-sep { width:1px; align-self:stretch; background:var(--border); margin:0 3px; }
 
-/* ── Performance: center of mass opener ─────────────────── */
-.com-card { background:#fff; border:1px solid var(--border); border-radius:var(--r-xl); padding:15px 16px 13px; margin-bottom:12px; }
-.com-cap { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3); margin-bottom:7px; }
-.com-read { font:600 17px/1.35 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; margin-bottom:2px; }
-.com-read b { font:700 17px/1 var(--font-metric); color:var(--warm-600); font-variant-numeric:tabular-nums; }
-.com-sub { font:400 12px/1.5 var(--font-sans); color:var(--text-3); margin-bottom:10px; }
-.com-plot { position:relative; }
-.com-plot svg { display:block; width:100%; height:auto; }
-.com-axis { display:flex; justify-content:space-between; font:500 10px/1 var(--font-sans); letter-spacing:0.6px; text-transform:uppercase; color:var(--text-dis); margin-top:6px; }
-.com-facts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; padding-top:11px; border-top:1px solid var(--border); }
-.com-fact-k { font:400 11px/1.3 var(--font-sans); color:var(--text-3); margin-bottom:3px; }
-.com-fact-v { font:700 15px/1 var(--font-metric); color:var(--text-1); font-variant-numeric:tabular-nums; }
-.com-fact-v span { font:500 11px/1 var(--font-sans); color:var(--text-3); margin-left:3px; }
-
 /* ── Left against right, with the gap drawn ─────────────── */
 .lr { padding:12px 0; border-top:1px solid var(--border); }
 .lr:first-of-type { border-top:0; padding-top:2px; }
-.lr-hd { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; }
-.lr-k { font:600 12px/1.35 var(--font-sans); color:var(--text-1); }
-.lr-k small { display:block; font:400 11px/1.45 var(--font-sans); color:var(--text-3); margin-top:2px; }
-.lr-gapchip { margin-left:auto; flex-shrink:0; font:600 10.5px/1 var(--font-sans); padding:5px 8px; border-radius:999px; background:rgba(154,87,53,0.10); color:var(--warm-600); white-space:nowrap; font-variant-numeric:tabular-nums; }
-.lr-gapchip.even { background:rgba(5,150,105,0.12); color:#065F46; }
-.lr-ends { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:5px; }
-.lr-num { font:600 12.5px/1 var(--font-metric); color:var(--text-2); font-variant-numeric:tabular-nums; }
-.lr-bars { position:relative; display:grid; grid-template-columns:1fr 1px 1fr; align-items:center; height:18px; }
-.lr-side { display:flex; height:11px; }
 .lr-side.l { flex-direction:row-reverse; }
-.lr-mid { width:1px; height:18px; background:var(--border-strong); }
-.lr-fill { height:11px; background:#DCD2C4; flex-shrink:0; }
-.lr-diff { height:11px; flex-shrink:0; min-width:14px; background:repeating-linear-gradient(135deg,rgba(154,87,53,0.62) 0 3px,rgba(154,87,53,0.10) 3px 9px); }
 .lr-side.l .lr-diff { border-right:2px dashed var(--warm-600); }
 .lr-side.r .lr-diff { border-left:2px dashed var(--warm-600); }
 .lr-side.l > :last-child { border-radius:3px 0 0 3px; }
 .lr-side.r > :last-child { border-radius:0 3px 3px 0; }
-.lr-foot { display:flex; justify-content:space-between; font:500 10px/1 var(--font-sans); letter-spacing:0.6px; text-transform:uppercase; color:var(--text-dis); margin-top:10px; }
-.lr-legend { display:flex; align-items:center; gap:8px; font:400 11px/1.45 var(--font-sans); color:var(--text-3); margin-top:13px; padding-top:11px; border-top:1px solid var(--border); }
-.lr-legend i { width:26px; height:11px; border-radius:2px; flex-shrink:0; background:repeating-linear-gradient(135deg,rgba(154,87,53,0.62) 0 3px,rgba(154,87,53,0.10) 3px 9px); border-left:2px dashed var(--warm-600); }
-
-
-/* Warning card */
-.warn-card { background:var(--warning-50); border:1px solid rgba(245,158,11,0.3); border-radius:var(--r-lg); padding:12px 14px; margin-bottom:12px; font:400 13px/1.5 var(--font-sans); color:#92400E; }
 
 /* Finding card */
-.finding-card { border-radius:var(--r-xl); padding:14px 16px; margin-bottom:10px; }
-.finding-card.ok      { background:#F0FDF4; border:1px solid #A7F3D0; }
-.finding-card.warn    { background:#FFFBF0; border:1px solid #FCD34D; }
-.finding-card.neutral { background:var(--bg); border:1px solid var(--border); }
-.finding-head { display:flex; align-items:center; gap:9px; margin-bottom:7px; }
-.finding-glyph { width:44px; height:44px; display:grid; place-items:center; flex-shrink:0; }
-.finding-glyph::after { content:''; width:44px; height:44px; background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
-.finding-glyph.ok   { color:#047857; }
-.finding-glyph.warn { color:#B45309; }
-.finding-name { font:700 15px/1.2 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.finding-chip { margin-left:auto; flex-shrink:0; font:600 10.5px/1 var(--font-sans); letter-spacing:0.3px; padding:5px 9px; border-radius:999px; white-space:nowrap; }
-.finding-chip.ok   { background:rgba(5,150,105,0.13);  color:#065F46; }
-.finding-chip.warn { background:rgba(217,119,6,0.15);  color:#92400E; }
 
-/* Pillar rows — each row carries its own reading */
-.frow { display:grid; grid-template-columns:9px 1fr auto; align-items:baseline; gap:10px; padding:8px 0; border-top:1px solid var(--border); }
-.frow:first-of-type { border-top:1px solid var(--border); }
-.frow-dot { width:7px; height:7px; border-radius:50%; margin-top:5px; }
 .frow.ok   .frow-dot { background:#059669; }
 .frow.warn .frow-dot { background:#D97706; }
-.frow-k { font:600 11px/1.4 var(--font-sans); color:var(--text-1); }
-.frow-k small { display:block; font:400 11px/1.45 var(--font-sans); color:var(--text-2); margin-top:2px; }
-.frow-v { font:400 11px/1.4 var(--font-metric,var(--font-sans)); color:var(--text-3,#8A8177); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.frow-v b { color:var(--text-2); font-weight:600; }
 .frow.warn .frow-v b { color:#92400E; }
-.frow-rows { margin-top:10px; }
-.frow-why { font:400 11.5px/1.5 var(--font-sans); color:var(--text-3,#8A8177); margin:9px 0 0; }
-/* no published range → reading shown, no verdict */
 .frow.pending .frow-dot { background:#C6BFB3; }
-.frow-rule { display:block; margin-top:3px; font:500 10px/1.35 var(--font-sans); color:var(--text-3); }
 .frow-rule.over { color:#92400E; }
 .frow-rule.none { color:var(--text-dis); }
-.finding-card.pending { background:var(--card-warm); border:1px solid var(--border); }
-.finding-card.pending.is-target { box-shadow:0 0 0 3px rgba(36,27,18,0.16); }
-.finding-glyph.pending { color:#A79E90; }
-.finding-chip.pending { background:rgba(36,27,18,0.06); color:var(--text-3); }
-.finding-link.pending { color:var(--text-2); }
-.rule-note { display:flex; align-items:flex-start; gap:8px; margin:0 0 10px; padding:10px 12px; border-radius:var(--r-lg); background:rgba(36,27,18,0.045); font:400 11.5px/1.5 var(--font-sans); color:var(--text-3); }
-.rule-note svg { flex-shrink:0; margin-top:2px; }
-.rule-note b { color:var(--text-2); font-weight:600; }
-.sil-mk.pending { border:2.5px solid #C6BFB3; color:#8A8177; box-shadow:0 2px 8px rgba(36,27,18,0.14); }
-.sil-mk.pending:hover, .sil-mk.pending:focus-visible, .sil-mk.pending.is-lit { box-shadow:0 0 0 6px rgba(36,27,18,0.08); }
-.sil-mk.pending.is-pinned { box-shadow:0 0 0 6px rgba(36,27,18,0.16); border-width:3px; }
 .lr-gapchip.pending { background:rgba(36,27,18,0.06); color:var(--text-3); }
 
-/* Pattern across pillars — rows pointing the same way */
-.pattern { display:flex; gap:11px; align-items:flex-start; margin-top:14px; padding:12px 14px; border-radius:var(--r-lg); background:rgba(217,119,6,0.07); border:1px solid rgba(217,119,6,0.2); }
-.pattern-i { width:20px; height:20px; flex-shrink:0; border-radius:50%; background:#D97706; color:#fff; display:grid; place-items:center; font:700 11px/1 var(--font-sans); margin-top:1px; }
-.pattern-tx { font:400 12.5px/1.55 var(--font-sans); color:var(--text-2); margin:0; }
-.pattern-tx b { color:var(--text-1); font-weight:600; }
-
 /* What you can do — the Invite step */
-.doable { border-top:1px solid var(--border); margin-top:14px; padding-top:15px; }
-.doable-h { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3,#8A8177); margin-bottom:7px; }
-.doable-p { font:400 13px/1.6 var(--font-sans); color:var(--text-2); margin:0; max-width:56ch; }
 
 /* Silhouette — where we looked */
-.sil-card { background:#fff; border:1px solid var(--border); border-radius:var(--r-xl); padding:12px 14px 10px; margin-bottom:12px; }
-.sil-cap { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; color:var(--text-3,#8A8177); margin-bottom:4px; }
-.sil-stage { position:relative; width:100%; max-width:360px; margin:0 auto; aspect-ratio:441/385; container-type:inline-size; }
-.sil-horse { position:absolute; inset:0; background:#DED6C9; -webkit-mask:url(../assets/horse-side-v2.png) center/contain no-repeat; mask:url(../assets/horse-side-v2.png) center/contain no-repeat; }
-.sil-ic { width:clamp(11px,8.3cqw,30px); height:clamp(11px,8.3cqw,30px); background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
-.sil-mk { position:absolute; transform:translate(-50%,-50%); width:clamp(22px,11.7cqw,42px); height:clamp(22px,11.7cqw,42px); border-radius:50%; display:grid; place-items:center; background:#fff; cursor:pointer; padding:0; transition:transform .16s ease, box-shadow .16s ease; }
-.sil-mk.ok   { border:2.5px solid #059669; color:#047857; box-shadow:0 2px 8px rgba(4,120,87,0.22); }
-.sil-mk.warn { border:2.5px solid #D97706; color:#B45309; box-shadow:0 2px 8px rgba(180,83,9,0.22); }
-.sil-mk:hover, .sil-mk:focus-visible, .sil-mk.is-lit { transform:translate(-50%,-50%) scale(1.14); outline:none; }
-.sil-mk.ok:hover,   .sil-mk.ok:focus-visible,   .sil-mk.ok.is-lit   { box-shadow:0 0 0 6px rgba(5,150,105,0.18); }
-.sil-mk.warn:hover, .sil-mk.warn:focus-visible, .sil-mk.warn.is-lit { box-shadow:0 0 0 6px rgba(217,119,6,0.18); }
-.sil-mk.is-pinned { transform:translate(-50%,-50%) scale(1.2); }
-.sil-mk.ok.is-pinned   { box-shadow:0 0 0 6px rgba(5,150,105,0.28); border-width:3px; }
-.sil-mk.warn.is-pinned { box-shadow:0 0 0 6px rgba(217,119,6,0.30); border-width:3px; }
 /* while one is pinned, the others recede */
-.sil-stage.has-pin .sil-mk:not(.is-pinned) { opacity:0.4; }
-.sil-lb { position:absolute; left:50%; top:-6px; transform:translate(-50%,-100%); z-index:2; background:var(--text-1); color:#fff; font:600 11px/1 var(--font-sans); padding:6px 9px; border-radius:7px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .14s ease; }
-.sil-mk:hover .sil-lb, .sil-mk:focus-visible .sil-lb, .sil-mk.is-lit .sil-lb, .sil-mk.is-pinned .sil-lb { opacity:1; }
 /* markers near the top hang their label below instead */
-.sil-mk[data-lb="below"] .sil-lb { top:auto; bottom:-8px; transform:translate(-50%,100%); }
-.finding-card { scroll-margin-top:14px; transition:box-shadow .25s ease, transform .25s ease; }
-.finding-card.is-target { transform:translateY(-1px); }
-.finding-card.ok.is-target   { box-shadow:0 0 0 3px rgba(5,150,105,0.28); }
-.finding-card.warn.is-target { box-shadow:0 0 0 3px rgba(217,119,6,0.30); }
 @media (hover:hover) and (pointer:fine) {
-  .finding-card[data-p]:hover { cursor:default; }
-  .finding-card.ok[data-p]:hover   { box-shadow:0 0 0 2px rgba(5,150,105,0.18); }
-  .finding-card.warn[data-p]:hover { box-shadow:0 0 0 2px rgba(217,119,6,0.20); }
 }
-.sil-hint { text-align:center; font:400 11px/1 var(--font-sans); color:var(--text-3,#8A8177); margin-top:6px; }
 @media (max-width:600px){ .sil-stage { max-width:100%; } }
-.finding-eyebrow { font:600 10px/1 var(--font-sans); letter-spacing:1.1px; text-transform:uppercase; margin-bottom:8px; display:flex; align-items:center; gap:6px; }
-.finding-eyebrow.ok   { color:#065F46; }
-.finding-eyebrow.warn { color:#92400E; }
-.finding-eyebrow-dot  { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-.finding-title { font:600 13px/1.45 var(--font-sans); color:var(--text-1); margin-bottom:5px; letter-spacing:-0.05px; }
-.finding-body  { font:400 13px/1.6 var(--font-sans); color:var(--text-2); }
-.finding-data-row { background:rgba(255,255,255,0.7); border-radius:var(--r-md); padding:9px 12px; margin-top:8px; }
-.finding-data-label { font:500 10px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:var(--text-3); margin-bottom:6px; }
-.finding-data-vals { display:flex; gap:20px; font:400 12px/1.4 var(--font-sans); color:var(--text-2); }
-.finding-data-vals b { color:var(--text-1); }
-.finding-link { font:600 12px/1 var(--font-sans); display:inline-flex; align-items:center; gap:4px; margin-top:12px; text-decoration:none; }
-.finding-link.ok   { color:var(--success-700); }
-.finding-link.warn { color:#B45309; }
-.finding-bullet { display:flex; align-items:flex-start; gap:8px; font:600 13.5px/1.4 var(--font-sans); color:var(--text-1); margin-top:12px; }
-.finding-bullet-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; }
-
-/* Metric score row */
-.metric-val-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
-.metric-val-row:last-child { border-bottom:none; }
-.metric-val-icon { width:32px; height:32px; border-radius:var(--r-md); background:var(--bg); display:flex; align-items:center; justify-content:center; color:var(--text-3); flex-shrink:0; }
-.metric-val-name { flex:1; font:500 13px/1.3 var(--font-sans); color:var(--text-1); }
-.metric-val-num { font:700 16px/1 var(--font-metric); color:var(--text-1); font-variant-numeric:tabular-nums; }
-.metric-val-unit { font:400 11px/1 var(--font-sans); color:var(--text-3); margin-left:2px; }
-.metric-val-delta { font:500 11px/1 var(--font-metric); color:var(--success-700); margin-left:4px; }
 
 /* Section divider */
 .section-divider { font:600 10px/1 var(--font-sans); letter-spacing:1.2px; text-transform:uppercase; color:var(--text-dis); margin:16px 0 10px; }
@@ -498,15 +338,10 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 }
 @media (max-width:860px) {
   /* the horse stays put while the readings scroll under it */
-  .sil-card { position:sticky; top:0; z-index:5; background:#fff; margin-bottom:14px; transition:box-shadow .2s ease; }
-  .sil-card.is-stuck { box-shadow:0 6px 18px -10px rgba(36,27,18,0.4); border-bottom-color:rgba(36,27,18,0.14); }
-  .sil-stage { max-width:200px; }
-  .sil-hint { margin-top:5px; }
-  .vid-read > .hist { display:none; }
-  .analysis-panel > .hist { display:block !important; }
+
   /* moved to the end of the reading flow on a phone */
   .hist { margin-top:14px; background:var(--card-warm); border-color:rgba(36,27,18,0.14); }
-  .analysis-panel > .hist { margin:0 16px 24px; flex:0 0 auto; }
+
   .stride-strip-legend { gap:4px 12px; font-size:10px; }
 
   /* Performance charts on a phone */
@@ -514,9 +349,9 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
   .perf-nav button { padding:8px 12px; }
   .ch-hd { padding:13px 14px 9px; gap:6px; }
   .ch-t { font-size:13.5px; }
+  .ch-ico { width:32px; height:32px; }
   .ch-body { padding:0 14px 14px; }
   .ch-card { scroll-margin-top:52px; }
-  .com-fig { max-width:230px; }
   .quad-t { padding:9px 10px; }
   .ang { gap:12px; }
   .ang-fig { width:118px; }
@@ -536,7 +371,6 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
   .ang { flex-direction:column; gap:6px; }
   .ang-fig { width:150px; }
 }
-
 
 /* ── New button dropdown ────────────────────────────────── */
 .new-dropdown {
@@ -570,55 +404,9 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .usage-gopro { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; padding:8px; border-radius:var(--r-md); background:#9A5735; color:#fff; font:600 12px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; transition:opacity 150ms; }
 .usage-gopro:hover { opacity:0.9; }
 
-/* ── Locked preview (unified paywall) ───────────────────── */
-.locked-wrap { position:relative; overflow:hidden; border-radius:var(--r-xl); }
-.locked-content { filter:blur(7px); -webkit-filter:blur(7px); pointer-events:none; user-select:none; }
-.locked-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:64px; text-align:center; background:linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.85) 38%); }
-.lock-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-2xl); padding:24px 22px; max-width:300px; box-shadow:0 16px 48px rgba(0,0,0,0.16); }
-.lock-ic { width:46px; height:46px; border-radius:16px; background:var(--pro-500); display:flex; align-items:center; justify-content:center; margin:0 auto 14px; color:#fff; }
-.lock-title { font:700 16px/1.3 var(--font-sans); color:var(--text-1); margin-bottom:7px; letter-spacing:-0.2px; }
-.lock-body { font:400 13px/1.6 var(--font-sans); color:var(--text-3); margin-bottom:16px; }
-.lock-price { display:flex; align-items:baseline; justify-content:center; gap:3px; margin-bottom:14px; }
-.lock-price-amt { font:700 26px/1 var(--font-metric); color:var(--text-1); letter-spacing:-0.5px; }
-.lock-price-per { font:500 13px/1 var(--font-sans); color:var(--text-3); }
-.lock-feats { list-style:none; text-align:left; margin:0 0 18px; display:flex; flex-direction:column; gap:9px; }
-.lock-feats li { display:flex; align-items:center; gap:9px; font:500 12.5px/1.35 var(--font-sans); color:var(--text-2); }
-.lock-feats li svg { flex-shrink:0; color:var(--pro-500); }
-.lock-cta { display:inline-flex; align-items:center; gap:7px; padding:11px 22px; border-radius:9999px; background:var(--pro-500); color:#fff; font:600 13px/1 var(--font-sans); border:none; cursor:pointer; text-decoration:none; box-shadow:0 6px 18px rgba(154,87,53,0.24); }
-.lock-cta:hover { opacity:0.92; }
-.lock-note { font:400 11px/1.4 var(--font-sans); color:var(--text-dis); margin-top:11px; }
-
-/* ── Inline nudge (subtle, section-weight) ──────────────── */
-.nudge-inline { display:flex; align-items:center; gap:13px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-xl); padding:14px 16px; margin-bottom:12px; cursor:pointer; transition:border-color 120ms, box-shadow 120ms; }
-.nudge-inline:hover { border-color:var(--border-strong); box-shadow:0 2px 10px rgba(0,0,0,0.05); }
-.nudge-inline-ic { width:36px; height:36px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; background:#9A5735; }
-.nudge-inline-tx { flex:1; min-width:0; }
-.nudge-inline-tx b { display:block; font:600 13.5px/1.35 var(--font-sans); color:var(--text-1); }
-.nudge-inline-tx span { font:400 12px/1.4 var(--font-sans); color:var(--text-3); }
-.nudge-inline-arrow { color:var(--text-3); flex-shrink:0; }
-.nudge-inline:hover .nudge-inline-arrow { color:var(--ai-500); }
-
 /* ── Rider-view Pro teaser (paywall pattern, section-weight) ─ */
-.rider-teaser { position:relative; border:1px solid var(--border); border-radius:var(--r-xl); background:var(--surface); padding:18px; margin:16px 0 2px; }
-.rider-teaser-eyebrow { display:flex; align-items:center; gap:8px; margin-bottom:11px; }
-.rider-teaser-lk { width:24px; height:24px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; background:var(--pro-500); }
-.rider-teaser-eyebrow span { font:600 10px/1 var(--font-sans); letter-spacing:1px; text-transform:uppercase; color:var(--pro-500); }
-.rider-teaser-title { font:700 16px/1.35 var(--font-sans); color:var(--text-1); letter-spacing:-0.2px; margin-bottom:6px; }
-.rider-teaser-title em { font-style:normal; color:var(--pro-500); }
-.rider-teaser-body { font:400 13px/1.55 var(--font-sans); color:var(--text-3); margin-bottom:15px; }
-.rider-teaser-cta { display:inline-flex; align-items:center; gap:7px; padding:11px 20px; border-radius:9999px; background:var(--text-1); color:#fff; font:700 12.5px/1 var(--font-sans); text-decoration:none; transition:opacity 150ms; }
-.rider-teaser-cta:hover { opacity:0.9; }
 
 /* ── Soft gate (progressive reveal) ─────────────────────── */
-.stride-data-gate { position:relative; }
-.stride-data-gate .finding-data-row, .stride-data-gate .finding-bullet, .stride-data-gate .frow-rows, .stride-data-gate .frow-why { filter:blur(5px); pointer-events:none; user-select:none; }
-.stride-data-gate-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; }
-.stride-unlock-btn { display:flex; align-items:center; gap:7px; padding:10px 16px; border-radius:9999px; background:var(--neutral-950); color:#fff; font:600 12.5px/1 var(--font-sans); text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,0.18); transition:opacity 120ms; }
-.stride-unlock-btn:hover { opacity:0.88; }
-.softgate { position:relative; max-height:150px; overflow:hidden; margin-bottom:12px; }
-.softgate::after { content:''; position:absolute; left:0; right:0; bottom:0; height:110px; background:linear-gradient(180deg, rgba(255,255,255,0), var(--surface) 82%); pointer-events:none; }
-.softgate-more { position:relative; display:flex; align-items:center; justify-content:center; gap:7px; margin:-4px 0 14px; font:600 12px/1 var(--font-sans); color:var(--text-3); }
-.softgate-more::before, .softgate-more::after { content:''; height:1px; flex:1; background:var(--border); }
 
 /* ── Reading surface: below the video chrome it's paper ──── */
 .vid-read { flex:1; background:var(--bg); padding:14px 16px 20px; display:flex; flex-direction:column; gap:12px; }
@@ -626,10 +414,9 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 /* Two static copies, toggled by media query: the phone flow needs the block
    at the end of the analysis panel, desktop needs it in the left column.
    Both states are guarded by a condition so neither depends on source order. */
-@media (min-width:860.02px) { .analysis-panel > .hist { display:none; } }
 
 /* ── This horse over time ───────────────────────────────── */
-.hist { border-radius:var(--r-xl); padding:15px 16px 16px; background:#fff; border:1px solid var(--border); }
+.hist { margin-top:12px; border-radius:var(--r-xl); padding:15px 16px 16px; background:#fff; border:1px solid var(--border); }
 .hist-hd { display:flex; align-items:center; gap:13px; margin-bottom:13px; }
 .hist-hd svg { flex-shrink:0; color:#A76340; }
 .hist-h { font:600 13px/1.2 var(--font-sans); color:var(--text-1); letter-spacing:-0.15px; }
@@ -647,6 +434,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 .sd { width:34px; height:34px; background:currentColor; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; flex-shrink:0; }
 .sd.ok { color:#047857; }
 .sd.warn { color:#B45309; }
+.sd.pending { color:#C6BFB3; }
 .sd-empty { width:26px; height:26px; border:1.5px dashed rgba(36,27,18,0.2); border-radius:50%; flex-shrink:0; }
 .sess-meta { font:400 10.5px/1 var(--font-sans); color:var(--text-3,#8A8177); }
 .hist-read { font:400 12px/1.55 var(--font-sans); color:var(--text-2); margin:13px 0 0; max-width:52ch; }
@@ -655,24 +443,132 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 @media (max-width:430px){ .sess { flex-direction:column; align-items:flex-start; gap:9px; } }
 
 /* ── Contextual info banner (neutral, subtle) ───────────── */
-.upgrade-banner { position:relative; overflow:hidden; border-radius:var(--r-lg); padding:12px 14px; margin-top:6px; background:#111; border:1px solid #111; }
-.upgrade-banner-label { font:600 9.5px/1 var(--font-sans); letter-spacing:0.8px; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:5px; display:flex; align-items:center; gap:6px; }
-.upgrade-banner-title { font:600 12.5px/1.35 var(--font-sans); color:#fff; margin-bottom:3px; letter-spacing:-0.1px; }
-.upgrade-banner-body { font:400 11.5px/1.5 var(--font-sans); color:rgba(255,255,255,0.6); }
-.upgrade-banner-cta { display:inline-flex; align-items:center; gap:7px; padding:10px 18px; border-radius:9999px; background:#fff; color:#8A4B25; font:700 12.5px/1 var(--font-sans); text-decoration:none; cursor:pointer; }
-.upgrade-banner-cta:hover { opacity:0.92; }
 
 /* ── Chat invite ────────────────────────────────────────── */
-.chat-invite { display:flex; align-items:center; gap:11px; padding:12px 14px; border-radius:var(--r-lg); border:1px dashed rgba(154,87,53,0.4); background:var(--ai-50); cursor:pointer; margin-bottom:12px; transition:border-color 150ms; }
-.chat-invite:hover { border-color:var(--ai-500); }
-.chat-invite-ic { width:32px; height:32px; border-radius:50%; background:#9A5735; display:flex; align-items:center; justify-content:center; color:#fff; flex-shrink:0; }
-.chat-invite-tx { flex:1; min-width:0; }
-.chat-invite-tx b { font:600 13px/1.3 var(--font-sans); color:var(--text-1); display:block; }
-.chat-invite-tx span { font:400 11.5px/1.4 var(--font-sans); color:var(--text-3); }
 
 * { scrollbar-width:thin; scrollbar-color:rgba(0,0,0,0.1) transparent; }
 </style>
 <style id="su-trust-css">.sidebar-user{display:block!important;padding:10px!important;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);}.sidebar-user:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.14);}.su-top{display:flex;align-items:center;gap:10px;}.su-plan{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08);}.su-plan-badge{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 var(--font-sans,sans-serif);letter-spacing:0.5px;text-transform:uppercase;color:#C78D66;background:rgba(199,141,102,0.12);border-radius:8px;padding:4px 8px;}.su-trust{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 10.5px/1 var(--font-sans,sans-serif);color:rgba(255,255,255,0.42);}.su-trust svg{color:#4ADE80;flex-shrink:0;}</style>
+<style id="rv-brief">
+/* ── Rider view / Performance panel — build reference: Video Page / Rider View Redesign ── */
+#tab-rider{padding:16px 18px 18px}
+#tab-rider .is-hidden{display:none}
+[data-plan="freemium"] #tab-rider .is-hidden{display:block}
+#tab-rider .rv-filters{display:flex;flex-wrap:wrap;gap:6px;padding:0 0 14px;margin-bottom:2px;border-bottom:1px solid #ece4db}
+#tab-rider .chip-f{font:500 11.5px/1 var(--font-sans);padding:6px 11px;border-radius:999px;border:1px solid #ece4db;color:#6f6259;background:#fff;cursor:pointer}
+#tab-rider .chip-f:hover{border-color:#c9bcaf}
+#tab-rider .chip-f.on{border-color:#1c1714;color:#1c1714;font-weight:600}
+/* subscribed: the six lose their outline and join the same list */
+[data-plan="pro"] #tab-rider .pil.lk{background:var(--surface,#fff);border:1px solid #ece4db;border-radius:var(--r-xl,14px);padding:15px 18px 17px;margin-bottom:10px}
+[data-plan="pro"] #tab-rider .pil.lk .pil-name{color:#1c1714}
+[data-plan="pro"] #tab-rider .pil.lk .pil-top{gap:11px}
+[data-plan="pro"] #tab-rider .pil.lk .pil-top svg{width:34px;height:34px}
+[data-plan="pro"] #tab-rider .pil.lk .pil-says{font-size:13px;color:#6f6259}
+/* a chart can be opened taller */
+.ch-card.is-tall .ch-plot svg{aspect-ratio:268/240}
+#tab-rider .tellcard{background:#FBF4EE;border:1px solid #EFE1D4;border-left:5px solid #8A4B25;border-radius:var(--r-xl);padding:15px 18px 17px;margin-bottom:12px}
+#tab-rider .tellcard p{font:400 13px/1.65 var(--font-sans);color:#6f6259}
+#tab-rider .tellcard em{font-style:normal;font-weight:600}
+#tab-rider .tellcard em.ok{color:#15803d}
+#tab-rider .tellcard em.watch{color:#b45309}
+#tab-rider .tellcard em.hold{color:#6f6259}
+#tab-rider .pil{background:var(--surface,#fff);border:1px solid #ece4db;border-radius:var(--r-xl,14px);padding:15px 18px 17px;margin-bottom:10px}
+#tab-rider .pil-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 11px;margin-bottom:6px}
+#tab-rider .pil-top svg{width:34px;height:34px;flex:none}
+#tab-rider .pil-glyph{width:38px;height:38px;flex:none;background:#a3958a;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#tab-rider .pil-glyph.watch{background:#d97706}
+#tab-rider .pil-name{flex:1 1 auto;min-width:0;font:600 13.5px/1 var(--font-sans);color:#1c1714}
+#tab-rider .pil-says{font:400 13px/1.45 var(--font-sans);color:#1c1714;margin-bottom:12px}
+#tab-rider .pil.hold .pil-says{color:#6f6259}
+#tab-rider .pil-says b{font-weight:700;color:#1c1714}
+#tab-rider .pil.com{padding-top:15px}
+#tab-rider .pil.com .pil-says{margin-bottom:2px}
+#tab-rider .chip{margin-left:auto;font:700 9px/1 var(--font-sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;flex:none;background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+#tab-rider .chip.watch{background:#fffbeb;color:#b45309;border-color:#fde68a}
+#tab-rider .chip.hold{background:#f4ede6;color:#6f6259;border-color:#e6ddd3}
+#tab-rider .chip i{width:5px;height:5px;border-radius:50%;background:currentColor}
+#tab-rider .chip{max-width:100%}
+@media (max-width:1180px){#tab-rider .pil-name{flex-basis:calc(100% - 49px)}#tab-rider .chip{margin-left:0;order:3}}
+.sub-k{font:700 9.5px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);margin:14px 0 7px}
+.none-line{font:400 11.5px/1.5 var(--font-sans);color:var(--text-3);margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:8px;margin-bottom:12px}
+.fig{background:var(--bg);border:1px solid var(--border);border-radius:var(--r-lg);padding:9px 11px}
+.fig b{display:block;font:700 17px/1 var(--font-metric);color:var(--text-1);font-variant-numeric:tabular-nums}
+.fig span{display:block;font:400 10px/1.3 var(--font-sans);color:var(--text-3);margin-top:3px}
+.ss-rows,.rom-rows{display:flex;flex-direction:column;gap:12px}
+.ss-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
+.ss-k{font:600 12px/1.3 var(--font-sans);color:var(--text-1)}
+.ss-v{margin-left:auto;font:500 11px/1.3 var(--font-sans);color:var(--text-2);font-variant-numeric:tabular-nums}
+.ss-s{font:400 10px/1.35 var(--font-sans);color:var(--text-3);margin-top:5px}
+.ss-b,.rom-b{position:relative;height:10px;border-radius:999px;background:#EDE6DC;overflow:hidden}
+.ss-b i,.rom-b i{position:absolute;top:0;bottom:0;background:#C9BCAF}
+.rom-b i.b{background:#A79E90}
+.ch-note{font:400 11px/1.45 var(--font-sans);color:var(--text-3);margin:0 0 9px}
+#tab-rider .silo{display:flex;justify-content:center;padding:2px 0 0}
+#tab-rider .silo-fig{position:relative;width:100%;max-width:248px;aspect-ratio:441/385}
+#tab-rider .silo-horse{position:absolute;inset:0;background:#DED6C9;-webkit-mask:url(../assets/horse-side-v2.png) center/contain no-repeat;mask:url(../assets/horse-side-v2.png) center/contain no-repeat}
+#tab-rider .silo-axis{position:absolute;left:50%;top:16%;bottom:14%;width:0;border-left:2px dashed #a3958a}
+#tab-rider .silo-cap{position:absolute;left:50%;top:8%;transform:translate(-50%,-100%);font:600 10.5px/1 var(--font-sans);color:#6f6259;white-space:nowrap}
+#tab-rider .silo-dot{position:absolute;left:54%;top:48%;width:14px;height:14px;border-radius:50%;background:#5aa77c;transform:translate(-50%,-50%)}
+#tab-rider .silo-dot::before{content:'';position:absolute;right:50%;top:50%;width:calc(4% + 7px);height:2px;background:#5aa77c}
+#tab-rider .comscale{margin-top:12px;padding-top:13px;border-top:1px solid #f0e9e1}
+#tab-rider .cs-hd{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;margin-bottom:9px}
+#tab-rider .cs-r{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#tab-rider .cs-r b{font:700 13px/1.2 var(--font-sans);color:#1c1714;font-variant-numeric:tabular-nums}
+#tab-rider .cs-r span{font:400 12px/1.2 var(--font-sans);color:#a3958a}
+#tab-rider .cs-track{position:relative;height:10px;border-radius:999px;background:#f0e9e1}
+#tab-rider .cs-centre{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;transform:translateX(-50%);background:#a3958a;opacity:.75}
+#tab-rider .cs-mark{position:absolute;top:-4px;bottom:-4px;width:4px;border-radius:2px;transform:translateX(-50%);background:#5aa77c}
+#tab-rider .cs-ax{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:7px;font:400 11.5px/1.3 var(--font-sans);color:#a3958a}
+#tab-rider .cs-ax span:nth-child(2){text-align:center}
+#tab-rider .cs-ax span:nth-child(3){text-align:right}
+#tab-rider .cs-foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:13px;font:400 13px/1.2 var(--font-sans);color:#6f6259}
+#tab-rider .cs-foot b{font:700 13px/1.2 var(--font-sans);color:#1c1714;font-variant-numeric:tabular-nums}
+#tab-rider .sc,#tab-health .sc{margin-bottom:15px}
+#tab-rider .sc:last-child,#tab-health .sc:last-child{margin-bottom:0}
+#tab-rider .sc-k,#tab-health .sc-k{display:block;font:700 10.5px/1 var(--font-sans);letter-spacing:.09em;text-transform:uppercase;color:#5c5049;margin-bottom:7px}
+#tab-rider .cmp,#tab-health .cmp{display:grid;grid-template-columns:38px 1fr 56px;gap:10px;align-items:center;margin-bottom:5px}
+#tab-rider .cmp.wide,#tab-health .cmp.wide{grid-template-columns:66px 1fr 56px}
+#tab-rider .cmp .k,#tab-health .cmp .k{font:400 11.5px/1 var(--font-sans);color:#a3958a;white-space:nowrap}
+#tab-rider .cmp .b,#tab-health .cmp .b{height:10px;border-radius:999px;background:#f0e9e1;position:relative}
+#tab-rider .cmp .b i,#tab-health .cmp .b i{position:absolute;left:0;top:0;bottom:0;background:#8ec7a6;display:block;border-radius:999px}
+#tab-rider .cmp .b i.cut,#tab-health .cmp .b i.cut{border-radius:999px 0 0 999px}
+#tab-rider .cmp .b i.gap,#tab-health .cmp .b i.gap{background:#dfae77;border-radius:0 999px 999px 0;min-width:6px}
+#tab-rider .cmp .b i.flat,#tab-health .cmp .b i.flat{background:#c9bcaf}
+#tab-rider .cmp .v,#tab-health .cmp .v{font:600 12px/1 var(--font-sans);color:#1c1714;font-variant-numeric:tabular-nums;text-align:right}
+#tab-rider .thr,#tab-health .thr{position:absolute;top:-4px;bottom:-4px;width:2px;background:#1c1714;opacity:.55;z-index:2}
+#tab-rider .thrlab,#tab-health .thrlab{position:relative;height:14px;margin:2px 66px 0 76px;font:400 10px/1.2 var(--font-sans);color:#6f6259;font-variant-numeric:tabular-nums}
+#tab-rider .thrlab span,#tab-health .thrlab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#tab-rider .diffline,#tab-health .diffline{margin-top:7px;padding-left:48px;font:400 12px/1 var(--font-sans);color:#6f6259}
+#tab-rider .diffline b,#tab-health .diffline b{color:#1c1714;font-weight:700;font-variant-numeric:tabular-nums}
+#tab-rider .diffline.over b,#tab-health .diffline.over b{color:#b45309}
+#tab-rider .none,#tab-health .none{font:400 11.5px/1.4 var(--font-sans);color:#a3958a;margin-top:7px}
+#tab-rider .prov,#tab-health .prov{display:inline-block;margin-left:5px;font:600 9.5px/1 var(--font-sans);letter-spacing:.05em;text-transform:uppercase;color:#6f6259;background:#f0e9e1;border:1px solid #e6ddd3;padding:3px 6px;border-radius:999px;vertical-align:1px}
+#tab-rider .rvconnect{margin-top:14px;border:1px solid #f0e2c8;background:#fdf8ee;border-radius:12px;padding:12px 14px}
+#tab-rider .connect{font:400 12.5px/1.55 var(--font-sans);color:#78350f}
+#tab-rider .connect b{color:#92400e;font-weight:700}
+#tab-rider .pil.lk{background:#fdfbf8;border:1px solid #ece4db;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+#tab-rider .pil.lk .pil-top{gap:9px;margin-bottom:2px}
+#tab-rider .pil.lk .pil-top svg{width:22px;height:22px}
+#tab-rider .pil.lk .pil-name{color:#57493f}
+#tab-rider .pil.lk .pil-says{margin:3px 0 0;font-size:11.5px;color:#8d7f74}
+/* left column: about → the offer → ask */
+.vid-read .about{background:#fff;border:1px solid #ece4db;border-radius:12px;padding:14px 15px}
+.vid-read .abt-k{font:700 9.5px/1 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:#a3958a;margin-bottom:6px}
+.vid-read .about p:not(.abt-k){font:400 12.5px/1.6 var(--font-sans);color:#6f6259}
+.vid-read .prolock{margin-top:12px;padding:15px 16px 16px;border-radius:var(--r-xl);border:1px dashed #ddccbd;background:#faf4ee}
+.vid-read .pl-k{font:700 13.5px/1.3 var(--font-sans);letter-spacing:-.01em;color:#1c1714}
+.vid-read .pl-l{font:400 12px/1.55 var(--font-sans);color:#6f6259;margin:4px 0 11px}
+.vid-read .pro-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px 16px;border-radius:9999px;background:#A76340;color:#fff;font:700 13px/1 var(--font-sans);text-decoration:none}
+.vid-read .pro-btn:hover{background:#9A5735}
+.vid-read .askblock{margin-top:12px;display:flex;align-items:center;gap:12px;padding:13px 15px;border:1px dashed #ddccbd;border-radius:12px;background:#faf4ee;cursor:pointer}
+.vid-read .askicon{width:36px;height:36px;border-radius:50%;background:#a35a35;color:#fff;flex:none;display:grid;place-items:center}
+.vid-read .askicon svg{width:17px;height:17px}
+.vid-read .askblock b{display:block;font:700 13.5px/1.3 var(--font-sans);letter-spacing:-.01em;color:#1c1714}
+.vid-read .ask-l{display:block;font:400 12.5px/1.4 var(--font-sans);color:#6f6259;margin-top:2px}
+.vid-read .askblock:hover .ask-l{color:#a35a35}
+/* the lock is never on navigation, and never inside the panel */
+</style>
 </head>
 <body>
 <div class="shell">
@@ -764,12 +660,9 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
       <a class="topbar-back" href="Videos.html">
         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       </a>
-      <span class="topbar-title">Hall Practice</span>
+      <span class="topbar-title">Training Sessions</span>
       <span class="topbar-dot"></span>
       <div class="topbar-spacer"></div>
-      <button class="topbar-action" title="Share">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
       <button class="topbar-action" title="Info">
         <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </button>
@@ -788,12 +681,27 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
 
       <!-- ── LEFT: Video ────────────────────────────────── -->
       <div class="video-panel">
+        <div class="vbar">
+          <span class="vtitle">
+            <span class="vtitle-row">
+              <button class="vico" type="button" aria-label="Star this video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.9l6.1-.8Z"/></svg></button>
+              <button class="vico" type="button" aria-label="Rename this video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+              <b>Hall Practice</b>
+            </span>
+            <p>Mon, 24 Aug '26</p>
+          </span>
+          <span class="vacts">
+            <button class="vb2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share</button>
+            <span class="vmenu">
+              <button class="vico vico-more" type="button" id="vmore-btn" aria-label="More actions" aria-expanded="false" onclick="toggleVideoMenu(event)"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+              <span class="vmenu-pop" id="vmore-pop">
+                <button class="vmenu-item" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>Download summary</button>
+              </span>
+            </span>
+          </span>
+        </div>
         <div class="video-area">
           <img class="video-placeholder" src="../assets/photos/horse-dressage-formal.jpg" alt="Hall Practice"/>
-          <div class="analysis-badge">
-            <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-            Analysis coverage: 76%
-          </div>
           <div class="video-controls">
             <button class="vc-play">
               <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -831,8 +739,6 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <span>covering <b>76%</b> of the clip</span>
             </div>
           </div>
-          <div class="seg-gate">
-          <div class="seg-gate-content">
           <div class="timeline-frames">
             <div class="timeline-frame"><img src="../assets/photos/horse-dressage-formal.jpg" alt=""/></div>
             <div class="timeline-frame"><img src="../assets/photos/horse-side-brown.jpg" alt=""/></div>
@@ -848,41 +754,38 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
               Create Segment
             </button>
-            <span class="timeline-hint">Trim to a single gait or transition to focus the analysis on exactly what you want to see.</span>
-          </div>
-          </div>
-          <div class="seg-gate-overlay fm-only">
-            <div class="seg-gate-card">
-              <span class="seg-gate-lk"><svg width="13" height="13" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg></span>
-              <div class="seg-gate-tx">
-                <b>Segments are part of Pro</b>
-                <span>Trim to a single gait or transition and analyse exactly what you want.</span>
-              </div>
-              <a class="seg-gate-cta" href="Subscription.html">Unlock Segments</a>
-            </div>
-          </div>
+            <span class="timeline-hint">Trim your video and analyse only the moment you care about.</span>
           </div>
         </div>
 
         <div class="vid-read">
-            <!-- AI summary -->
-            <div class="ai-summary-card">
-              <div class="ai-label">
-                <img src="../assets/brand/icon-black.svg" width="12" height="13" style="object-fit:contain;" alt=""/>
-                AI Summary
-              </div>
-              <div class="ai-title">Here's what your horse is telling you</div>
-              <div class="ai-body">Your horse is moving well overall. The head could be more steady, and one leg could be bending more evenly. Record again in a few days and see if this changes.</div>
-              <div style="height:1px;background:rgba(154,87,53,0.15);margin:12px 0 10px;"></div>
-              <div class="a-card-meta">
-                <span>15 strides</span><span class="a-card-meta-sep"></span>
-                <span>Trot / canter</span><span class="a-card-meta-sep"></span>
-                <span>Moderate coverage</span>
-              </div>
+            <!-- About this analysis: what was filmed and how much of it tracked -->
+            <div class="about">
+              <p class="abt-k">About this analysis</p>
+              <p>Fifteen strides, from twenty-nine seconds of trot and canter, filmed from the side, with 76% of frames tracked — enough to compare the left side with the right.</p>
+            </div>
+
+            <!-- The only thing on the screen that asks for money -->
+            <div class="prolock fm-only">
+              <p class="pl-k">Spot patterns before they become problems</p>
+              <p class="pl-l">Unlock full performance and health analysis — six more readings, each one against its published range.</p>
+              <a class="pro-btn" href="Subscription.html">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.5 5 5.5.8-4 3.9.95 5.5-4.95-2.6-4.95 2.6.95-5.5-4-3.9 5.5-.8Z"></path></svg>
+                Go Pro · €26.90/mo
+              </a>
+            </div>
+
+            <!-- Ask -->
+            <div class="askblock" onclick="document.querySelector('.ai-topbar-btn').click()">
+              <span class="askicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-3.8-.9L3 21l1.9-4.9A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"></path></svg></span>
+              <span>
+                <b>Questions about this analysis?</b>
+                <span class="ask-l">Ask Alendis AI why the head is moving more than usual →</span>
+              </span>
             </div>
 
             <!-- This horse over time -->
-          <div class="hist">
+            <div class="hist">
             <div class="hist-hd">
               <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.8" r="5.6"/><path d="M12 5.1v2.7l2 1.5"/><path d="M3 18.8h18"/><circle cx="7" cy="18.8" r="2.1" fill="#fff"/><circle cx="12" cy="18.8" r="2.1" fill="#fff"/><circle cx="17" cy="18.8" r="2.1" fill="#fff"/></svg>
               <div>
@@ -896,7 +799,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                   <div class="sess-top"><span class="sess-date">24 Aug</span><span class="sess-tag">This one</span></div>
                   <div class="sess-meta">15 strides · trot / canter</div>
                 </div>
-                <div class="sess-dots"><span class="sd ok" style="--ic:url(../assets/metrics/stride.png)" title="Stride"></span><span class="sd ok" style="--ic:url(../assets/metrics/hips.png)" title="Hips"></span><span class="sd warn" style="--ic:url(../assets/metrics/head.png)" title="Head"></span><span class="sd warn" style="--ic:url(../assets/metrics/flexibility.png)" title="Flexibility"></span></div>
+                <div class="sess-dots"><span class="sd warn" style="--ic:url(../assets/metrics/stride.png)" title="Stride"></span><span class="sd pending" style="--ic:url(../assets/metrics/hips.png)" title="Hips"></span><span class="sd pending" style="--ic:url(../assets/metrics/head.png)" title="Head"></span><span class="sd pending" style="--ic:url(../assets/metrics/flexibility.png)" title="Flexibility"></span></div>
               </div>
               <div class="sess next">
                 <div class="sess-l">
@@ -912,6 +815,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               Upload another video
             </a>
           </div>
+
         </div>
       </div>
 
@@ -924,231 +828,147 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             <span class="analysis-tab-pill">
               <img src="../assets/brand/horse-head.svg" style="width:12px;height:12px;object-fit:contain;" alt=""/>
             </span>
-            Rider view
+            Performance
           </button>
           <button class="analysis-tab" id="tab-btn-health" onclick="switchTab('health')">
             <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             Health
-            <span class="analysis-tab-lock"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <span class="analysis-tab-pro">Pro</span>
-          </button>
-          <button class="analysis-tab" id="tab-btn-perf" onclick="switchTab('perf')">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            Performance
-            <span class="analysis-tab-lock"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <span class="analysis-tab-pro">Pro</span>
           </button>
         </div>
 
-        <!-- RIDER VIEW tab -->
+        <!-- RIDER VIEW tab · Performance -->
         <div class="analysis-body" id="tab-rider">
 
-          <!-- Silhouette: where we looked -->
-          <div class="sil-card">
-            <div class="sil-cap">Where we looked</div>
-            <div class="sil-stage">
-              <div class="sil-horse"></div>
-      <button class="sil-mk pending" data-p="head" data-lb="below" style="left:11%;top:17%" aria-label="Head"><span class="sil-ic" style="--ic:url(../assets/metrics/head.png)"></span><span class="sil-lb">Head</span></button>
-      <button class="sil-mk pending" data-p="hips" data-lb="below" style="left:78%;top:41%" aria-label="Hips"><span class="sil-ic" style="--ic:url(../assets/metrics/hips.png)"></span><span class="sil-lb">Hips</span></button>
-      <button class="sil-mk pending" data-p="flex" style="left:31%;top:57%" aria-label="Flexibility"><span class="sil-ic" style="--ic:url(../assets/metrics/flexibility.png)"></span><span class="sil-lb">Flexibility</span></button>
-      <button class="sil-mk warn" data-p="stride" style="left:84%;top:86%" aria-label="Stride"><span class="sil-ic" style="--ic:url(../assets/metrics/stride.png)"></span><span class="sil-lb">Stride</span></button>
-            </div>
-            <div class="sil-hint">Tap a marker to jump to its reading — tap it again to release</div>
+          <!-- Arrives with the subscription, never as a teaser -->
+          <div class="rv-filters pro-only">
+            <button class="chip-f" type="button">Center of Mass</button><button class="chip-f" type="button">Stride</button><button class="chip-f" type="button">Head</button><button class="chip-f" type="button">Hips</button><button class="chip-f" type="button">Flexibility</button><button class="chip-f" type="button">Hoof Analysis</button><button class="chip-f" type="button">Beat Balance</button><button class="chip-f" type="button">Stride Frequency</button><button class="chip-f" type="button">Poll Angle</button><button class="chip-f" type="button">Front Foot Lift</button><button class="chip-f" type="button">Per-Stride Cycle</button>
           </div>
 
-          <!-- Contextual chat invite -->
-          <div class="chat-invite" onclick="document.querySelector('.ai-topbar-btn').click()">
-            <div class="chat-invite-ic">
-              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            </div>
-            <div class="chat-invite-tx">
-              <b>Questions about this analysis?</b>
-              <span>Ask Alendis AI why the head nod is asymmetric →</span>
-            </div>
+          <!-- The summary: one sentence, each clause coloured by its state -->
+          <div class="tellcard">
+            <p><em class="watch">The left front is carrying more weight than its published limit allows</em>. <em class="hold">Every other reading on this page is measured, but has no published range to judge it against yet</em>. Record again in a few days and see whether the stride changes.</p>
           </div>
 
-          <!-- Rider-view Pro teaser (follows the aha, doesn't interrupt it) -->
-          <div class="rider-teaser">
-            <div class="rider-teaser-eyebrow">
-              <span class="rider-teaser-lk"><svg width="13" height="13" fill="none" stroke="#fff" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg></span>
-              <span>Pro insight</span>
-            </div>
-            <div class="rider-teaser-title">You're seeing <em>what</em> your horse did.<br/>Pro shows <em>why</em>.</div>
-            <div class="rider-teaser-body">Center of mass, joint angles, full movement loop.</div>
-            <a class="rider-teaser-cta" href="Subscription.html">
-              Unlock Pro
-              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-          </div>
-
-          <!-- Warning -->
-          <div class="warn-card">
-            We saw about half the strides. Record again for a fuller picture.
-          </div>
-
-          <div class="rule-note">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-            <span>A reading is only judged against a <b>published range</b>. Where no range exists yet, the measurement is shown in grey and <b>no verdict is given</b>.</span>
-          </div>
-
-          <!-- Finding: Stride -->
-          <div class="finding-card warn" data-p="stride">
-            <div class="finding-head">
-              <span class="finding-glyph warn" style="--ic:url(../assets/metrics/stride.png)"></span>
-              <span class="finding-name">Stride</span>
-              <span class="finding-chip warn">Watching</span>
-            </div>
-            <div class="finding-title">Front legs differ by 21.4° — the limit is 3°</div>
-            <div class="finding-body">Both ends sit over the published limit for stride asymmetry. The front is 18.4° over; the hind legs are 0.4° over.</div>
-            <div class="stride-data-gate">
-            <div class="frow-rows">
-            <div class="frow warn">
-              <span class="frow-dot"></span>
-              <div class="frow-k">Front legs<small>Right front reaches 10.7° short of the left</small></div>
-              <div class="frow-v">L <b>168.6°</b> · R <b>157.9°</b><br/>asymmetry <b>21.4°</b><span class="frow-rule over">limit 3° · over by 18.4°</span></div>
-            </div>
-            <div class="frow warn">
-              <span class="frow-dot"></span>
-              <div class="frow-k">Back legs<small>Close, but past the limit</small></div>
-              <div class="frow-v">L <b>169.1°</b> · R <b>170.8°</b><br/>asymmetry <b>3.4°</b><span class="frow-rule over">limit 3° · over by 0.4°</span></div>
-            </div>
-            </div>
-            <div class="stride-data-gate-overlay">
-              <a class="stride-unlock-btn" href="Subscription.html">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
-                Unlock exact measurements
-              </a>
-            </div>
-            </div>
-            <a class="finding-link warn" href="#">See full data →</a>
-          </div>
-
-          <!-- Finding: Head -->
-          <div class="finding-card pending" data-p="head">
-            <div class="finding-head">
-              <span class="finding-glyph pending" style="--ic:url(../assets/metrics/head.png)"></span>
-              <span class="finding-name">Head</span>
-              <span class="finding-chip pending">No range yet</span>
-            </div>
-            <div class="finding-title">Impact asymmetry: 28.54% of trunk height</div>
-            <div class="finding-body">This is the measurement, not a judgement. There is no published range for head impact asymmetry yet, so we are not calling it steady or unsteady.</div>
-            <div class="stride-data-gate">
-            <div class="frow-rows">
-            <div class="frow pending">
-              <span class="frow-dot"></span>
-              <div class="frow-k">Through the stride<small>Difference between the two down-phases of the nod</small></div>
-              <div class="frow-v">impact asymmetry<br/><b>28.54%</b> of trunk height<span class="frow-rule none">no published range</span></div>
-            </div>
-            </div>
-            <div class="stride-data-gate-overlay">
-              <a class="stride-unlock-btn" href="Subscription.html">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
-                Unlock exact measurements
-              </a>
-            </div>
-            </div>
-            <a class="finding-link pending" href="#">See full data →</a>
-          </div>
-
-          <!-- Finding: Hips -->
-          <div class="finding-card pending" data-p="hips">
-            <div class="finding-head">
-              <span class="finding-glyph pending" style="--ic:url(../assets/metrics/hips.png)"></span>
-              <span class="finding-name">Hips</span>
-              <span class="finding-chip pending">No range yet</span>
-            </div>
-            <div class="finding-title">Hip asymmetry: 0.79% on impact, 1.05% on push-off</div>
-            <div class="finding-body">Both figures are small, but there is no published range for hip asymmetry yet — so the numbers are shown without a verdict.</div>
-            <div class="stride-data-gate">
-            <div class="frow-rows">
-            <div class="frow pending">
-              <span class="frow-dot"></span>
-              <div class="frow-k">On impact<small>Difference between the two hips as they drop</small></div>
-              <div class="frow-v">asymmetry<br/><b>0.79%</b> of trunk height<span class="frow-rule none">no published range</span></div>
-            </div>
-            <div class="frow pending">
-              <span class="frow-dot"></span>
-              <div class="frow-k">On push-off<small>Difference between the two hips as they lift</small></div>
-              <div class="frow-v">asymmetry<br/><b>1.05%</b> of trunk height<span class="frow-rule none">no published range</span></div>
-            </div>
-            </div>
-            <div class="stride-data-gate-overlay">
-              <a class="stride-unlock-btn" href="Subscription.html">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
-                Unlock exact measurements
-              </a>
-            </div>
-            </div>
-            <a class="finding-link pending" href="#">See full data →</a>
-          </div>
-
-          <!-- Finding: Flexibility -->
-          <div class="finding-card pending" data-p="flex">
-            <div class="finding-head">
-              <span class="finding-glyph pending" style="--ic:url(../assets/metrics/flexibility.png)"></span>
-              <span class="finding-name">Flexibility</span>
-              <span class="finding-chip pending">No range yet</span>
-            </div>
-            <div class="finding-title">Right side bends 12.3° less in front, 13.3° less behind</div>
-            <div class="finding-body">There is no published range for range of motion yet, so these differences are reported as measurements — not as a verdict.</div>
-            <div class="frow-rows">
-            <div class="frow pending">
-              <span class="frow-dot"></span>
-              <div class="frow-k">Front legs<small>Right front bends through a smaller range</small></div>
-              <div class="frow-v">L <b>93.2°</b> · R <b>80.9°</b><br/>difference <b>12.3°</b><span class="frow-rule none">no published range</span></div>
-            </div>
-            </div>
-            <div class="stride-data-gate">
-              <div class="frow-rows">
-              <div class="frow pending">
-                <span class="frow-dot"></span>
-                <div class="frow-k">Back legs<small>The same direction, slightly larger</small></div>
-                <div class="frow-v">L <b>95.4°</b> · R <b>82.1°</b><br/>difference <b>13.3°</b><span class="frow-rule none">no published range</span></div>
-              </div>
-              </div>
-              <p class="frow-why">Across sessions this one is worsening slightly.</p>
-              <div class="stride-data-gate-overlay">
-                <a class="stride-unlock-btn" href="Subscription.html">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.2-2.4"/></svg>
-                  Unlock exact measurements
-                </a>
+          <!-- Center of Mass — opens the panel, states a fact, gives no verdict -->
+          <div class="pil hold com" data-p="com">
+            <span class="pil-top">
+              <span class="pil-glyph hold" style="--ic:url(../assets/metrics/center-of-mass.svg)"></span>
+              <span class="pil-name">Center of Mass</span>
+              <span class="chip hold"><i></i>Not yet readable</span>
+            </span>
+            <p class="pil-says">On average your horse is <b>4% forward of centre</b> in this ride.</p>
+            <div class="silo">
+              <div class="silo-fig" role="img" aria-label="Center of Mass sits 4% forward of centre">
+                <span class="silo-horse"></span>
+                <span class="silo-axis"></span>
+                <span class="silo-cap">Center of Mass</span>
+                <span class="silo-dot"></span>
               </div>
             </div>
+            <div class="comscale">
+              <div class="cs-hd"><span class="cs-r"><b>4% forward</b><span>no published range</span></span></div>
+              <div class="cs-track"><span class="cs-centre"></span><span class="cs-mark" style="left:54%"></span></div>
+              <div class="cs-ax"><span>further back</span><span>centre</span><span>further forward</span></div>
+              <div class="cs-foot"><span>Held across</span><b>15 strides</b></div>
+            </div>
           </div>
 
-          <!-- Rows pointing the same way -->
-          <div class="pattern">
-            <span class="pattern-i">!</span>
-            <p class="pattern-tx">Two readings point the same way: <b>Stride</b> and <b>Flexibility</b> both single out the <b>right side</b>. Only Stride has a published limit — Flexibility is an observation until its range lands — but the agreement in direction is worth mentioning to whoever knows this horse.</p>
+          <!-- Stride -->
+          <div class="pil" data-p="stride">
+            <span class="pil-top"><span class="pil-glyph watch" style="--ic:url(../assets/metrics/stride.png)"></span><span class="pil-name">Stride</span><span class="chip watch"><i></i>Worth watching</span></span>
+            <p class="pil-says">The left front is carrying more weight than the right.</p>
+            <div class="sc">
+              <span class="sc-k">Front</span>
+              <div class="cmp"><span class="k">left</span><span class="b"><i style="width:75.2%"></i></span><span class="v">126.6°</span></div>
+              <div class="cmp"><span class="k">right</span><span class="b"><i class="cut" style="width:75.2%"></i><i class="gap" style="left:75.2%;width:19.2%"></i></span><span class="v">158.9°</span></div>
+              <p class="diffline over">Difference: <b>32.4°</b></p>
+            </div>
+            <div class="sc">
+              <span class="sc-k">Back</span>
+              <div class="cmp"><span class="k">left</span><span class="b"><i class="cut" style="width:89.8%"></i><i class="gap" style="left:89.8%;width:4.5%"></i></span><span class="v">161.1°</span></div>
+              <div class="cmp"><span class="k">right</span><span class="b"><i style="width:89.8%"></i></span><span class="v">153.4°</span></div>
+              <p class="diffline">Difference: <b>7.8°</b></p>
+              <p class="none">no usual range for the back legs yet</p>
+            </div>
           </div>
 
-          <!-- What you can do -->
-          <div class="doable">
-            <div class="doable-h">What you can do</div>
-            <p class="doable-p">Stride asymmetry is over its 3° limit at both ends — mention it to whoever knows this horse. Record again in a few days so the pattern can be read across sessions.</p>
+          <!-- Head -->
+          <div class="pil hold" data-p="head">
+            <span class="pil-top"><span class="pil-glyph hold" style="--ic:url(../assets/metrics/head.png)"></span><span class="pil-name">Head</span><span class="chip hold"><i></i>Not yet readable</span></span>
+            <p class="pil-says">The head moves through the stride and we can measure it. The line below is where a boundary would sit, but it is not confirmed yet.</p>
+            <div class="sc">
+              <span class="sc-k">Head movement</span>
+              <div class="cmp wide"><span class="k">at impact</span><span class="b"><i class="flat" style="width:87.0%"></i><span class="thr" style="left:50.4%"></span></span><span class="v">10.36%</span></div>
+              <div class="cmp wide"><span class="k">at push-off</span><span class="b"><i class="flat" style="width:26.0%"></i><span class="thr" style="left:50.4%"></span></span><span class="v">3.10%</span></div>
+              <div class="thrlab"><span style="left:50.4%">6% — usual</span></div>
+              <p class="none">the boundary is inferred from one staging value <span class="prov">not yet confirmed</span></p>
+            </div>
           </div>
+
+          <!-- Hips -->
+          <div class="pil hold" data-p="hips">
+            <span class="pil-top"><span class="pil-glyph hold" style="--ic:url(../assets/metrics/hips.png)"></span><span class="pil-name">Hips</span><span class="chip hold"><i></i>Not yet readable</span></span>
+            <p class="pil-says">One hip is moving a little differently than the other. We can measure it, but not yet say whether it is much.</p>
+            <div class="sc">
+              <span class="sc-k">Hip movement</span>
+              <div class="cmp wide"><span class="k">at impact</span><span class="b"><i class="flat" style="width:87.0%"></i></span><span class="v">1.03%</span></div>
+              <div class="cmp wide"><span class="k">at push-off</span><span class="b"><i class="flat" style="width:12.7%"></i></span><span class="v">0.15%</span></div>
+            </div>
+          </div>
+
+          <!-- Flexibility -->
+          <div class="pil hold" data-p="flex">
+            <span class="pil-top"><span class="pil-glyph hold" style="--ic:url(../assets/metrics/flexibility.png)"></span><span class="pil-name">Flexibility</span><span class="chip hold"><i></i>Not yet readable</span></span>
+            <p class="pil-says">This card measures consistency stride to stride, not one side against the other — so the left and right figures below cannot answer it.</p>
+            <div class="sc">
+              <span class="sc-k">Front</span>
+              <div class="cmp"><span class="k">left</span><span class="b"><i class="flat" style="width:94.4%"></i></span><span class="v">57.4°</span></div>
+              <div class="cmp"><span class="k">right</span><span class="b"><i class="flat" style="width:87.3%"></i></span><span class="v">53.1°</span></div>
+              <p class="diffline">Difference: <b>4.3°</b></p>
+            </div>
+            <div class="sc">
+              <span class="sc-k">Back</span>
+              <div class="cmp"><span class="k">left</span><span class="b"><i class="flat" style="width:45.2%"></i></span><span class="v">4.7°</span></div>
+              <div class="cmp"><span class="k">right</span><span class="b"><i class="flat" style="width:94.3%"></i></span><span class="v">9.8°</span></div>
+              <p class="diffline">Difference: <b>5.2°</b></p>
+              <p class="none">4.7° of range on a back leg is not a plausible reading</p>
+            </div>
+          </div>
+
+          <!-- The connector closes the readings -->
+          <div class="rvconnect">
+            <p class="connect"><b>These two belong together.</b> The head moves most as the feet land, and the left front is taking more weight — the product's own description says a head that drops more to one side often means one front leg is carrying a bit more.</p>
+          </div>
+
+          <!-- The six that need a subscription — named, never blurred -->
+          <div class="pil lk"><span class="pil-top"><span class="pil-glyph" style="--ic:url(../assets/metrics/hoof.svg)"></span><span class="pil-name">Hoof Analysis</span></span><p class="pil-says">How each hoof lands and leaves the ground.</p></div>
+          <div class="pil lk"><span class="pil-top"><span class="pil-glyph" style="--ic:url(../assets/metrics/beat.svg)"></span><span class="pil-name">Beat Balance</span></span><p class="pil-says">Whether the footfalls are evenly spaced in time.</p></div>
+          <div class="pil lk"><span class="pil-top"><span class="pil-glyph" style="--ic:url(../assets/metrics/stride-frequency.svg)"></span><span class="pil-name">Stride Frequency</span></span><p class="pil-says">How many strides your horse takes in a minute.</p></div>
+          <div class="pil lk"><span class="pil-top"><span class="pil-glyph" style="--ic:url(../assets/metrics/poll-angle.svg)"></span><span class="pil-name">Poll Angle</span></span><p class="pil-says">How your horse is carrying their head and neck.</p></div>
+          <div class="pil lk"><span class="pil-top"><span class="pil-glyph" style="--ic:url(../assets/metrics/front-foot.svg)"></span><span class="pil-name">Front Foot Lift</span></span><p class="pil-says">How high each front foot comes up through the stride.</p></div>
+          <div class="pil lk"><span class="pil-top"><span class="pil-glyph" style="--ic:url(../assets/metrics/per-stride.svg)"></span><span class="pil-name">Per-Stride Cycle</span></span><p class="pil-says">Every reading taken stride by stride, instead of averaged across the clip.</p></div>
 
         </div>
 
         <!-- HEALTH tab -->
         <div class="analysis-body" id="tab-health" style="display:none">
 
-          <div class="locked-wrap">
-          <div class="locked-content" aria-hidden="true">
+          <div>
+          <div>
 
           <!-- Health section chips -->
           <div id="health-section-chips" style="display:flex;gap:8px;flex-wrap:wrap;padding:0 0 16px;border-bottom:1px solid var(--border);margin-bottom:16px;"></div>
 
           <!-- Health sections (each toggleable) -->
           <div id="health-section-movement" class="health-section">
-            <div class="section-divider">Movement Health Analysis</div>
+            <div class="section-divider">The movement breakdown</div>
 
             <!-- Lemniscate chart card -->
             <div class="a-card" style="padding:0;overflow:hidden;">
-              <div style="display:flex;align-items:center;gap:8px;padding:16px 20px 12px;border-bottom:1px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:16px 20px 12px;border-bottom:1px solid var(--border);">
                 <svg width="15" height="15" fill="none" stroke="var(--text-1)" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Movement Health Analysis</span>
-                <button style="margin-left:auto;padding:6px 14px;border-radius:9999px;border:1.5px solid #9A5735;background:transparent;color:#9A5735;font:600 12px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;gap:5px;">
+                <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Movement loop</span>
+                <button style="margin-left:auto;flex-shrink:0;white-space:nowrap;padding:6px 14px;border-radius:9999px;border:1.5px solid #9A5735;background:transparent;color:#9A5735;font:600 12px/1 var(--font-sans);cursor:pointer;display:flex;align-items:center;gap:5px;">
                   <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                   Set as Baseline
                 </button>
@@ -1166,8 +986,10 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                 <line x1="350" y1="60" x2="350" y2="440" stroke="rgba(36,27,18,0.16)" stroke-width="1"/>
 
                 <!-- ── Axis labels ─────────────────────────────────── -->
-                <text x="75" y="244" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">LEFT (-X)</text>
-                <text x="548" y="244" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">RIGHT (+X)</text>
+                <text x="75" y="244" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">LEFT</text>
+                <text x="548" y="244" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">RIGHT</text>
+                <text x="358" y="76" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">FORWARD</text>
+                <text x="358" y="434" font-family="Inter,sans-serif" font-size="11" fill="#7A7469" font-weight="500">BACK</text>
 
                 <!-- ── Multiple stacked lemniscates ───────────────── -->
                 <!-- Black outer strokes — 6 layers, slightly varying size -->
@@ -1203,10 +1025,7 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               </svg>
 
                 <!-- COM badge bottom right -->
-                <div style="position:absolute;bottom:16px;right:20px;display:flex;align-items:center;gap:6px;background:white;border:1px solid var(--border);border-radius:9999px;padding:5px 12px;font:500 12px/1 var(--font-sans);color:var(--text-2);box-shadow:0 1px 4px rgba(0,0,0,0.07);">
-                  <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="0.5" fill="currentColor"/></svg>
-                  COM
-                </div>
+                
               </div>
             </div>
 
@@ -1219,10 +1038,10 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                     <div style="font:700 18px/1.2 var(--font-sans);color:var(--text-1);margin-bottom:4px;">Movement Symmetry Analysis</div>
                     <div style="font:400 12px/1.4 var(--font-sans);color:var(--text-3);">Movement symmetry summary — if there are any concerns please consult a veterinarian.</div>
                   </div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;">
                     <div style="display:flex;background:var(--bg);border:1px solid var(--border);border-radius:9999px;padding:3px;">
-                      <button style="padding:5px 14px;border-radius:9999px;border:none;background:white;color:var(--text-1);font:600 13px/1 var(--font-sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08);">Trainer</button>
-                      <button style="padding:5px 14px;border-radius:9999px;border:none;background:transparent;color:var(--text-3);font:500 13px/1 var(--font-sans);cursor:pointer;">Vet</button>
+                      <button style="padding:5px 14px;border-radius:9999px;border:none;background:white;color:var(--text-1);font:600 13px/1 var(--font-sans);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.08);" data-seg="trainer">Trainer</button>
+                      <button style="padding:5px 14px;border-radius:9999px;border:none;background:transparent;color:var(--text-3);font:500 13px/1 var(--font-sans);cursor:pointer;" data-seg="vet">Vet</button>
                     </div>
                     <button style="display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:9999px;border:1px solid var(--border);background:white;color:var(--text-2);font:500 13px/1 var(--font-sans);cursor:pointer;">
                       <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -1237,37 +1056,14 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <div style="padding:18px 20px 20px;">
                 <div style="display:flex;gap:16px;align-items:flex-start;">
 
-                  <!-- Score circle card (amber) -->
-                  <div style="flex-shrink:0;width:150px;border:2px solid #FDE68A;border-radius:var(--r-xl);padding:16px;text-align:center;background:#FFFBF0;">
-                    <div style="font:500 11px/1 var(--font-sans);color:var(--text-3);margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:5px;">
-                      Movement Score
-                      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    </div>
-                    <div style="position:relative;width:90px;height:90px;margin:0 auto 10px;">
-                      <svg width="90" height="90" viewBox="0 0 90 90">
-                        <!-- Track -->
-                        <circle cx="45" cy="45" r="36" fill="none" stroke="#FDE68A" stroke-width="7"/>
-                        <!-- Progress ~86% -->
-                        <circle cx="45" cy="45" r="36" fill="none" stroke="#F59E0B" stroke-width="7"
-                          stroke-dasharray="195 226" stroke-linecap="round" transform="rotate(-90 45 45)"/>
-                        <!-- Small gray gap arc -->
-                        <circle cx="45" cy="45" r="36" fill="none" stroke="#E5E7EB" stroke-width="7"
-                          stroke-dasharray="31 195" stroke-dashoffset="-195" stroke-linecap="round" transform="rotate(-90 45 45)"/>
-                      </svg>
-                      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                        <span style="font:700 28px/1 var(--font-metric);color:#F59E0B;letter-spacing:-1px;">86</span>
-                        <span style="font:400 10px/1 var(--font-sans);color:var(--text-3);margin-top:3px;">out of 100</span>
-                      </div>
-                    </div>
-                    <div style="font:700 13px/1 var(--font-sans);color:#F59E0B;">Worth watching</div>
-                  </div>
+                  <!-- Movement Score removed: a composite index has no published range behind it -->
 
                   <!-- Right content -->
                   <div style="flex:1;min-width:0;">
                     <!-- Record again prompt -->
                     <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:16px;">
                       <div style="width:36px;height:36px;border-radius:var(--r-md);background:#FEF3C7;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                        <svg width="16" height="16" fill="none" stroke="#F59E0B" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <svg width="16" height="16" fill="none" stroke="#A79E90" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                       </div>
                       <div>
                         <div style="font:700 15px/1.2 var(--font-sans);color:var(--text-1);margin-bottom:3px;">Record again and compare</div>
@@ -1276,36 +1072,28 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                     </div>
 
                     <!-- 2x2 stat grid -->
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:14px;">
                       <div style="border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;text-align:center;">
                         <svg width="18" height="18" fill="none" stroke="var(--info-500)" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:6px;display:block;margin-left:auto;margin-right:auto;"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                         <div style="font:700 22px/1 var(--font-metric);color:var(--text-1);margin-bottom:4px;">15</div>
                         <div style="font:600 9px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Strides Analysed</div>
                       </div>
                       <div style="border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;text-align:center;">
-                        <svg width="18" height="18" fill="none" stroke="var(--pro-500)" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:6px;display:block;margin-left:auto;margin-right:auto;"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
-                          <span style="font:700 22px/1 var(--font-metric);color:var(--text-1);">76%</span>
-                          <span style="padding:2px 8px;border-radius:9999px;background:#FEF3C7;color:#B45309;font:600 10px/1 var(--font-sans);">Usable</span>
-                        </div>
-                        <div style="font:600 9px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Video Coverage</div>
+                        <svg width="18" height="18" fill="none" stroke="var(--text-3)" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:6px;display:block;margin-left:auto;margin-right:auto;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                        <div style="font:700 22px/1 var(--font-metric);color:var(--text-1);margin-bottom:4px;">24 fps</div>
+                        <div style="font:600 9px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Frame rate</div>
                       </div>
                       <div style="border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;text-align:center;">
-                        <svg width="18" height="18" fill="none" stroke="var(--success-500)" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:6px;display:block;margin-left:auto;margin-right:auto;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        <div style="font:700 22px/1 var(--font-metric);color:var(--text-1);margin-bottom:4px;">Low</div>
-                        <div style="font:600 9px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Confidence</div>
-                      </div>
-                      <div style="border:1px solid var(--border);border-radius:var(--r-lg);padding:14px;text-align:center;">
-                        <svg width="18" height="18" fill="none" stroke="#F59E0B" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:6px;display:block;margin-left:auto;margin-right:auto;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                        <div style="font:700 22px/1 var(--font-metric);color:var(--text-1);margin-bottom:4px;">Medium</div>
-                        <div style="font:600 9px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Camera</div>
+                        <svg width="18" height="18" fill="none" stroke="#A79E90" stroke-width="2" viewBox="0 0 24 24" style="margin-bottom:6px;display:block;margin-left:auto;margin-right:auto;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <div style="font:700 22px/1 var(--font-metric);color:var(--text-1);margin-bottom:4px;">Side-on</div>
+                        <div style="font:600 9px/1 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);">Camera angle</div>
                       </div>
                     </div>
 
                     <!-- Low confidence warning -->
                     <div style="background:#FFFBF0;border:1px solid #FDE68A;border-radius:var(--r-lg);padding:12px 14px;margin-bottom:12px;">
-                      <div style="font:700 13px/1.3 var(--font-sans);color:var(--text-1);margin-bottom:4px;">Low confidence session</div>
-                      <div style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Results are limited. Try a side-on video in a straight line with the full horse in frame.</div>
+                      <div style="font:700 13px/1.3 var(--font-sans);color:var(--text-1);margin-bottom:4px;">What this clip gave us</div>
+                      <div style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">15 strides, 76% of frames tracked, 24 fps, filmed side-on. A straight line with the full horse in frame raises all three.</div>
                     </div>
 
                     <!-- Bullet notes -->
@@ -1316,33 +1104,30 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                   </div>
                 </div>
 
-                <!-- Gait Rhythm Screening -->
+                <!-- Rhythm screening -->
                 <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
-                    <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Gait Rhythm Screening</span>
+                    <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Rhythm screening</span>
                     <svg width="14" height="14" fill="var(--pro-500)" viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/></svg>
-                    <div style="margin-left:auto;display:flex;align-items:center;gap:6px;">
-                      <svg width="14" height="14" fill="none" stroke="var(--success-500)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
-                      <span style="font:600 12px/1 var(--font-sans);color:var(--success-700);">Worth watching</span>
+                    <span style="margin-left:auto;padding:5px 12px;border-radius:9999px;background:rgba(36,27,18,0.045);border:1px solid #E4DDD2;color:var(--text-3);font:600 11px/1 var(--font-sans);white-space:nowrap;">Not yet readable</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:8px;">
+                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #E4DDD2;border-radius:var(--r-lg);background:rgba(36,27,18,0.045);">
+                      <span style="width:8px;height:8px;border-radius:50%;background:#C6BFB3;flex-shrink:0;"></span>
+                      <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Rhythm</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #E4DDD2;border-radius:var(--r-lg);background:rgba(36,27,18,0.045);">
+                      <span style="width:8px;height:8px;border-radius:50%;background:#C6BFB3;flex-shrink:0;"></span>
+                      <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Head</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #E4DDD2;border-radius:var(--r-lg);background:rgba(36,27,18,0.045);">
+                      <span style="width:8px;height:8px;border-radius:50%;background:#C6BFB3;flex-shrink:0;"></span>
+                      <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Hips</span>
                     </div>
                   </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
-                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #FDE68A;border-radius:var(--r-lg);background:#FFFBF0;">
-                      <span style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0;"></span>
-                      <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Gait rhythm</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #FDE68A;border-radius:var(--r-lg);background:#FFFBF0;">
-                      <span style="width:8px;height:8px;border-radius:50%;background:#F59E0B;flex-shrink:0;"></span>
-                      <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Head bob</span>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #D1FAE5;border-radius:var(--r-lg);background:#F0FDF4;">
-                      <span style="width:8px;height:8px;border-radius:50%;background:#10B981;flex-shrink:0;"></span>
-                      <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Hip hike</span>
-                    </div>
-                  </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px;">
-                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #D1FAE5;border-radius:var(--r-lg);background:#F0FDF4;">
-                      <span style="width:8px;height:8px;border-radius:50%;background:#10B981;flex-shrink:0;"></span>
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-bottom:14px;">
+                    <div style="display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #E4DDD2;border-radius:var(--r-lg);background:rgba(36,27,18,0.045);">
+                      <span style="width:8px;height:8px;border-radius:50%;background:#C6BFB3;flex-shrink:0;"></span>
                       <span style="font:500 13px/1 var(--font-sans);color:var(--text-1);">Shoulder drop</span>
                     </div>
                   </div>
@@ -1352,91 +1137,100 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             </div>
           </div>
 
-          <div id="health-section-headpelvis" class="health-section" style="display:none">
-            <div class="section-divider">Head &amp; Pelvis Movement</div>
-            <div class="a-card"><div class="a-card-body" style="color:var(--text-dis);font:400 13px/1.5 var(--font-sans);padding:12px 0;">Head &amp; Pelvis Movement charts will appear here.</div></div>
-          </div>
+          
 
           <div id="health-section-limb" class="health-section" style="display:none">
-            <div class="section-divider">Limb Load</div>
+            <div class="section-divider">Left and right, side by side</div>
 
             <!-- Data types legend -->
             <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px;font:400 12px/1 var(--font-sans);color:var(--text-3);">
               <span style="font:500 12px/1 var(--font-sans);color:var(--text-3);">Data types:</span>
               <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--info-500);"></span>Per Stride</span>
-              <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#F59E0B;"></span>Frame-by-Frame</span>
-              <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#10B981;"></span>Stride Overlay</span>
+              <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:#A79E90;"></span>Frame-by-Frame</span>
+              <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--info-400-dk);"></span>Stride Overlay</span>
               <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:50%;background:var(--text-dis);"></span>Video Average</span>
             </div>
 
-            <!-- Head bob + Pelvis asymmetry — 2 col -->
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <!-- Head + Hips — two-up only when a column can hold a chart -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:12px;">
 
-              <!-- Head bob -->
-              <div class="a-card" style="padding:0;overflow:hidden;border-top:3px solid #10B981;">
+              <!-- Head -->
+              <div class="a-card" style="padding:0;overflow:hidden;border-top:3px solid #C6BFB3;">
                 <div style="padding:16px 18px;">
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-                    <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Head bob</span>
+                    <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Head</span>
                     <button style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--info-500);background:white;color:var(--info-500);font:600 11px/1;cursor:pointer;display:flex;align-items:center;justify-content:center;">i</button>
                     <span style="display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;border:1px solid var(--border);background:var(--bg);font:500 11px/1 var(--font-sans);color:var(--text-3);">
                       <span style="width:6px;height:6px;border-radius:50%;background:var(--text-dis);"></span>Video Average
                     </span>
-                    <span style="margin-left:auto;padding:5px 14px;border-radius:9999px;background:#D1FAE5;color:#065F46;font:700 12px/1.3 var(--font-sans);">Even movement</span>
+                    <span style="margin-left:auto;padding:5px 12px;border-radius:9999px;background:rgba(36,27,18,0.06);border:1px solid #E4DDD2;color:var(--text-3);font:600 11px/1.3 var(--font-sans);">Not yet readable</span>
                   </div>
-                  <div style="font:400 12px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:14px;">Forelimb asymmetry indicator</div>
+                  <div style="font:400 12px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:14px;">How much the head drops as each front foot lands</div>
                   <div style="background:var(--bg);border-radius:var(--r-lg);padding:14px;margin-bottom:12px;">
                     <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px;">
                       <span style="font:700 32px/1 var(--font-metric);color:var(--text-1);letter-spacing:-1px;">0.74</span>
                       <span style="font:400 14px/1 var(--font-sans);color:var(--text-3);">% trunk</span>
                     </div>
-                    <div style="font:400 11px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:10px;">Head drop difference as % of trunk length (MinDiff)</div>
+                    <div style="font:400 11px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:10px;">Head drop difference, as % of trunk height</div>
                     <div style="height:5px;border-radius:3px;background:#E5E7EB;overflow:hidden;">
-                      <div style="width:14%;height:100%;background:#10B981;border-radius:3px;"></div>
+                      <div style="width:14%;height:100%;background:#C6BFB3;border-radius:3px;"></div>
                     </div>
                   </div>
                   <ul style="margin:0 0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px;">
-                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Side: Not localized</li>
-                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Push-off (MaxDiff): -0.07% trunk</li>
+                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Not localised to one side</li>
+                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">At push-off: −0.07%</li>
                   </ul>
                 </div>
               </div>
 
-              <!-- Pelvis asymmetry -->
-              <div class="a-card" style="padding:0;overflow:hidden;border-top:3px solid #10B981;">
+              <!-- Hips -->
+              <div class="a-card" style="padding:0;overflow:hidden;border-top:3px solid #C6BFB3;">
                 <div style="padding:16px 18px;">
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-                    <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Pelvis asymmetry</span>
+                    <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Hips</span>
                     <button style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--info-500);background:white;color:var(--info-500);font:600 11px/1;cursor:pointer;display:flex;align-items:center;justify-content:center;">i</button>
                     <span style="display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;border:1px solid var(--border);background:var(--bg);font:500 11px/1 var(--font-sans);color:var(--text-3);">
                       <span style="width:6px;height:6px;border-radius:50%;background:var(--text-dis);"></span>Video Average
                     </span>
-                    <span style="margin-left:auto;padding:5px 14px;border-radius:9999px;background:#D1FAE5;color:#065F46;font:700 12px/1.3 var(--font-sans);">Even movement</span>
+                    <span style="margin-left:auto;padding:5px 12px;border-radius:9999px;background:rgba(36,27,18,0.06);border:1px solid #E4DDD2;color:var(--text-3);font:600 11px/1.3 var(--font-sans);">Not yet readable</span>
                   </div>
-                  <div style="font:400 12px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:14px;">Pelvis midline vertical displacement relative to withers</div>
+                  <div style="font:400 12px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:14px;">How much the hips rise and fall, measured against the withers</div>
                   <div style="background:var(--bg);border-radius:var(--r-lg);padding:14px;margin-bottom:12px;">
                     <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:4px;">
                       <span style="font:700 32px/1 var(--font-metric);color:var(--text-1);letter-spacing:-1px;">0.89</span>
                       <span style="font:400 14px/1 var(--font-sans);color:var(--text-3);">% trunk</span>
                     </div>
-                    <div style="font:400 11px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:10px;">Pelvis drop difference as % of trunk length (MinDiff)</div>
-                    <div style="height:5px;border-radius:3px;background:#E5E7EB;overflow:hidden;">
-                      <div style="width:15%;height:100%;background:#10B981;border-radius:3px;"></div>
-                    </div>
+                    <div style="font:400 11px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:10px;">Difference between the two hips, as % of trunk height</div>
+                    <div style="height:5px;border-radius:3px;background:#E5E7EB;overflow:hidden;"><div style="width:15%;height:100%;background:#C6BFB3;border-radius:3px;"></div></div>
                   </div>
+                  <div class="sub-k" style="margin-top:14px">Every stride, laid over one cycle</div>
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end"><text x="26" y="17">+2%</text><text x="26" y="70">0</text><text x="26" y="123">−2%</text></g>
+                      <line x1="31" y1="14" x2="31" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="120" x2="262" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="67" x2="262" y2="67" stroke="rgba(36,27,18,0.14)" stroke-dasharray="4 4"/>
+                      <path d="M38.0,54.5L41.2,50.0L44.3,45.8L47.5,42.0L50.7,38.5L53.9,35.5L57.0,32.9L60.2,30.9L63.4,29.5L66.5,28.6L69.7,28.2L72.9,28.4L76.1,29.1L79.2,30.2L82.4,31.8L85.6,33.7L88.7,36.0L91.9,38.4L95.1,41.1L98.3,43.9L101.4,46.7L104.6,49.5L107.8,52.2L110.9,54.9L114.1,57.4L117.3,59.7L120.5,61.8L123.6,63.7L126.8,65.4L130.0,66.9L133.1,68.2L136.3,69.4L139.5,70.5L142.7,71.4L145.8,72.4L149.0,73.3L152.2,74.2L155.3,75.2L158.5,76.3L161.7,77.5L164.9,78.8L168.0,80.2L171.2,81.9L174.4,83.6L177.5,85.5L180.7,87.4L183.9,89.5L187.1,91.5L190.2,93.5L193.4,95.4L196.6,97.1L199.7,98.7L202.9,100.0L206.1,101.0L209.3,101.6L212.4,101.7L215.6,101.5L218.8,100.7L221.9,99.5L225.1,97.7L228.3,95.5L231.5,92.7L234.6,89.5L237.8,85.9L241.0,81.9L244.1,77.7L247.3,73.2L250.5,68.5L253.7,63.8L256.8,59.1L260.0,54.5" fill="none" stroke="#A79E90" stroke-width="1.2" opacity="0.45"/>
+                      <path d="M38.0,75.4L41.2,70.7L44.3,66.0L47.5,61.3L50.7,56.7L53.9,52.4L57.0,48.3L60.2,44.6L63.4,41.2L66.5,38.4L69.7,36.0L72.9,34.1L76.1,32.7L79.2,31.9L82.4,31.5L85.6,31.6L88.7,32.2L91.9,33.1L95.1,34.4L98.3,36.0L101.4,37.8L104.6,39.8L107.8,41.9L110.9,44.1L114.1,46.2L117.3,48.4L120.5,50.4L123.6,52.3L126.8,54.1L130.0,55.7L133.1,57.2L136.3,58.6L139.5,59.8L142.7,60.8L145.8,61.8L149.0,62.8L152.2,63.7L155.3,64.7L158.5,65.7L161.7,66.8L164.9,68.0L168.0,69.4L171.2,71.0L174.4,72.7L177.5,74.7L180.7,76.8L183.9,79.1L187.1,81.6L190.2,84.2L193.4,86.9L196.6,89.6L199.7,92.2L202.9,94.8L206.1,97.3L209.3,99.5L212.4,101.4L215.6,103.0L218.8,104.2L221.9,104.9L225.1,105.2L228.3,105.0L231.5,104.2L234.6,102.8L237.8,101.0L241.0,98.6L244.1,95.6L247.3,92.3L250.5,88.5L253.7,84.4L256.8,80.0L260.0,75.4" fill="none" stroke="#A79E90" stroke-width="1.2" opacity="0.45"/>
+                      <path d="M38.0,64.9L41.2,60.2L44.3,55.5L47.5,51.1L50.7,47.0L53.9,43.2L57.0,39.8L60.2,36.8L63.4,34.3L66.5,32.4L69.7,31.0L72.9,30.1L76.1,29.7L79.2,29.9L82.4,30.5L85.6,31.6L88.7,33.0L91.9,34.8L95.1,36.8L98.3,39.1L101.4,41.5L104.6,43.9L107.8,46.4L110.9,48.9L114.1,51.3L117.3,53.6L120.5,55.7L123.6,57.7L126.8,59.5L130.0,61.1L133.1,62.6L136.3,63.9L139.5,65.1L142.7,66.1L145.8,67.1L149.0,68.1L152.2,69.0L155.3,70.0L158.5,71.1L161.7,72.3L164.9,73.6L168.0,75.1L171.2,76.7L174.4,78.5L177.5,80.5L180.7,82.6L183.9,84.9L187.1,87.2L190.2,89.5L193.4,91.9L196.6,94.2L199.7,96.4L202.9,98.4L206.1,100.1L209.3,101.6L212.4,102.7L215.6,103.4L218.8,103.6L221.9,103.3L225.1,102.6L228.3,101.3L231.5,99.5L234.6,97.1L237.8,94.3L241.0,91.0L244.1,87.3L247.3,83.2L250.5,78.9L253.7,74.3L256.8,69.6L260.0,64.9" fill="none" stroke="#8A8177" stroke-width="2.3" stroke-linejoin="round"/>
+                      <g class="ch-axt" text-anchor="middle"><text x="40" y="134">0%</text><text x="112" y="134">25%</text><text x="184" y="134">50%</text><text x="256" y="134">100%</text><text x="147" y="150">Stride cycle (%)</text></g>
+                    </svg>
+                  </div>
+                  <p class="none-line">Drawn in grey: the hips are measured, but there is no published range to judge them against yet.</p>
                   <ul style="margin:0 0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px;">
-                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Side: Not localized</li>
-                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Push-off (MaxDiff): 0.00% trunk</li>
-                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Hip bar tilt: Not enough evidence</li>
+                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Not localised to one side</li>
+                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">At push-off: 0.00%</li>
+                    <li style="font:400 12px/1.5 var(--font-sans);color:var(--text-2);">Hip bar tilt: not enough evidence</li>
                   </ul>
                 </div>
               </div>
             </div>
 
-            <!-- Limb Load by Fetlock Drop -->
-            <div class="a-card" style="padding:0;overflow:hidden;border-top:3px solid #10B981;">
+            <!-- Front and back legs, by fetlock drop -->
+            <div class="a-card" style="padding:0;overflow:hidden;border-top:3px solid #C6BFB3;">
               <div style="padding:16px 18px 20px;">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-                  <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Limb Load by Fetlock Drop</span>
+                  <span style="font:700 15px/1 var(--font-sans);color:var(--text-1);">Front and back legs</span>
                   <button style="width:20px;height:20px;border-radius:50%;border:1.5px solid var(--info-500);background:white;color:var(--info-500);font:600 11px/1;cursor:pointer;display:flex;align-items:center;justify-content:center;">i</button>
                   <span style="display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:9999px;border:1px solid var(--border);background:var(--bg);font:500 11px/1 var(--font-sans);color:var(--text-3);">
                     <span style="width:6px;height:6px;border-radius:50%;background:var(--text-dis);"></span>Video Average
@@ -1444,195 +1238,71 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                 </div>
                 <div style="font:400 12px/1.4 var(--font-sans);color:var(--text-3);margin-bottom:20px;">Video average across 15 strides — how evenly the horse loads each limb</div>
 
-                <!-- Limb bars -->
-                <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:20px;">
-
-                  <!-- LF -->
-                  <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                      <span style="font:700 13px/1 var(--font-sans);color:var(--text-1);">LF</span>
-                      <span style="font:400 11px/1 var(--font-sans);color:var(--text-3);">168.6° (10.7° higher than RF) <span style="font:700 13px/1 var(--font-metric);color:#F59E0B;margin-left:6px;">-10.72</span></span>
-                    </div>
-                    <div style="height:8px;border-radius:4px;background:#E5E7EB;overflow:hidden;">
-                      <div style="width:58%;height:100%;background:#F59E0B;border-radius:4px;"></div>
-                    </div>
-                  </div>
-
-                  <!-- RF -->
-                  <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                      <span style="font:700 13px/1 var(--font-sans);color:var(--text-1);">RF</span>
-                      <span style="font:400 11px/1 var(--font-sans);color:var(--text-3);">157.9° (10.7° lower than LF) <span style="font:700 13px/1 var(--font-metric);color:#10B981;margin-left:6px;">+10.72</span></span>
-                    </div>
-                    <div style="height:8px;border-radius:4px;background:#E5E7EB;overflow:hidden;">
-                      <div style="width:90%;height:100%;background:#10B981;border-radius:4px;"></div>
-                    </div>
-                  </div>
-
-                  <!-- LH -->
-                  <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                      <span style="font:700 13px/1 var(--font-sans);color:var(--text-1);">LH</span>
-                      <span style="font:400 11px/1 var(--font-sans);color:var(--text-3);">169.1° (1.7° lower than RH) <span style="font:700 13px/1 var(--font-metric);color:#10B981;margin-left:6px;">+1.71</span></span>
-                    </div>
-                    <div style="height:8px;border-radius:4px;background:#E5E7EB;overflow:hidden;">
-                      <div style="width:30%;height:100%;background:#10B981;border-radius:4px;"></div>
-                    </div>
-                  </div>
-
-                  <!-- RH -->
-                  <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-                      <span style="font:700 13px/1 var(--font-sans);color:var(--text-1);">RH</span>
-                      <span style="font:400 11px/1 var(--font-sans);color:var(--text-3);">170.8° (1.7° higher than LH) <span style="font:700 13px/1 var(--font-metric);color:#F59E0B;margin-left:6px;">-1.71</span></span>
-                    </div>
-                    <div style="height:8px;border-radius:4px;background:#E5E7EB;overflow:hidden;">
-                      <div style="width:24%;height:100%;background:#F59E0B;border-radius:4px;"></div>
-                    </div>
-                  </div>
+                <div class="sc">
+                  <span class="sc-k">Front</span>
+                  <div class="cmp"><span class="k">left</span><span class="b"><i style="width:75.2%"></i></span><span class="v">126.6°</span></div>
+                  <div class="cmp"><span class="k">right</span><span class="b"><i class="cut" style="width:75.2%"></i><i class="gap" style="left:75.2%;width:19.2%"></i></span><span class="v">158.9°</span></div>
+                  <p class="diffline over">Difference: <b>32.4°</b></p>
+                  <p class="none">the published limit is 3° — over by 29.4°</p>
                 </div>
-
-                <!-- Summary row -->
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--border);padding-top:16px;">
-                  <div style="text-align:center;">
-                    <div style="font:700 24px/1 var(--font-metric);color:var(--text-1);letter-spacing:-0.5px;margin-bottom:4px;">21.43°</div>
-                    <div style="font:600 9px/1.2 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);margin-bottom:3px;">Fore Load Range (L vs R)</div>
-                    <div style="font:400 11px/1.3 var(--font-sans);color:var(--text-dis);">Right fore shows more fetlock drop</div>
-                  </div>
-                  <div style="text-align:center;">
-                    <div style="font:700 24px/1 var(--font-metric);color:var(--text-1);letter-spacing:-0.5px;margin-bottom:4px;">3.43°</div>
-                    <div style="font:600 9px/1.2 var(--font-sans);letter-spacing:1px;text-transform:uppercase;color:var(--text-3);margin-bottom:3px;">Hind Load Range (L vs R)</div>
-                    <div style="font:400 11px/1.3 var(--font-sans);color:var(--text-dis);">Left hind shows more fetlock drop</div>
-                  </div>
+                <div class="sc" style="margin-top:16px">
+                  <span class="sc-k">Back</span>
+                  <div class="cmp"><span class="k">left</span><span class="b"><i class="cut" style="width:89.8%"></i><i class="gap" style="left:89.8%;width:4.5%"></i></span><span class="v">161.1°</span></div>
+                  <div class="cmp"><span class="k">right</span><span class="b"><i style="width:89.8%"></i></span><span class="v">153.4°</span></div>
+                  <p class="diffline">Difference: <b>7.8°</b></p>
+                  <p class="none">no usual range for the back legs yet</p>
                 </div>
+                <p class="none-line" style="margin-bottom:18px">The same comparison the Performance panel makes on the Stride card — drawn here with the fetlock-drop measurement behind it.</p>
+                <div class="sub-k">How far each leg swings, forward and back</div>
+                <div class="rom-rows">
+                  <div class="rom"><div class="ss-top"><span class="ss-k">Front left</span><span class="ss-v">39.9° total · 14.9° forward · 25.1° back</span></div><div class="rom-b"><i style="left:0;width:33.1%"></i><i class="b" style="left:33.1%;width:55.8%"></i></div></div>
+                  <div class="rom"><div class="ss-top"><span class="ss-k">Front right</span><span class="ss-v">36.8° total · 12.6° forward · 24.2° back</span></div><div class="rom-b"><i style="left:0;width:28.0%"></i><i class="b" style="left:28.0%;width:53.8%"></i></div></div>
+                  <div class="rom"><div class="ss-top"><span class="ss-k">Back left</span><span class="ss-v">29.4° total · 13.9° forward · 15.4° back</span></div><div class="rom-b"><i style="left:0;width:30.9%"></i><i class="b" style="left:30.9%;width:34.2%"></i></div></div>
+                  <div class="rom"><div class="ss-top"><span class="ss-k">Back right</span><span class="ss-v">31.8° total · 15° forward · 16.9° back</span></div><div class="rom-b"><i style="left:0;width:33.3%"></i><i class="b" style="left:33.3%;width:37.6%"></i></div><div class="ss-s">far side — lower confidence</div></div>
+                </div>
+                <p class="none-line">Front legs swing through a wider arc than back legs on every horse, so the two pairs are read against each other, not across. There is no published range for either yet.</p>
               </div>
             </div>
           </div>
 
-          <div id="health-section-stride" class="health-section" style="display:none">
-            <div class="section-divider">Stride Characteristics</div>
-            <div class="a-card"><div class="a-card-body" style="color:var(--text-dis);font:400 13px/1.5 var(--font-sans);padding:12px 0;">Stride Characteristics charts will appear here.</div></div>
+          
+
+          
+
+          
+
+          
+
           </div>
 
-          <div id="health-section-joints" class="health-section" style="display:none">
-            <div class="section-divider">Joint Angles</div>
-            <div class="a-card"><div class="a-card-body" style="color:var(--text-dis);font:400 13px/1.5 var(--font-sans);padding:12px 0;">Joint Angles charts will appear here.</div></div>
           </div>
+        
+<!-- Health also holds the movement breakdown formerly under its own tab -->
 
-          <div id="health-section-elevation" class="health-section" style="display:none">
-            <div class="section-divider">Head / Pelvis / Elevation</div>
-            <div class="a-card"><div class="a-card-body" style="color:var(--text-dis);font:400 13px/1.5 var(--font-sans);padding:12px 0;">Head / Pelvis / Elevation charts will appear here.</div></div>
-          </div>
+          <div>
+            <div>
 
-          <div id="health-section-frontal" class="health-section" style="display:none">
-            <div class="section-divider">Frontal Analysis</div>
-            <div class="a-card"><div class="a-card-body" style="color:var(--text-dis);font:400 13px/1.5 var(--font-sans);padding:12px 0;">Frontal Analysis charts will appear here.</div></div>
-          </div>
+              
 
-          <div class="warn-card">
-            Some metrics may be incomplete. Moderate analysis coverage — create a Segment for higher accuracy.
-          </div>
-
-          </div><!-- /locked-content -->
-
-          <!-- Unified "Members only" overlay -->
-          <div class="locked-overlay">
-            <div class="lock-card">
-              <div class="lock-ic">
-                <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <div class="lock-title">Unlock Health &amp; Performance</div>
-              <div class="lock-price"><span class="lock-price-amt">€26.90</span><span class="lock-price-per">/month</span></div>
-              <div class="lock-body">See the full biomechanical picture behind every session.</div>
-              <ul class="lock-feats">
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>Center of mass tracking</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Hoof contact timing</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/></svg>Joint angles (front + back)</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Session-over-session trends</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Full stride breakdown</li>
-              </ul>
-              <a class="lock-cta" href="Subscription.html">
-                See more with Pro
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <div class="lock-note">Cancel anytime</div>
-            </div>
-          </div>
-          </div><!-- /locked-wrap -->
-        </div>
-
-        <!-- PERFORMANCE tab — unified blurred paywall -->
-        <div class="analysis-body" id="tab-perf" style="display:none">
-          <div class="locked-wrap">
-            <!-- Real-looking metrics, blurred behind the lock -->
-            <div class="locked-content" aria-hidden="true">
-
-              <div class="ai-summary-card">
-                <div class="ai-label">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                  Performance
-                </div>
-                <div class="ai-title">Weight sits slightly left through the whole clip</div>
-                <div class="ai-body">Center of mass drifts 3.4 cm left of the midline and stays there. Stride frequency and beat balance hold steady, so it reads as a carriage habit rather than a rhythm fault.</div>
-              </div>
-
+              <div class="section-divider">Performance charts</div>
               <div class="perf-nav">
-                <button data-go="p-com">Center of Mass</button>
                 <button data-go="p-hoof">Hoof Analysis</button>
                 <button data-go="p-beat">Beat Balance</button>
                 <button data-go="p-spm">Stride Frequency</button>
                 <button data-go="p-poll">Poll Angle</button>
-                <button data-go="p-head">Head Position</button>
+                <button data-go="p-head">Head</button>
                 <button data-go="p-lift">Front Foot Lift</button>
-                <button data-go="p-bal">Stride Balance</button>
                 <button data-go="p-cyc">Per-Stride Cycle</button>
               </div>
 
               <!-- Center of Mass — opens the panel -->
-              <div class="ch-card" id="p-com">
-                <div class="ch-hd">
-                  <div class="ch-t">Center of Mass Analysis</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
-                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
-                </div>
-                <div class="ch-body">
-                <div class="com-fig">
-                  <div class="com-mini-h"></div>
-                  <div class="com-dot"></div>
-                </div>
-                <div class="sbar-row"><span class="sbar-k">Stability score</span><span class="sbar-v">87%</span></div>
-                <div class="sbar"><i style="width:87%"></i></div>
-                <div class="com-read" style="margin-top:15px">Sits <b>3.4 cm</b> left of the midline</div>
-                <div class="com-sub">Path of the body's balance point across the 15 detected strides.</div>
-                <div class="com-plot">
-                  <svg viewBox="0 0 320 84" preserveAspectRatio="none" style="height:84px">
-                    <path d="M8,42 L8,30 L38,26 L68,34 L98,24 L128,29 L158,22 L188,31 L218,25 L248,33 L278,27 L312,31 L312,42 Z" fill="rgba(154,87,53,0.10)"/>
-                    <line x1="8" y1="42" x2="312" y2="42" stroke="rgba(36,27,18,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
-                    <line x1="8" y1="28" x2="312" y2="28" stroke="rgba(154,87,53,0.45)" stroke-width="1"/>
-                    <path d="M8,30 L38,26 L68,34 L98,24 L128,29 L158,22 L188,31 L218,25 L248,33 L278,27 L312,31" fill="none" stroke="var(--warm-600)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-                    <text x="312" y="24" text-anchor="end" style="font:600 9px Inter,sans-serif" fill="var(--warm-600)">mean</text>
-                    <text x="8" y="55" style="font:600 9px Inter,sans-serif" fill="rgba(36,27,18,0.45)">midline</text>
-                  </svg>
-                </div>
-                <div class="com-axis"><span>Left</span><span>Start → end of clip</span><span>Right</span></div>
-                <div class="com-facts">
-                  <div>
-                    <div class="com-fact-k">Sway range</div>
-                    <div class="com-fact-v">5.1<span>cm</span></div>
-                  </div>
-                  <div>
-                    <div class="com-fact-k">Time left of midline</div>
-                    <div class="com-fact-v">86<span>%</span></div>
-                  </div>
-                </div>
-                </div>
-              </div>
+              
 
               <!-- Hoof Analysis -->
               <div class="ch-card" id="p-hoof">
                 <div class="ch-hd">
-                  <div class="ch-t">Hoof Analysis</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <img class="ch-ico" src="../assets/metrics/hoof.svg" alt=""/><div class="ch-t">Hoof Analysis</div>
+                  
                   <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
                 </div>
                 <div class="ch-body">
@@ -1640,6 +1310,14 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                     <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                     <span>Filmed from the left side. Right-side readings come from the far limbs, so they carry lower confidence.</span>
                   </div>
+                  <div class="sub-k">Stance and swing, as a share of each stride</div>
+                  <div class="ss-rows">
+                    <div class="ss"><div class="ss-top"><span class="ss-k">Front left</span><span class="ss-v">28.4% stance · 71.6% swing · 125 ms</span></div><div class="ss-b"><i style="width:28.4%"></i></div><div class="ss-s">stance SD 34.6 ms · swing SD 111.2 ms</div></div>
+                    <div class="ss"><div class="ss-top"><span class="ss-k">Front right</span><span class="ss-v">32.7% stance · 67.3% swing · 138 ms</span></div><div class="ss-b"><i style="width:32.7%"></i></div><div class="ss-s">stance SD 43.3 ms · swing SD 95.5 ms</div></div>
+                    <div class="ss"><div class="ss-top"><span class="ss-k">Back left</span><span class="ss-v">30.3% stance · 69.7% swing · 157 ms</span></div><div class="ss-b"><i style="width:30.3%"></i></div><div class="ss-s">stance SD 92.0 ms · swing SD 296.6 ms</div></div>
+                    <div class="ss"><div class="ss-top"><span class="ss-k">Back right</span><span class="ss-v">24.7% stance · 75.3% swing · 131 ms</span></div><div class="ss-b"><i style="width:24.7%"></i></div><div class="ss-s">far side — lower confidence</div></div>
+                  </div>
+                  <p class="none-line">The front left spends the least time on the ground of the four. There is no published range for stance share yet, so this is the measurement only.</p>
                   <div class="quad">
                     <div class="quad-t">
                       <div class="quad-k">Front left</div>
@@ -1652,12 +1330,12 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                       <div class="quad-s">Far side — lower confidence</div>
                     </div>
                     <div class="quad-t">
-                      <div class="quad-k">Hind left</div>
+                      <div class="quad-k">Back left</div>
                       <div class="quad-v">9.4<span>cm</span></div>
                       <div class="quad-s">Toe-first at contact</div>
                     </div>
                     <div class="quad-t off">
-                      <div class="quad-k">Hind right</div>
+                      <div class="quad-k">Back right</div>
                       <div class="quad-na">Not enough clean frames from this angle.</div>
                     </div>
                   </div>
@@ -1668,11 +1346,12 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <!-- Beat Balance -->
               <div class="ch-card" id="p-beat">
                 <div class="ch-hd">
-                  <div class="ch-t">Beat Balance (combined LAP/DAP)</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <img class="ch-ico" src="../assets/metrics/beat.svg" alt=""/><div class="ch-t">Beat Balance</div>
+                  
                   <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
                 </div>
                 <div class="ch-body">
+                  <div class="ch-note">combined LAP / DAP</div>
                   <div class="ch-plot">
                     <svg viewBox="0 0 268 156">
                       <g class="ch-axl" text-anchor="end">
@@ -1697,15 +1376,21 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <!-- Stride Frequency -->
               <div class="ch-card" id="p-spm">
                 <div class="ch-hd">
-                  <div class="ch-t">Stride Frequency (SPM)</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <img class="ch-ico" src="../assets/metrics/stride-frequency.svg" alt=""/><div class="ch-t">Stride Frequency</div>
+                  
                   <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
                 </div>
                 <div class="ch-body">
+                  <div class="ch-note">strides per minute (SPM)</div>
+                  <div class="figs">
+                    <div class="fig"><b>0.70</b><span>strides per second</span></div>
+                    <div class="fig"><b>1424</b><span>ms mean stride</span></div>
+                    <div class="fig"><b>15</b><span>strides analysed</span></div>
+                  </div>
                   <div class="ch-plot">
                     <svg viewBox="0 0 268 156">
                       <g class="ch-axl" text-anchor="end">
-                        <text x="26" y="15">250</text><text x="26" y="70">124</text><text x="26" y="125">0</text>
+                        <text x="26" y="15">84</text><text x="26" y="70">42</text><text x="26" y="125">0</text>
                       </g>
                       <line x1="31" y1="12" x2="31" y2="122" stroke="rgba(36,27,18,0.22)"/>
                       <line x1="31" y1="122" x2="262" y2="122" stroke="rgba(36,27,18,0.22)"/>
@@ -1718,15 +1403,15 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                       </g>
                     </svg>
                   </div>
-                  <div class="ch-cap">Steady at 124 spm across the clip — no drift as the ride goes on.</div>
+                  <div class="ch-cap">Steady at 42 strides per minute across the clip — no drift as the ride goes on.</div>
                 </div>
               </div>
 
               <!-- Poll Angle -->
               <div class="ch-card" id="p-poll">
                 <div class="ch-hd">
-                  <div class="ch-t">Poll Angle</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <img class="ch-ico" src="../assets/metrics/poll-angle.svg" alt=""/><div class="ch-t">Poll Angle</div>
+                  
                   <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
                 </div>
                 <div class="ch-body">
@@ -1749,11 +1434,38 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <!-- Head Position -->
               <div class="ch-card" id="p-head">
                 <div class="ch-hd">
-                  <div class="ch-t">Head Position</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span class="ch-ico ch-ico-mask" style="--ic:url(../assets/metrics/head.png)"></span><div class="ch-t">Head</div>
+                  
                   <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
                 </div>
                 <div class="ch-body">
+                  <div class="ch-note">vertical movement of the head relative to the trunk — front-leg indicator · 15 strides analysed</div>
+                  <div class="sub-k">Head vertical, through the clip</div>
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end"><text x="26" y="17">60%</text><text x="26" y="70">30%</text><text x="26" y="123">0%</text></g>
+                      <line x1="31" y1="14" x2="31" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="120" x2="262" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <path d="M38.0,67.0L40.5,49.1L42.9,35.2L45.4,28.2L47.9,28.7L50.3,35.2L52.8,44.9L55.3,54.4L57.7,61.4L60.2,65.3L62.7,67.0L65.1,68.7L67.6,72.6L70.1,79.6L72.5,89.1L75.0,98.8L77.5,105.3L79.9,105.8L82.4,98.8L84.9,84.9L87.3,67.0L89.8,49.1L92.3,35.2L94.7,28.2L97.2,28.7L99.7,35.2L102.1,44.9L104.6,54.4L107.1,61.4L109.5,65.3L112.0,67.0L114.5,68.7L116.9,72.6L119.4,79.6L121.9,89.1L124.3,98.8L126.8,105.3L129.3,105.8L131.7,98.8L134.2,84.9L136.7,67.0L139.1,49.1L141.6,35.2L144.1,28.2L146.5,28.7L149.0,35.2L151.5,44.9L153.9,54.4L156.4,61.4L158.9,65.3L161.3,67.0L163.8,68.7L166.3,72.6L168.7,79.6L171.2,89.1L173.7,98.8L176.1,105.3L178.6,105.8L181.1,98.8L183.5,84.9L186.0,67.0L188.5,49.1L190.9,35.2L193.4,28.2L195.9,28.7L198.3,35.2L200.8,44.9L203.3,54.4L205.7,61.4L208.2,65.3L210.7,67.0L213.1,68.7L215.6,72.6L218.1,79.6L220.5,89.1L223.0,98.8L225.5,105.3L227.9,105.8L230.4,98.8L232.9,84.9L235.3,67.0L237.8,49.1L240.3,35.2L242.7,28.2L245.2,28.7L247.7,35.2L250.1,44.9L252.6,54.4L255.1,61.4L257.5,65.3L260.0,67.0L260.0,120 L38.0,120 Z" fill="rgba(154,87,53,0.13)" stroke="none"/>
+                      <path d="M38.0,67.0L40.5,49.1L42.9,35.2L45.4,28.2L47.9,28.7L50.3,35.2L52.8,44.9L55.3,54.4L57.7,61.4L60.2,65.3L62.7,67.0L65.1,68.7L67.6,72.6L70.1,79.6L72.5,89.1L75.0,98.8L77.5,105.3L79.9,105.8L82.4,98.8L84.9,84.9L87.3,67.0L89.8,49.1L92.3,35.2L94.7,28.2L97.2,28.7L99.7,35.2L102.1,44.9L104.6,54.4L107.1,61.4L109.5,65.3L112.0,67.0L114.5,68.7L116.9,72.6L119.4,79.6L121.9,89.1L124.3,98.8L126.8,105.3L129.3,105.8L131.7,98.8L134.2,84.9L136.7,67.0L139.1,49.1L141.6,35.2L144.1,28.2L146.5,28.7L149.0,35.2L151.5,44.9L153.9,54.4L156.4,61.4L158.9,65.3L161.3,67.0L163.8,68.7L166.3,72.6L168.7,79.6L171.2,89.1L173.7,98.8L176.1,105.3L178.6,105.8L181.1,98.8L183.5,84.9L186.0,67.0L188.5,49.1L190.9,35.2L193.4,28.2L195.9,28.7L198.3,35.2L200.8,44.9L203.3,54.4L205.7,61.4L208.2,65.3L210.7,67.0L213.1,68.7L215.6,72.6L218.1,79.6L220.5,89.1L223.0,98.8L225.5,105.3L227.9,105.8L230.4,98.8L232.9,84.9L235.3,67.0L237.8,49.1L240.3,35.2L242.7,28.2L245.2,28.7L247.7,35.2L250.1,44.9L252.6,54.4L255.1,61.4L257.5,65.3L260.0,67.0" fill="none" stroke="var(--warm-600)" stroke-width="1.9" stroke-linejoin="round"/>
+                      <g class="ch-axt" text-anchor="middle"><text x="40" y="134">0s</text><text x="112" y="134">2s</text><text x="184" y="134">4s</text><text x="256" y="134">6.8s</text><text x="147" y="150">Head vertical (% trunk)</text></g>
+                    </svg>
+                  </div>
+                  <div class="sub-k">Every stride, laid over one cycle</div>
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end"><text x="26" y="17">+10%</text><text x="26" y="70">0</text><text x="26" y="123">−10%</text></g>
+                      <line x1="31" y1="14" x2="31" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="120" x2="262" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="67" x2="262" y2="67" stroke="rgba(36,27,18,0.14)" stroke-dasharray="4 4"/>
+                      <path d="M38.0,55.2L41.2,50.0L44.3,45.2L47.5,40.6L50.7,36.5L53.9,32.9L57.0,29.8L60.2,27.4L63.4,25.5L66.5,24.4L69.7,23.8L72.9,23.9L76.1,24.5L79.2,25.7L82.4,27.4L85.6,29.5L88.7,32.0L91.9,34.8L95.1,37.8L98.3,40.9L101.4,44.1L104.6,47.2L107.8,50.3L110.9,53.3L114.1,56.1L117.3,58.6L120.5,60.9L123.6,63.0L126.8,64.8L130.0,66.4L133.1,67.8L136.3,68.9L139.5,69.9L142.7,70.8L145.8,71.7L149.0,72.5L152.2,73.4L155.3,74.3L158.5,75.3L161.7,76.5L164.9,77.9L168.0,79.5L171.2,81.2L174.4,83.2L177.5,85.3L180.7,87.6L183.9,90.0L187.1,92.4L190.2,94.8L193.4,97.2L196.6,99.5L199.7,101.5L202.9,103.3L206.1,104.7L209.3,105.7L212.4,106.3L215.6,106.3L218.8,105.8L221.9,104.8L225.1,103.1L228.3,100.8L231.5,98.0L234.6,94.6L237.8,90.7L241.0,86.3L244.1,81.6L247.3,76.5L250.5,71.3L253.7,65.9L256.8,60.5L260.0,55.2" fill="none" stroke="var(--warm-600)" stroke-width="1.2" opacity="0.3"/>
+                      <path d="M38.0,81.1L41.2,75.8L44.3,70.5L47.5,65.1L50.7,59.8L53.9,54.7L57.0,49.8L60.2,45.3L63.4,41.3L66.5,37.7L69.7,34.6L72.9,32.2L76.1,30.3L79.2,29.0L82.4,28.2L85.6,28.1L88.7,28.4L91.9,29.2L95.1,30.5L98.3,32.1L101.4,34.0L104.6,36.1L107.8,38.4L110.9,40.7L114.1,43.1L117.3,45.4L120.5,47.7L123.6,49.8L126.8,51.7L130.0,53.5L133.1,55.0L136.3,56.4L139.5,57.6L142.7,58.7L145.8,59.6L149.0,60.4L152.2,61.2L155.3,62.0L158.5,62.9L161.7,63.9L164.9,65.0L168.0,66.3L171.2,67.9L174.4,69.7L177.5,71.7L180.7,74.0L183.9,76.5L187.1,79.3L190.2,82.3L193.4,85.4L196.6,88.6L199.7,91.9L202.9,95.1L206.1,98.2L209.3,101.1L212.4,103.8L215.6,106.1L218.8,108.0L221.9,109.4L225.1,110.3L228.3,110.6L231.5,110.3L234.6,109.3L237.8,107.7L241.0,105.5L244.1,102.7L247.3,99.2L250.5,95.3L253.7,90.9L256.8,86.2L260.0,81.1" fill="none" stroke="var(--warm-600)" stroke-width="1.2" opacity="0.3"/>
+                      <path d="M38.0,64.6L41.2,59.2L44.3,54.0L47.5,49.0L50.7,44.3L53.9,39.9L57.0,36.1L60.2,32.8L63.4,30.0L66.5,27.9L69.7,26.4L72.9,25.4L76.1,25.2L79.2,25.4L82.4,26.3L85.6,27.6L88.7,29.4L91.9,31.5L95.1,33.9L98.3,36.6L101.4,39.4L104.6,42.3L107.8,45.2L110.9,48.0L114.1,50.7L117.3,53.3L120.5,55.7L123.6,57.8L126.8,59.8L130.0,61.5L133.1,63.0L136.3,64.2L139.5,65.4L142.7,66.4L145.8,67.3L149.0,68.1L152.2,69.0L155.3,69.9L158.5,70.9L161.7,72.1L164.9,73.4L168.0,74.9L171.2,76.7L174.4,78.6L177.5,80.8L180.7,83.2L183.9,85.7L187.1,88.3L190.2,91.1L193.4,93.8L196.6,96.5L199.7,99.1L202.9,101.5L206.1,103.6L209.3,105.4L212.4,106.8L215.6,107.7L218.8,108.1L221.9,107.9L225.1,107.1L228.3,105.8L231.5,103.8L234.6,101.2L237.8,98.0L241.0,94.3L244.1,90.1L247.3,85.5L250.5,80.6L253.7,75.4L256.8,70.0L260.0,64.6" fill="none" stroke="var(--warm-600)" stroke-width="1.2" opacity="0.3"/>
+                      <path d="M38.0,67.0L41.2,61.6L44.3,56.3L47.5,51.2L50.7,46.3L53.9,41.9L57.0,37.9L60.2,34.3L63.4,31.4L66.5,29.0L69.7,27.3L72.9,26.1L76.1,25.6L79.2,25.6L82.4,26.3L85.6,27.4L88.7,29.0L91.9,30.9L95.1,33.2L98.3,35.7L101.4,38.4L104.6,41.2L107.8,44.0L110.9,46.8L114.1,49.5L117.3,52.1L120.5,54.4L123.6,56.6L126.8,58.5L130.0,60.3L133.1,61.8L136.3,63.1L139.5,64.2L142.7,65.2L145.8,66.1L149.0,67.0L152.2,67.9L155.3,68.8L158.5,69.8L161.7,70.9L164.9,72.2L168.0,73.7L171.2,75.5L174.4,77.4L177.5,79.6L180.7,81.9L183.9,84.5L187.1,87.2L190.2,90.0L193.4,92.8L196.6,95.6L199.7,98.3L202.9,100.8L206.1,103.1L209.3,105.0L212.4,106.6L215.6,107.7L218.8,108.4L221.9,108.4L225.1,107.9L228.3,106.7L231.5,105.0L234.6,102.6L237.8,99.7L241.0,96.1L244.1,92.1L247.3,87.7L250.5,82.8L253.7,77.7L256.8,72.4L260.0,67.0" fill="none" stroke="var(--warm-600)" stroke-width="2.3" stroke-linejoin="round"/>
+                      <g class="ch-axt" text-anchor="middle"><text x="40" y="134">0%</text><text x="112" y="134">25%</text><text x="184" y="134">50%</text><text x="256" y="134">100%</text><text x="147" y="150">Stride cycle (%)</text></g>
+                    </svg>
+                  </div>
+                  
                   <div class="ang">
                     <div class="ang-fig">
                       <div class="ang-wm"></div>
@@ -1790,8 +1502,8 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
               <!-- Front Foot Lift -->
               <div class="ch-card" id="p-lift">
                 <div class="ch-hd">
-                  <div class="ch-t">Front Foot Lift</div>
-                  <svg class="ch-spark" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 5.5 17 7M7 17l-1.5 1.5M18.5 18.5 17 17"/><circle cx="12" cy="12" r="3"/></svg>
+                  <img class="ch-ico" src="../assets/metrics/front-foot.svg" alt=""/><div class="ch-t">Front Foot Lift</div>
+                  
                 </div>
                 <div class="ch-body">
                   <div class="lift">
@@ -1818,81 +1530,40 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
                       <div class="lift-k">Right front</div>
                     </div>
                   </div>
-                  <div class="ch-cap">Peak lift of each foreleg above the ground line. Part of the difference is the camera angle — the far leg reads low.</div>
+                  <div class="ch-cap">Peak lift of each front leg above the ground line. Part of the difference is the camera angle — the far leg reads low.</div>
                 </div>
               </div>
 
               <!-- Stride Balance: left against right, gap drawn -->
-              <div class="ch-card" id="p-bal">
-                <div class="ch-hd">
-                  <div class="ch-t">Balance between feet in stride</div>
-                  <div class="ch-tools"><button class="ch-tool" aria-label="Expand"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div>
-                </div>
-                <div class="ch-body">
-                  <div class="bal-track"><span class="bal-knob" style="left:54%"></span></div>
-                  <div class="bal-ax"><span>LF higher</span><span>Even</span><span>RF higher</span></div>
-                  <div class="bal-res"><b>Near balanced</b><span>Balance: 96%</span></div>
-                </div>
-                <div class="ch-body" style="padding-top:0">
-                  <div class="lr">
-                    <div class="lr-hd">
-                      <div class="lr-k">Weight at mid-stance<small>Share of load carried by each side</small></div>
-                      <span class="lr-gapchip pending">gap 4 pts</span>
-                    </div>
-                    <div class="lr-ends"><span class="lr-num">52%</span><span class="lr-num">48%</span></div>
-                    <div class="lr-bars">
-                      <div class="lr-side l"><i class="lr-fill" style="width:72%"></i><i class="lr-diff" style="width:8%"></i></div>
-                      <span class="lr-mid"></span>
-                      <div class="lr-side r"><i class="lr-fill" style="width:72%"></i></div>
-                    </div>
-                  </div>
-                  <div class="lr">
-                    <div class="lr-hd">
-                      <div class="lr-k">Stance duration<small>How long each side stays loaded</small></div>
-                      <span class="lr-gapchip pending">gap 0.02 s</span>
-                    </div>
-                    <div class="lr-ends"><span class="lr-num">0.33 s</span><span class="lr-num">0.31 s</span></div>
-                    <div class="lr-bars">
-                      <div class="lr-side l"><i class="lr-fill" style="width:70%"></i><i class="lr-diff" style="width:6%"></i></div>
-                      <span class="lr-mid"></span>
-                      <div class="lr-side r"><i class="lr-fill" style="width:70%"></i></div>
-                    </div>
-                  </div>
-                  <div class="lr">
-                    <div class="lr-hd">
-                      <div class="lr-k">Hoof flight arc<small>Peak height of the swinging foreleg</small></div>
-                      <span class="lr-gapchip pending">gap 1.4 cm</span>
-                    </div>
-                    <div class="lr-ends"><span class="lr-num">12.8 cm</span><span class="lr-num">14.2 cm</span></div>
-                    <div class="lr-bars">
-                      <div class="lr-side l"><i class="lr-fill" style="width:66%"></i></div>
-                      <span class="lr-mid"></span>
-                      <div class="lr-side r"><i class="lr-fill" style="width:66%"></i><i class="lr-diff" style="width:11%"></i></div>
-                    </div>
-                  </div>
-                  <div class="lr">
-                    <div class="lr-hd">
-                      <div class="lr-k">Hind push-off<small>Force phase before suspension</small></div>
-                      <span class="lr-gapchip pending">gap 0.00 s</span>
-                    </div>
-                    <div class="lr-ends"><span class="lr-num">0.19 s</span><span class="lr-num">0.19 s</span></div>
-                    <div class="lr-bars">
-                      <div class="lr-side l"><i class="lr-fill" style="width:74%"></i></div>
-                      <span class="lr-mid"></span>
-                      <div class="lr-side r"><i class="lr-fill" style="width:74%"></i></div>
-                    </div>
-                  </div>
-                  <div class="lr-foot"><span>Left</span><span>Midline</span><span>Right</span></div>
-                  <div class="lr-legend"><i></i>The hatched piece past the dashed line is the difference between the two sides. None of these four has a published range yet, so the gap is shown without a verdict.</div>
-                </div>
-              </div>
+              
 
               <!-- Per-stride cycle -->
               <div class="ch-card" id="p-cyc">
                 <div class="ch-hd">
-                  <div class="ch-t">Average stride cycle (mean ± 95% CI)</div>
+                  <img class="ch-ico" src="../assets/metrics/per-stride.svg" alt=""/><div class="ch-t">Per-Stride Cycle</div>
                 </div>
                 <div class="ch-body">
+                  <div class="ch-note">mean ± 95% CI across the clip</div>
+                  <div class="sub-k">Front leg, left — range per stride</div>
+                  <div class="ch-plot">
+                    <svg viewBox="0 0 268 156">
+                      <g class="ch-axl" text-anchor="end"><text x="26" y="17">46°</text><text x="26" y="70">38°</text><text x="26" y="123">30°</text></g>
+                      <line x1="31" y1="14" x2="31" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <line x1="31" y1="120" x2="262" y2="120" stroke="rgba(36,27,18,0.22)"/>
+                      <rect x="34" y="44.3" width="228" height="24.2" fill="rgba(154,87,53,0.10)"/>
+                      <line x1="34" y1="56.4" x2="262" y2="56.4" stroke="#C78D66" stroke-width="1.4" stroke-dasharray="5 4"/>
+                      <path d="M38.0,54.4L53.7,72.3L69.4,44.5L85.1,63.0L100.9,48.5L116.6,77.6L132.3,39.8L148.0,67.0L163.7,59.0L179.4,41.2L195.1,69.6L210.9,53.1L226.6,61.7L242.3,36.5L258.0,57.7" fill="none" stroke="var(--warm-600)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+                      <circle cx="38.0" cy="54.4" r="2.1" fill="#C78D66"/><circle cx="53.7" cy="72.3" r="2.1" fill="#C78D66"/><circle cx="69.4" cy="44.5" r="2.1" fill="#C78D66"/><circle cx="85.1" cy="63.0" r="2.1" fill="#C78D66"/><circle cx="100.9" cy="48.5" r="2.1" fill="#C78D66"/><circle cx="116.6" cy="77.6" r="2.1" fill="#C78D66"/><circle cx="132.3" cy="39.8" r="2.1" fill="#C78D66"/><circle cx="148.0" cy="67.0" r="2.1" fill="#C78D66"/><circle cx="163.7" cy="59.0" r="2.1" fill="#C78D66"/><circle cx="179.4" cy="41.2" r="2.1" fill="#C78D66"/><circle cx="195.1" cy="69.6" r="2.1" fill="#C78D66"/><circle cx="210.9" cy="53.1" r="2.1" fill="#C78D66"/><circle cx="226.6" cy="61.7" r="2.1" fill="#C78D66"/><circle cx="242.3" cy="36.5" r="3.6" fill="var(--warm-600)"/><circle cx="258.0" cy="57.7" r="2.1" fill="#C78D66"/>
+                      <g class="ch-axt" text-anchor="middle"><text x="38" y="134">1</text><text x="116" y="134">6</text><text x="194" y="134">11</text><text x="258" y="134">15</text><text x="147" y="150">Stride number</text></g>
+                    </svg>
+                  </div>
+                  <div class="figs">
+                    <div class="fig"><b>39.6°</b><span>mean range</span></div>
+                    <div class="fig"><b>±1.8°</b><span>stride to stride</span></div>
+                    <div class="fig"><b>42.6°</b><span>widest stride (#14)</span></div>
+                  </div>
+                  <p class="none-line">The band is one standard deviation either side of the mean; the dashed line is the mean itself. Consistency stride to stride is what this reading measures — there is no published range for it yet.</p>
+
                   <div class="cyc-tabs">
                     <button class="cyc-tab on">Average</button>
                     <button class="cyc-tab">Per-stride</button>
@@ -1924,69 +1595,37 @@ html,body { height:100%; background:var(--neutral-950); font-family:var(--font-s
             </div>
 
             <!-- Lock overlay -->
-            <div class="locked-overlay">
-              <div class="lock-card">
-                <div class="lock-ic">
-                  <svg width="22" height="22" fill="none" stroke="#fff" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                </div>
-              <div class="lock-title">Unlock Health &amp; Performance</div>
-              <div class="lock-price"><span class="lock-price-amt">€26.90</span><span class="lock-price-per">/month</span></div>
-              <div class="lock-body">See the full biomechanical picture behind every session.</div>
-              <ul class="lock-feats">
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg>Center of mass tracking</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Hoof contact timing</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/></svg>Joint angles (front + back)</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Session-over-session trends</li>
-                <li><svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Full stride breakdown</li>
-              </ul>
-              <a class="lock-cta" href="Subscription.html">
-                See more with Pro
-                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <div class="lock-note">Cancel anytime</div>
-              </div>
-            </div>
+            
           </div>
-        </div>
+        
+</div>
 
-        <!-- This horse over time (phone: stacked flow puts it here) -->
-        <div class="hist">
-          <div class="hist-hd">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.14" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.8" r="5.6"/><path d="M12 5.1v2.7l2 1.5"/><path d="M3 18.8h18"/><circle cx="7" cy="18.8" r="2.1" fill="#fff"/><circle cx="12" cy="18.8" r="2.1" fill="#fff"/><circle cx="17" cy="18.8" r="2.1" fill="#fff"/></svg>
-            <div>
-              <div class="hist-h">This horse over time</div>
-              <div class="hist-sub">Each analysis carries the same four readings, so a pattern shows up on its own.</div>
-            </div>
-          </div>
-          <div class="sess-row">
-            <div class="sess now">
-              <div class="sess-l">
-                <div class="sess-top"><span class="sess-date">24 Aug</span><span class="sess-tag">This one</span></div>
-                <div class="sess-meta">15 strides · trot / canter</div>
-              </div>
-              <div class="sess-dots"><span class="sd ok" style="--ic:url(../assets/metrics/stride.png)" title="Stride"></span><span class="sd ok" style="--ic:url(../assets/metrics/hips.png)" title="Hips"></span><span class="sd warn" style="--ic:url(../assets/metrics/head.png)" title="Head"></span><span class="sd warn" style="--ic:url(../assets/metrics/flexibility.png)" title="Flexibility"></span></div>
-            </div>
-            <div class="sess next">
-              <div class="sess-l">
-                <div class="sess-top"><span class="sess-date">Your next one</span></div>
-                <div class="sess-meta">Not yet</div>
-              </div>
-              <div class="sess-dots"><span class="sd-empty"></span><span class="sd-empty"></span><span class="sd-empty"></span><span class="sd-empty"></span></div>
-            </div>
-          </div>
-          <p class="hist-read">Record again in a few days. Two is enough to see whether anything is changing.</p>
-          <a class="hist-cta" href="Upload.html">
-            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-            Upload another video
-          </a>
-        </div>
+        <!-- PERFORMANCE tab — unified blurred paywall -->
+        
 
+        
       </div><!-- /analysis-panel -->
     </div><!-- /split -->
   </main>
 </div>
 
 <script>
+/* Clip actions beyond Share live behind the three dots */
+function toggleVideoMenu(e){
+  e.stopPropagation();
+  var m=document.querySelector('.vmenu'), open=m.classList.toggle('open');
+  document.getElementById('vmore-btn').setAttribute('aria-expanded',open?'true':'false');
+}
+document.addEventListener('click',function(e){
+  var m=document.querySelector('.vmenu');
+  if(m&&m.classList.contains('open')&&!m.contains(e.target)){ m.classList.remove('open'); document.getElementById('vmore-btn').setAttribute('aria-expanded','false'); }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var m=document.querySelector('.vmenu');
+  if(m&&m.classList.contains('open')){ m.classList.remove('open'); document.getElementById('vmore-btn').focus(); }
+});
+
 /* ── Tab switching ──────────────────────────────────────── */
 /* Performance metric nav — scroll the panel to a card */
 document.addEventListener('click', function(e){
@@ -2001,8 +1640,39 @@ document.addEventListener('click', function(e){
   if (getComputedStyle(nav).position === 'sticky') off = nav.offsetHeight + 8;
   sc.scrollTop += card.getBoundingClientRect().top - sc.getBoundingClientRect().top - off;
 });
+/* Health: the two live controls in the chart cards */
+document.addEventListener('click', function(e){
+  const tool = e.target.closest && e.target.closest('.ch-tool');
+  if (tool) { const card = tool.closest('.ch-card'); if (card) card.classList.toggle('is-tall'); return; }
+  const seg = e.target.closest && e.target.closest('[data-seg]');
+  if (seg) {
+    seg.parentElement.querySelectorAll('[data-seg]').forEach(function(b){
+      const on = b === seg;
+      b.style.background = on ? '#fff' : 'transparent';
+      b.style.color = on ? 'var(--text-1)' : 'var(--text-3)';
+      b.style.fontWeight = on ? '600' : '500';
+      b.style.boxShadow = on ? '0 1px 3px rgba(0,0,0,0.08)' : 'none';
+    });
+    return;
+  }
+  const f = e.target.closest && e.target.closest('#tab-rider .chip-f');
+  if (f) {
+    const wasOn = f.classList.contains('on');
+    f.parentElement.querySelectorAll('.chip-f').forEach(function(b){ b.classList.toggle('on', !wasOn && b === f); });
+    const want = wasOn ? null : f.textContent.trim();
+    document.querySelectorAll('#tab-rider .pil').forEach(function(card){
+      const name = card.querySelector('.pil-name');
+      card.classList.toggle('is-hidden', !!want && !(name && name.textContent.trim() === want));
+    });
+    document.querySelectorAll('#tab-rider .tellcard, #tab-rider .rvconnect').forEach(function(el){
+      el.classList.toggle('is-hidden', !!want);
+    });
+  }
+});
+
 function switchTab(name) {
-  ['rider','health','perf'].forEach(t => {
+  if (name === 'perf') name = 'health';
+  ['rider','health'].forEach(t => {
     document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
     document.getElementById('tab-btn-' + t).classList.toggle('active', t === name);
   });
@@ -2024,13 +1694,8 @@ function initHealthChips() {
   if (healthChipsInited) return;
   healthChipsInited = true;
   const SECTIONS = [
-    { id:'movement',   label:'Movement Analysis Loop' },
-    { id:'headpelvis', label:'Head & Pelvis Movement' },
-    { id:'limb',       label:'Limb Load' },
-    { id:'stride',     label:'Stride Characteristics' },
-    { id:'joints',     label:'Joint Angles' },
-    { id:'elevation',  label:'Head / Pelvis / Elevation' },
-    { id:'frontal',    label:'Frontal Analysis' },
+    { id:'movement',   label:'The movement breakdown' },
+    { id:'limb',       label:'Left and right, side by side' },
   ];
   const state = {};
   SECTIONS.forEach((s, i) => { state[s.id] = i === 0; });

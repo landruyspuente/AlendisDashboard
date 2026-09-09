@@ -132,7 +132,7 @@ html,body { height:100%; background:var(--bg); font-family:var(--font-sans); col
   background:var(--surface);
   position:sticky; top:0; z-index:5;
 }
-.page-toolbar h1 { font:700 18px/1 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); margin-right:4px; }
+.page-toolbar h1 { font:700 20px/1.15 var(--font-sans); letter-spacing:-0.3px; color:var(--text-1); margin-right:4px; }
 .toolbar-spacer { flex:1; }
 
 .view-toggle { display:flex; background:var(--bg); border:1px solid var(--border); border-radius:var(--r-md); padding:2px; gap:2px; }
@@ -247,7 +247,7 @@ tr.vt-group:first-child td { padding-top:4px; }
 .videos-empty { display:none; flex-direction:column; align-items:center; text-align:center; padding:60px 24px; border:1.5px dashed var(--border-strong,rgba(0,0,0,0.13)); border-radius:20px; background:var(--surface); }
 .videos-empty.show { display:flex; }
 .ve-ic { width:66px; height:66px; border-radius:20px; background:var(--bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-2); margin-bottom:20px; }
-.ve-title { font:700 21px/1.25 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; margin-bottom:8px; }
+.ve-title { font:700 20px/1.25 var(--font-sans); color:var(--text-1); letter-spacing:-0.3px; margin-bottom:8px; }
 .ve-body { font:400 14px/1.6 var(--font-sans); color:var(--text-3); max-width:410px; margin-bottom:24px; }
 .ve-actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; }
 .ve-cta { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:12px; background:var(--neutral-950); color:#fff; font:600 14px/1 var(--font-sans); text-decoration:none; cursor:pointer; transition:opacity 150ms; }
@@ -313,6 +313,15 @@ tr.vt-group:first-child td { padding-top:4px; }
 .video-menu:hover { color:var(--text-2); }
 .video-meta { font:400 11px/1.3 var(--font-sans); color:var(--text-dis); display:flex; align-items:center; gap:8px; }
 .video-meta-sep { width:3px; height:3px; border-radius:50%; background:var(--text-dis); flex-shrink:0; }
+/* Verdict tokens (same grammar as the app feed) */
+.vd-row { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+.vd-chip { display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:var(--r-full,9999px); font:600 10.5px/1.35 var(--font-sans); letter-spacing:0.1px; white-space:nowrap; }
+.vd-chip::before { content:''; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.vd-chip.ok { background:rgba(34,197,94,0.12); color:#1B9047; }
+.vd-chip.watch { background:rgba(245,158,11,0.14); color:#A8550D; }
+.vd-chip.pending { background:rgba(36,27,18,0.07); color:var(--text-2); }
+.vd-row.compact { margin-top:6px; gap:4px; }
+.vd-row.compact .vd-chip { padding:2px 7px; font-size:10px; }
 
 /* ── Analyzing shimmer ────────────────────────────────────── */
 @keyframes shimmer { 0%,100%{opacity:0.5} 50%{opacity:1} }
@@ -645,7 +654,7 @@ tr.vt-group:first-child td { padding-top:4px; }
             </button>
             <div id="folder-panel-icon" style="width:32px;height:32px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;"></div>
             <div>
-              <div id="folder-panel-name" style="font:700 17px/1 var(--font-sans);color:var(--text-1);"></div>
+              <div id="folder-panel-name" style="font:700 20px/1.15 var(--font-sans);color:var(--text-1);"></div>
               <div id="folder-panel-count" style="font:400 12px/1 var(--font-sans);color:var(--text-3);margin-top:2px;"></div>
             </div>
             <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
@@ -764,14 +773,14 @@ const VIDEOS = [
   { horse:'Thor', title:'evening_ride_apr23.mp4',        date:'Apr 23, 2026', status:'uploading',  progress:62, eta:'about 40s left', cover:'../assets/photos/horse-center-bay.jpg',     duration:'—',     size:'214 MB', folder:'Training Sessions',   folderColor:'#9A5735' },
   { horse:'Bella', title:'schooling_transitions_04.mp4',  date:'Apr 23, 2026', status:'analyzing',  eta:'about 60s',       cover:'../assets/photos/horse-warmup-bay.jpg',     duration:'01:52', size:'176 MB', folder:'Gait Analysis',       folderColor:'#22C55E' },
   { horse:'Luna', title:'hack_out_river_path.mp4',       date:'Apr 22, 2026', status:'failed',     error:'Upload interrupted — connection lost at 80%.', cover:'../assets/photos/horse-jumping-bay.jpg', duration:'—', size:'305 MB', folder:'Training Sessions', folderColor:'#9A5735' },
-  { horse:'Rökkur', title:'championship_final_run_001.mp4', date:'Mar 22, 2026', status:'analyzed',   cover:'../assets/photos/horse-dark-trot.jpg',      duration:'02:34', size:'248 MB', folder:'Championships 2025', folderColor:'#F59E0B' },
-  { horse:'Thor', title:'trot_training_session_12.mp4',   date:'Mar 21, 2026', status:'analyzed',   cover:'../assets/photos/horse-dressage-formal.jpg',duration:'05:12', size:'512 MB', folder:'Training Sessions',   folderColor:'#9A5735' },
+  { horse:'Rökkur', title:'championship_final_run_001.mp4', verdict:'watch', date:'Mar 22, 2026', status:'analyzed',   cover:'../assets/photos/horse-dark-trot.jpg',      duration:'02:34', size:'248 MB', folder:'Championships 2025', folderColor:'#F59E0B' },
+  { horse:'Thor', title:'trot_training_session_12.mp4', verdict:'ok',   date:'Mar 21, 2026', status:'analyzed',   cover:'../assets/photos/horse-dressage-formal.jpg',duration:'05:12', size:'512 MB', folder:'Training Sessions',   folderColor:'#9A5735' },
   { horse:'Bella', title:'gait_analysis_march_03.mp4',     date:'Mar 20, 2026', status:'processing', cover:'../assets/photos/horse-side-brown.jpg',     duration:'01:45', size:'167 MB', folder:'Gait Analysis',       folderColor:'#22C55E' },
   { horse:'Luna', title:'warm_up_session_morning.mp4',    date:'Mar 19, 2026', status:'pending',    cover:'../assets/photos/horse-jumping-bay.jpg',    duration:'08:22', size:'820 MB', folder:'Training Sessions',   folderColor:'#9A5735' },
-  { horse:'Rökkur', title:'competition_qualifying_r2.mp4',  date:'Mar 18, 2026', status:'analyzed',   cover:'../assets/photos/horse-training-lead.jpg',  duration:'03:17', size:'321 MB', folder:'Championships 2025', folderColor:'#F59E0B' },
+  { horse:'Rökkur', title:'competition_qualifying_r2.mp4', verdict:'ok',  date:'Mar 18, 2026', status:'analyzed',   cover:'../assets/photos/horse-training-lead.jpg',  duration:'03:17', size:'321 MB', folder:'Championships 2025', folderColor:'#F59E0B' },
   { horse:'Stormur', title:'gallop_speed_test_004.mp4',      date:'Mar 17, 2026', status:'pending',    cover:'../assets/photos/horse-center-bay.jpg',     duration:'00:58', size:'94 MB',  folder:'Gait Analysis',       folderColor:'#22C55E' },
-  { horse:'Thor', title:'canter_session_21.mp4',          date:'Apr 28, 2025', status:'analyzed',   cover:'../assets/photos/horse-warmup-bay.jpg',     duration:'01:33', size:'188 MB', folder:'Training Sessions',   folderColor:'#9A5735' },
-  { horse:'Rökkur', title:'pace_14_field.mp4',              date:'Apr 28, 2025', status:'analyzed',   cover:'../assets/photos/horse-white-riding.jpg',   duration:'02:01', size:'241 MB', folder:'Championships 2025', folderColor:'#F59E0B' },
+  { horse:'Thor', title:'canter_session_21.mp4', verdict:'watch',          date:'Apr 28, 2025', status:'analyzed',   cover:'../assets/photos/horse-warmup-bay.jpg',     duration:'01:33', size:'188 MB', folder:'Training Sessions',   folderColor:'#9A5735' },
+  { horse:'Rökkur', title:'pace_14_field.mp4', verdict:'ok',              date:'Apr 28, 2025', status:'analyzed',   cover:'../assets/photos/horse-white-riding.jpg',   duration:'02:01', size:'241 MB', folder:'Championships 2025', folderColor:'#F59E0B' },
 ];
 
 /* ── Render folder cards ────────────────────────────────── */
@@ -823,7 +832,7 @@ function openFolderPanel(f) {
       </td>
       <td><span class="vt-meta">${v.duration}</span></td>
       <td><span class="vt-meta">${v.size}</span></td>
-      <td>${statusBadge(v.status)}</td>
+      <td>${statusBadge(v.status)}${verdictChips(v, true)}</td>
       <td><span class="vt-meta">${v.date}</span></td>
       <td><svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24" style="color:var(--text-dis)"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></td>
     `;
@@ -938,6 +947,14 @@ function videoThumb(v) {
     <span class="video-date-badge">${v.date}</span>${check}`;
 }
 
+/* One verdict line per analyzed clip: the single ranged reading, then the rest as
+   "not yet readable". Same tokens the app feed prints — no verdict without a published range. */
+function verdictChips(v, compact) {
+  if (v.status !== 'analyzed' || !v.verdict) return '';
+  const ok = v.verdict === 'ok';
+  return `<div class="vd-row${compact ? ' compact' : ''}"><span class="vd-chip ${ok ? 'ok' : 'watch'}">Stride ${ok ? 'within range' : 'watching'}</span><span class="vd-chip pending">3 not yet readable</span></div>`;
+}
+
 function videoBody(v) {
   if (v.status === 'failed') return `
     <div class="video-header-row"><span class="video-title">${v.title}</span></div>
@@ -955,7 +972,7 @@ function videoBody(v) {
     <div class="video-meta"><span>Uploading ${v.progress}%</span><span class="video-meta-sep"></span><span>${v.eta || ''}</span></div>`;
   return `
     <div class="video-header-row"><span class="video-title">${v.title}</span><svg class="video-menu" width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></div>
-    <div class="video-meta"><span>${v.folder}</span><span class="video-meta-sep"></span><span>${v.duration}</span></div>`;
+    <div class="video-meta"><span>${v.folder}</span><span class="video-meta-sep"></span><span>${v.duration}</span></div>${verdictChips(v)}`;
 }
 
 /* ── Grouping ───────────────────────────────────────────── */
@@ -1024,7 +1041,7 @@ function renderAll() {
       <td><div class="vt-folder"><span class="vt-folder-dot" style="background:${v.folderColor}"></span>${v.folder}</div></td>
       <td><span class="vt-mono">${v.duration}</span></td>
       <td><span class="vt-mono">${v.size}</span></td>
-      <td>${statusBadge(v)}</td>
+      <td>${statusBadge(v)}${verdictChips(v, true)}</td>
       <td><span class="vt-date">${v.date}</span></td>
       <td>${actionCell}</td>`;
     tbody.appendChild(tr);
